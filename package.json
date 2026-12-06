@@ -1,0 +1,13 @@
+{
+  "name": "qcm-cloud-digital-leader",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Application QCM Google Cloud Digital Leader (Cloudflare Workers + D1 + Espace prof protégé par lien secret et mot de passe)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply qcm-cdl-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply qcm-cdl-db --remote"
+  }
+}

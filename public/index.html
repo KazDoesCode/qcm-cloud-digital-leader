@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QCM — Google Cloud Digital Leader</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Barre supérieure -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="site-title" id="site-title">QCM — Google Cloud Digital Leader</div>
+        <div class="site-sub" id="site-sub">Entraînement par domaine et examen blanc</div>
+      </div>
+      <div class="top-nav" style="align-items: center;">
+        <span class="muted" id="sync-status-pill" style="font-size: 12.5px;"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="view-student" class="main-narrow">
+
+      <!-- Bandeau identification rapide -->
+      <div class="student-bar">
+        <div class="student-bar-left">
+          <label for="student-name-input">Prénom et nom :</label>
+          <input
+            type="text"
+            id="student-name-input"
+            class="input"
+            placeholder="Ex : Camille Laurent"
+            maxlength="80"
+            autocomplete="name"
+          >
+          <span class="student-status-note" id="student-progress-summary"></span>
+        </div>
+        <div class="student-bar-right">
+          <button type="button" id="btn-export-student-copy" class="btn btn-secondary btn-sm" disabled title="Télécharger votre progression personnelle en JSON">
+            Sauvegarde locale (.json)
+          </button>
+        </div>
+      </div>
+
+      <!-- Écran Accueil étudiant -->
+      <div id="student-home">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h1>Séries d'entraînement</h1>
+              <p class="lead">Saisissez votre prénom et nom puis choisissez un domaine ou un examen blanc. Votre avancement est enregistré automatiquement.</p>
+            </div>
+          </div>
+
+          <div class="toolbar-inline">
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-instant" checked>
+              Afficher la correction immédiate après chaque question (tests par domaine)
+            </label>
+            <button type="button" id="btn-retry-wrong" class="btn btn-secondary btn-sm" disabled>
+              Réviser mes erreurs (0)
+            </button>
+          </div>
+
+          <div class="exam-banner">
+            <div>
+              <div class="exam-banner-title">Examen blanc complet — Tous les domaines mélangés</div>
+              <div class="exam-banner-desc" id="exam-banner-desc">60 questions • 90 min • Seuil 85 %</div>
+            </div>
+            <button type="button" id="btn-start-exam" class="btn btn-primary">Lancer l'examen blanc</button>
+          </div>
+
+          <h2>Tests par domaine</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Domaine</th>
+                  <th class="num">Questions</th>
+                  <th class="num">Durée</th>
+                  <th class="num">Avancement</th>
+                  <th class="num">Meilleur score</th>
+                  <th class="num">Action</th>
+                </tr>
+              </thead>
+              <tbody id="domains-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Écran Passage du QCM -->
+      <div id="student-quiz" class="hidden">
+        <div class="panel">
+          <div class="quiz-header">
+            <div>
+              <div class="quiz-title" id="quiz-title">Domaine 1</div>
+              <div class="muted" style="margin-top:2px;">Candidat : <span id="quiz-student-badge">—</span></div>
+            </div>
+            <div class="quiz-controls">
+              <span class="timer" id="timer-display">30:00</span>
+              <button type="button" id="btn-quiz-quit" class="btn btn-secondary btn-sm">Quitter</button>
+            </div>
+          </div>
+
+          <div class="q-grid" id="q-grid"></div>
+
+          <div class="question-meta">
+            <span id="q-progress">Question 1 sur 30</span>
+            <button type="button" id="btn-flag" class="btn btn-secondary btn-sm">Marquer pour relecture</button>
+          </div>
+
+          <div class="question-body" id="question-text"></div>
+          <div class="choices" id="choices-container"></div>
+
+          <div id="instant-box" class="explanation-box hidden"></div>
+
+          <div class="quiz-footer">
+            <div class="nav-group">
+              <button type="button" id="btn-prev" class="btn btn-secondary">Précédent</button>
+              <button type="button" id="btn-next" class="btn btn-secondary">Suivant</button>
+            </div>
+            <div class="nav-group">
+              <button type="button" id="btn-check" class="btn btn-primary hidden">Valider la réponse</button>
+              <button type="button" id="btn-submit" class="btn btn-primary">Terminer et corriger</button>
+            </div>
+          </div>
+          <div class="keyboard-hint">Raccourcis clavier : 1 à 4 (ou A à D) pour sélectionner, Entrée pour valider, flèches gauche/droite pour naviguer.</div>
+        </div>
+      </div>
+
+      <!-- Écran Résultats étudiant -->
+      <div id="student-results" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h1 id="res-title">Résultat du test</h1>
+              <p class="lead" id="res-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <div class="kpi-label">Score obtenu</div>
+              <div class="kpi-value" id="res-pct">0 %</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Bonnes réponses</div>
+              <div class="kpi-value" id="res-raw">0 / 30</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Temps utilisé</div>
+              <div class="kpi-value" id="res-time">00:00</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Statut</div>
+              <div class="kpi-value" id="res-status">—</div>
+            </div>
+          </div>
+
+          <div id="res-breakdown-wrap" class="hidden" style="margin-bottom: 18px;">
+            <h2>Détail par domaine</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Domaine</th>
+                    <th class="num">Bonnes réponses</th>
+                    <th class="num">Score</th>
+                  </tr>
+                </thead>
+                <tbody id="res-breakdown-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="nav-group">
+            <button type="button" id="btn-restart-same" class="btn btn-primary">Recommencer cette série</button>
+            <button type="button" id="btn-results-home" class="btn btn-secondary">Retour aux domaines</button>
+            <button type="button" id="btn-results-export" class="btn btn-secondary">Sauvegarde locale (.json)</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 style="margin-bottom: 0;">Correction détaillée</h2>
+            <div class="nav-group">
+              <button type="button" id="btn-rev-all" class="btn btn-primary btn-sm">Toutes</button>
+              <button type="button" id="btn-rev-wrong" class="btn btn-secondary btn-sm">Erreurs uniquement</button>
+            </div>
+          </div>
+          <div id="review-list"></div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div id="app-toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/data/config.js"></script>
+  <script src="/data/questions/d1.js"></script>
+  <script src="/data/questions/d2.js"></script>
+  <script src="/data/questions/d3.js"></script>
+  <script src="/data/questions/d4.js"></script>
+  <script src="/data/questions/d5.js"></script>
+  <script src="/data/questions/d6.js"></script>
+
+  <script src="/js/store.js"></script>
+  <script src="/js/quiz.js"></script>
+  <script src="/js/student-app.js"></script>
+</body>
+</html>

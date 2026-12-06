@@ -1,0 +1,11 @@
+# Copiez ce fichier en ".dev.vars" pour le développement local (ne jamais commiter ".dev.vars").
+# En production sur Cloudflare, définissez ces 3 valeurs comme Secrets (wrangler secret put ...).
+
+# Votre lien secret personnel (exemple : https://votre-site.workers.dev/prof-7x9k2m4p8q)
+TEACHER_PATH=/prof-changez-ce-lien-secret
+
+# Votre mot de passe enseignant (minimum 10 caractères recommandé)
+TEACHER_PASSWORD=ChangezCeMotDePasseRobuste!
+
+# Clé secrète aléatoire pour signer les cookies de session (32+ caractères)
+SESSION_SECRET=changez-cette-cle-aleatoire-de-32-caracteres-minimum
