@@ -14,9 +14,6 @@
   }
 
   async function init() {
-    if (window.Store && window.Store.initThemeToggle) {
-      window.Store.initThemeToggle("btn-theme-toggle");
-    }
     if (window.Store && window.Store.initSiteLogo) {
       window.Store.initSiteLogo("site-logo");
     }

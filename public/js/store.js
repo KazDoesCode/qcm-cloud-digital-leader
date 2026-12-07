@@ -688,43 +688,12 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
       .replace(/'/g, "&#39;");
   }
 
-  const THEME_KEY = "cdl_theme_v1";
-
-  function getPreferredTheme() {
-    try {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === "dark" || saved === "light") return saved;
-    } catch {}
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-    return "light";
-  }
-
   function applyTheme(theme) {
     const val = theme === "dark" ? "dark" : "light";
     if (typeof document !== "undefined" && document.documentElement) {
       document.documentElement.setAttribute("data-theme", val);
     }
     return val;
-  }
-
-  function initThemeToggle(btnId) {
-    const btn = document.getElementById(btnId);
-    let current = applyTheme(getPreferredTheme());
-    const syncLabel = () => {
-      if (btn) btn.textContent = current === "dark" ? "Mode clair" : "Mode sombre";
-    };
-    syncLabel();
-    if (btn) {
-      btn.addEventListener("click", () => {
-        current = applyTheme(current === "dark" ? "light" : "dark");
-        try {
-          localStorage.setItem(THEME_KEY, current);
-        } catch {}
-        syncLabel();
-      });
-    }
   }
 
   function initSiteLogo(imgId) {
@@ -739,7 +708,7 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
     });
   }
 
-  applyTheme(getPreferredTheme());
+  applyTheme("dark");
 
   window.Store = {
     isRemoteMode: () => isRemoteMode,
@@ -767,7 +736,6 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
     formatDateTime,
     downloadTextFile,
     escapeHtml,
-    initThemeToggle,
     initSiteLogo
   };
 })();
