@@ -2,6 +2,8 @@
 
 Application QCM sobre pour les étudiants avec **suivi centralisé dans Cloudflare D1** et **Espace prof invisible côté étudiant**, accessible uniquement via votre **lien secret personnel + mot de passe**.
 
+> Voir aussi le [Guide d'utilisation simplifié](GUIDE_UTILISATION.md) pour la prise en main quotidienne (étudiant et professeur).
+
 ## Architecture du projet
 
 ```text
