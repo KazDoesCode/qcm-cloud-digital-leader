@@ -1549,3 +1549,15 @@ table.data-table tbody tr:hover {
 .rev-glossary-item strong {
   color: var(--text);
 }
+
+.site-footer {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 16px 20px 28px 20px;
+  border-top: 1px solid var(--border-light);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
