@@ -79,7 +79,14 @@ Deux méthodes simples :
 
 ---
 
-## 4. Changer le lien secret ou le mot de passe prof
+## 4. Ajouter un logo (ex. logo Google)
+
+Déposez votre image dans le dossier `public/images/` en la nommant `logo.png` (`public/images/logo.png`).
+Elle s'affichera automatiquement à côté du titre dans la barre supérieure (côté étudiant et côté prof) après déploiement.
+
+---
+
+## 5. Changer le lien secret ou le mot de passe prof
 
 Dans le dashboard Cloudflare :
 **Workers & Pages → `qcm-cloud-digital-leader` → Settings → Variables and Secrets** :

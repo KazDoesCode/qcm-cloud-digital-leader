@@ -17,6 +17,9 @@
     if (window.Store && window.Store.initThemeToggle) {
       window.Store.initThemeToggle("btn-theme-toggle");
     }
+    if (window.Store && window.Store.initSiteLogo) {
+      window.Store.initSiteLogo("site-logo");
+    }
 
     if (window.APP_CONFIG) {
       document.title = window.APP_CONFIG.appTitle || document.title;

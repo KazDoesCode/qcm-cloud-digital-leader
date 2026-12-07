@@ -20,8 +20,11 @@ export function renderTeacherHtml(teacherPath) {
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="site-title">Espace prof — Google Cloud Digital Leader</div>
-        <div class="site-sub">Suivi centralisé des étudiants et gestion de la banque de questions</div>
+        <img id="site-logo" class="site-logo hidden" src="/images/logo.png" alt="Logo">
+        <div>
+          <div class="site-title">Espace prof — Google Cloud Digital Leader</div>
+          <div class="site-sub">Suivi centralisé des étudiants et gestion de la banque de questions</div>
+        </div>
       </div>
       <div class="top-nav" style="align-items: center; gap: 8px;">
         <button type="button" id="btn-theme-toggle" class="btn btn-secondary btn-sm">Mode sombre</button>
@@ -1005,6 +1008,9 @@ export const TEACHER_APP_JS = `/**
   function init() {
     if (window.Store && window.Store.initThemeToggle) {
       window.Store.initThemeToggle("btn-theme-toggle");
+    }
+    if (window.Store && window.Store.initSiteLogo) {
+      window.Store.initSiteLogo("site-logo");
     }
     document.getElementById("teacher-login-form").addEventListener("submit", submitLogin);
     document.getElementById("btn-teacher-logout").addEventListener("click", logout);

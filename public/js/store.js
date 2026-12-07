@@ -727,6 +727,18 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
     }
   }
 
+  function initSiteLogo(imgId) {
+    const img = document.getElementById(imgId);
+    if (!img) return;
+    if (img.complete && img.naturalWidth > 0) {
+      img.classList.remove("hidden");
+      return;
+    }
+    img.addEventListener("load", () => {
+      if (img.naturalWidth > 0) img.classList.remove("hidden");
+    });
+  }
+
   applyTheme(getPreferredTheme());
 
   window.Store = {
@@ -755,6 +767,7 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
     formatDateTime,
     downloadTextFile,
     escapeHtml,
-    initThemeToggle
+    initThemeToggle,
+    initSiteLogo
   };
 })();
