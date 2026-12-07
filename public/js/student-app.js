@@ -14,6 +14,10 @@
   }
 
   async function init() {
+    if (window.Store && window.Store.initThemeToggle) {
+      window.Store.initThemeToggle("btn-theme-toggle");
+    }
+
     if (window.APP_CONFIG) {
       document.title = window.APP_CONFIG.appTitle || document.title;
       const titleEl = document.getElementById("site-title");

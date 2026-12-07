@@ -24,6 +24,7 @@ export function renderTeacherHtml(teacherPath) {
         <div class="site-sub">Suivi centralisé des étudiants et gestion de la banque de questions</div>
       </div>
       <div class="top-nav" style="align-items: center; gap: 8px;">
+        <button type="button" id="btn-theme-toggle" class="btn btn-secondary btn-sm">Mode sombre</button>
         <a href="/" class="btn btn-secondary btn-sm" style="text-decoration: none;">Vue étudiant</a>
         <button type="button" id="btn-teacher-refresh" class="btn btn-secondary btn-sm hidden">Actualiser</button>
         <button type="button" id="btn-teacher-logout" class="btn btn-ghost btn-sm hidden">Déconnexion</button>
@@ -1002,6 +1003,9 @@ export const TEACHER_APP_JS = `/**
   }
 
   function init() {
+    if (window.Store && window.Store.initThemeToggle) {
+      window.Store.initThemeToggle("btn-theme-toggle");
+    }
     document.getElementById("teacher-login-form").addEventListener("submit", submitLogin);
     document.getElementById("btn-teacher-logout").addEventListener("click", logout);
     document.getElementById("btn-teacher-refresh").addEventListener("click", async () => {
