@@ -103,6 +103,23 @@
     showToast("Déconnecté.");
   }
 
+  function setMainView(view) {
+    const viewStudent = document.getElementById("view-student");
+    const viewRevisions = document.getElementById("view-revisions");
+    const tabQcm = document.getElementById("nav-tab-qcm");
+    const tabRev = document.getElementById("nav-tab-revisions");
+    const isRevisions = view === "revisions";
+
+    if (viewStudent) viewStudent.classList.toggle("hidden", isRevisions);
+    if (viewRevisions) viewRevisions.classList.toggle("hidden", !isRevisions);
+    if (tabQcm) tabQcm.classList.toggle("active", !isRevisions);
+    if (tabRev) tabRev.classList.toggle("active", isRevisions);
+
+    if (isRevisions && window.RevisionsUI) {
+      window.RevisionsUI.init();
+    }
+  }
+
   async function init() {
     if (window.Store && window.Store.initSiteLogo) {
       window.Store.initSiteLogo("site-logo");
@@ -114,7 +131,16 @@
       const subEl = document.getElementById("site-sub");
       if (titleEl) titleEl.textContent = window.APP_CONFIG.appTitle;
       if (subEl) subEl.textContent = window.APP_CONFIG.appSubtitle;
+      if (window.APP_CONFIG.certificationUrl) {
+        ["certif-header-link", "certif-badge-link", "certif-rev-link"].forEach(id => {
+          const link = document.getElementById(id);
+          if (link) link.href = window.APP_CONFIG.certificationUrl;
+        });
+      }
     }
+
+    document.getElementById("nav-tab-qcm").addEventListener("click", () => setMainView("qcm"));
+    document.getElementById("nav-tab-revisions").addEventListener("click", () => setMainView("revisions"));
 
     document.getElementById("tab-student-login").addEventListener("click", () => setAuthMode("login"));
     document.getElementById("tab-student-register").addEventListener("click", () => setAuthMode("register"));

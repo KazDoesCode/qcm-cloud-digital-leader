@@ -18,6 +18,11 @@
           <div class="site-sub" id="site-sub">Entraînement par domaine et examen blanc</div>
         </div>
       </div>
+      <nav class="top-nav" aria-label="Navigation principale">
+        <button type="button" id="nav-tab-qcm" class="nav-tab active">Entraînement QCM</button>
+        <button type="button" id="nav-tab-revisions" class="nav-tab">Fiches &amp; Lexique <span class="nav-tab-badge">Révisions</span></button>
+        <a id="certif-header-link" class="nav-tab nav-link-external" href="https://www.skills.google/paths/9?locale=fr" target="_blank" rel="noopener noreferrer">Parcours Google Skills &#8599;</a>
+      </nav>
     </div>
   </header>
 
@@ -91,9 +96,12 @@
           <div class="panel-header">
             <div>
               <h1>Séries d'entraînement</h1>
-              <p class="lead">Saisissez votre prénom et nom puis choisissez un domaine ou un examen blanc. Votre avancement est enregistré automatiquement.</p>
+              <p class="lead">Connectez-vous puis choisissez un domaine, un mix sur mesure ou un examen blanc. Votre avancement est enregistré automatiquement.</p>
             </div>
-            <img src="/images/Cloud-Digital-Leader.png" alt="Certification Google Cloud Digital Leader" class="cert-badge">
+            <a id="certif-badge-link" class="cert-link-box" href="https://www.skills.google/paths/9?locale=fr" target="_blank" rel="noopener noreferrer" title="Ouvrir le parcours officiel Google Cloud Digital Leader sur Google Skills">
+              <img src="/images/Cloud-Digital-Leader.png" alt="Certification Google Cloud Digital Leader" class="cert-badge">
+              <span class="cert-link-label">Parcours officiel &#8599;</span>
+            </a>
           </div>
 
           <div class="toolbar-inline">
@@ -261,11 +269,55 @@
       </div>
 
     </section>
+
+    <!-- Vue Révisions & Lexique -->
+    <section id="view-revisions" class="main-narrow hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h1>Fiches de révision &amp; Lexique bilingue</h1>
+            <p class="lead">Synthèse opérationnelle, duels décisionnels, 35 réflexes d'examen et lexique officiel des sigles CDL.</p>
+          </div>
+          <a id="certif-rev-link" class="btn btn-primary btn-sm" href="https://www.skills.google/paths/9?locale=fr" target="_blank" rel="noopener noreferrer">
+            Certification Google Skills &#8599;
+          </a>
+        </div>
+
+        <div id="rev-bilingual-alert" class="rev-notice-box"></div>
+
+        <div class="rev-nav-bar">
+          <div class="subtab-group" id="rev-subtabs">
+            <button type="button" class="subtab-btn active" data-rev-tab="domains">Fiches Domaines</button>
+            <button type="button" class="subtab-btn" data-rev-tab="duels">12 Duels</button>
+            <button type="button" class="subtab-btn" data-rev-tab="reflexes">35 Réflexes</button>
+            <button type="button" class="subtab-btn" data-rev-tab="tables">Tableaux comparatifs</button>
+            <button type="button" class="subtab-btn" data-rev-tab="acronyms">Lexique Sigles</button>
+            <button type="button" class="subtab-btn" data-rev-tab="glossary">Glossaire</button>
+          </div>
+        </div>
+
+        <div id="rev-filter-bar" class="rev-toolbar">
+          <input type="search" id="rev-search-input" class="input" placeholder="Rechercher un sigle, service, mot-clé...">
+          <select id="rev-domain-filter" class="select">
+            <option value="ALL">Tous les domaines (D1 à D6)</option>
+            <option value="D1">Domaine 1 : Transformation digitale</option>
+            <option value="D2">Domaine 2 : Données</option>
+            <option value="D3">Domaine 3 : Intelligence Artificielle</option>
+            <option value="D4">Domaine 4 : Infra &amp; Applications</option>
+            <option value="D5">Domaine 5 : Confiance &amp; Sécurité</option>
+            <option value="D6">Domaine 6 : Opérations &amp; FinOps</option>
+          </select>
+        </div>
+
+        <div id="revisions-content"></div>
+      </div>
+    </section>
   </main>
 
   <div id="app-toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="/data/config.js"></script>
+  <script src="/data/revisions.js"></script>
   <script src="/data/questions/d1.js"></script>
   <script src="/data/questions/d2.js"></script>
   <script src="/data/questions/d3.js"></script>
@@ -275,6 +327,7 @@
 
   <script src="/js/store.js"></script>
   <script src="/js/quiz.js"></script>
+  <script src="/js/revisions.js"></script>
   <script src="/js/student-app.js"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 window.APP_CONFIG = {
   appTitle: "QCM - Google Cloud Digital Leader",
   appSubtitle: "Entraînement par domaine et examen blanc",
+  certificationUrl: "https://www.skills.google/paths/9?locale=fr",
 
   // Seuil de réussite visé (en %)
   passThreshold: 85,
