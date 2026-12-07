@@ -1,5 +1,5 @@
 /**
- * Domaine 1 — La transformation numérique avec Google Cloud
+ * Domaine 1 - La transformation numérique avec Google Cloud
  *
  * Pour ajouter ou modifier une question, éditez simplement un objet ci-dessous :
  * - id          : identifiant numérique unique

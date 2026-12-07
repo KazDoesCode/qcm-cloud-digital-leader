@@ -1,4 +1,4 @@
-# QCM d'entraînement — Google Cloud Digital Leader (Cloudflare Workers + D1)
+# QCM d'entraînement - Google Cloud Digital Leader (Cloudflare Workers + D1)
 
 Application QCM sobre pour les étudiants avec **suivi centralisé dans Cloudflare D1** et **Espace prof invisible côté étudiant**, accessible uniquement via votre **lien secret personnel + mot de passe**.
 
@@ -50,7 +50,7 @@ npx wrangler d1 migrations apply qcm-cdl-db --remote
 
 ### 3. Configurer vos 3 secrets Cloudflare (jamais dans le code !)
 ```bash
-# 1) Votre lien secret personnel (ex : /prof-9k4m2x7q8p) — gardez-le pour vous
+# 1) Votre lien secret personnel (ex : /prof-9k4m2x7q8p) - gardez-le pour vous
 npx wrangler secret put TEACHER_PATH
 
 # 2) Votre mot de passe Espace prof (10+ caractères recommandés)

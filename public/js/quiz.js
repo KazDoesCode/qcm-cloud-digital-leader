@@ -101,7 +101,7 @@
             ? `${domStat.progressPct} % (${domStat.answered}/${domStat.total})`
             : "0 %";
 
-        let scoreHtml = "—";
+        let scoreHtml = "-";
         if (best !== undefined) {
           const cls = best >= (window.APP_CONFIG.passThreshold || 85) ? "text-ok" : "";
           scoreHtml = `<span class="${cls}">${best} %</span>`;
@@ -111,7 +111,7 @@
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><div class="cell-main">Domaine ${d.num} — ${window.Store.escapeHtml(d.title)}</div></td>
+          <td><div class="cell-main">Domaine ${d.num} - ${window.Store.escapeHtml(d.title)}</div></td>
           <td class="num">${domQs.length}</td>
           <td class="num">${d.duration} min</td>
           <td class="num">${progText}</td>
@@ -170,7 +170,7 @@
       studentName: student.name,
       type: "domain",
       domainId,
-      title: `Domaine ${dom.num} — ${dom.title}`,
+      title: `Domaine ${dom.num} - ${dom.title}`,
       questions: qs,
       durationSec: (dom.duration || 30) * 60,
       instantFeedback: instant
@@ -289,7 +289,7 @@
     const domObj = window.APP_CONFIG.domains.find(d => d.id === q.domain);
 
     document.getElementById("q-progress").textContent =
-      `Question ${session.index + 1} sur ${total} • ${domObj ? "Domaine " + domObj.num : q.domain} — ${q.notion || ""}`;
+      `Question ${session.index + 1} sur ${total} • ${domObj ? "Domaine " + domObj.num : q.domain} - ${q.notion || ""}`;
     document.getElementById("question-text").textContent = q.q;
 
     const flagBtn = document.getElementById("btn-flag");
@@ -448,7 +448,7 @@
 
     const syncNote = synced ? "Résultat enregistré en ligne." : "Résultat enregistré localement.";
 
-    document.getElementById("res-title").textContent = `Résultat — ${session.title}`;
+    document.getElementById("res-title").textContent = `Résultat - ${session.title}`;
     document.getElementById("res-subtitle").textContent =
       pct >= threshold
         ? `${session.studentName} • Objectif atteint (seuil ${threshold} %). ${syncNote}`
@@ -477,7 +477,7 @@
           const dpct = Math.round((st.ok / st.total) * 100);
           return `
             <tr>
-              <td>Domaine ${st.num} — ${window.Store.escapeHtml(st.title)}</td>
+              <td>Domaine ${st.num} - ${window.Store.escapeHtml(st.title)}</td>
               <td class="num">${st.ok} / ${st.total}</td>
               <td class="num ${dpct >= threshold ? "text-ok" : dpct < 70 ? "text-ko" : ""}">${dpct} %</td>
             </tr>
@@ -502,7 +502,7 @@
           let tag = "";
           if (oIdx === q.answer) {
             cls += " r-correct";
-            tag = userAns === oIdx ? " (Votre réponse — Correct)" : " (Bonne réponse)";
+            tag = userAns === oIdx ? " (Votre réponse - Correct)" : " (Bonne réponse)";
           } else if (oIdx === userAns) {
             cls += " r-wrong";
             tag = " (Votre réponse)";

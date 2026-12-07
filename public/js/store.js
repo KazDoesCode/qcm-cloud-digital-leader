@@ -203,7 +203,7 @@
 
   function buildDomainJsFileContent(domainId) {
     const dom = window.APP_CONFIG.domains.find(d => d.id === domainId);
-    const title = dom ? `Domaine ${dom.num} — ${dom.title}` : domainId;
+    const title = dom ? `Domaine ${dom.num} - ${dom.title}` : domainId;
     const list = getQuestionsByDomain(domainId);
     return `/**
  * ${title}
@@ -656,9 +656,9 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
      ======================================================================== */
 
   function formatDateTime(iso) {
-    if (!iso) return "—";
+    if (!iso) return "-";
     const d = new Date(iso);
-    if (isNaN(d.getTime())) return "—";
+    if (isNaN(d.getTime())) return "-";
     const dd = String(d.getDate()).padStart(2, "0");
     const mm = String(d.getMonth() + 1).padStart(2, "0");
     const yyyy = d.getFullYear();

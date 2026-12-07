@@ -1,5 +1,5 @@
 /**
- * Domaine 2 — Explorer la transformation des données avec Google Cloud
+ * Domaine 2 - Explorer la transformation des données avec Google Cloud
  *
  * Pour ajouter ou modifier une question, éditez simplement un objet ci-dessous :
  * - id          : identifiant numérique unique

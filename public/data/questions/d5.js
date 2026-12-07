@@ -1,5 +1,5 @@
 /**
- * Domaine 5 — Confiance et sécurité avec Google Cloud
+ * Domaine 5 - Confiance et sécurité avec Google Cloud
  *
  * Pour ajouter ou modifier une question, éditez simplement un objet ci-dessous :
  * - id          : identifiant numérique unique

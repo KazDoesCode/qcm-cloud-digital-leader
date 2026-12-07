@@ -12,7 +12,7 @@
     "binding": "ASSETS"
   },
 
-  // Base SQL Cloudflare D1 — créez-la puis remplacez database_id ci-dessous
+  // Base SQL Cloudflare D1 - créez-la puis remplacez database_id ci-dessous
   "d1_databases": [
     {
       "binding": "DB",

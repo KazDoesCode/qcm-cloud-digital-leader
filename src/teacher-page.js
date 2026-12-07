@@ -12,7 +12,7 @@ export function renderTeacherHtml(teacherPath) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Espace prof — QCM Google Cloud Digital Leader</title>
+  <title>Espace prof - QCM Google Cloud Digital Leader</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -22,7 +22,7 @@ export function renderTeacherHtml(teacherPath) {
       <div class="brand">
         <img id="site-logo" class="site-logo" src="/images/header_logo.png" alt="Google Cloud">
         <div>
-          <div class="site-title">Espace prof — Google Cloud Digital Leader</div>
+          <div class="site-title">Espace prof - Google Cloud Digital Leader</div>
           <div class="site-sub">Suivi centralisé des étudiants et gestion de la banque de questions</div>
         </div>
       </div>
@@ -79,12 +79,12 @@ export function renderTeacherHtml(teacherPath) {
           </div>
           <div class="kpi-cell">
             <div class="kpi-label">Score moyen</div>
-            <div class="kpi-value" id="kpi-avg-score">—</div>
+            <div class="kpi-value" id="kpi-avg-score">-</div>
             <div class="kpi-sub">Sur les étudiants actifs</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-label">Avancement moyen</div>
-            <div class="kpi-value" id="kpi-avg-progress">—</div>
+            <div class="kpi-value" id="kpi-avg-progress">-</div>
             <div class="kpi-sub">Part de la banque couverte</div>
           </div>
           <div class="kpi-cell">
@@ -149,7 +149,7 @@ export function renderTeacherHtml(teacherPath) {
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
               <button type="button" id="btn-back-students" class="btn btn-secondary btn-sm">← Retour à la liste</button>
               <h1 id="detail-student-name" style="margin:0;">Étudiant</h1>
-              <span id="detail-student-badge" class="badge">—</span>
+              <span id="detail-student-badge" class="badge">-</span>
             </div>
             <button type="button" id="btn-delete-student" class="btn btn-danger-outline btn-sm">Supprimer l'étudiant</button>
           </div>
@@ -162,7 +162,7 @@ export function renderTeacherHtml(teacherPath) {
             </div>
             <div class="kpi-cell">
               <div class="kpi-label">Score global</div>
-              <div class="kpi-value" id="detail-kpi-score">—</div>
+              <div class="kpi-value" id="detail-kpi-score">-</div>
               <div class="kpi-sub">Sur les questions répondues</div>
             </div>
             <div class="kpi-cell">
@@ -172,7 +172,7 @@ export function renderTeacherHtml(teacherPath) {
             </div>
             <div class="kpi-cell">
               <div class="kpi-label">Dernière activité</div>
-              <div class="kpi-value" id="detail-kpi-activity" style="font-size:15px; padding-top:4px;">—</div>
+              <div class="kpi-value" id="detail-kpi-activity" style="font-size:15px; padding-top:4px;">-</div>
               <div class="kpi-sub" id="detail-kpi-attempts">0 session(s)</div>
             </div>
           </div>
@@ -364,7 +364,7 @@ export function renderTeacherHtml(teacherPath) {
 }
 
 export const TEACHER_APP_JS = `/**
- * Client Espace prof — connecté aux endpoints authentifiés /api/teacher/* (Cloudflare Worker + D1).
+ * Client Espace prof - connecté aux endpoints authentifiés /api/teacher/* (Cloudflare Worker + D1).
  */
 (function () {
   const LETTERS = ["A", "B", "C", "D"];
@@ -552,8 +552,8 @@ export const TEACHER_APP_JS = `/**
     document.getElementById("kpi-student-count").textContent = String(totalCount);
     document.getElementById("kpi-student-sub").textContent =
       totalCount > 0 ? activeStats.length + " actif(s)" : "Aucun étudiant enregistré";
-    document.getElementById("kpi-avg-score").textContent = avgScore !== null ? avgScore + " %" : "—";
-    document.getElementById("kpi-avg-progress").textContent = totalCount > 0 ? avgProgress + " %" : "—";
+    document.getElementById("kpi-avg-score").textContent = avgScore !== null ? avgScore + " %" : "-";
+    document.getElementById("kpi-avg-progress").textContent = totalCount > 0 ? avgProgress + " %" : "-";
 
     const riskEl = document.getElementById("kpi-at-risk");
     riskEl.textContent = String(atRiskCount);
@@ -567,7 +567,7 @@ export const TEACHER_APP_JS = `/**
     document.getElementById("students-thead-row").innerHTML =
       "<th>Étudiant</th>" +
       domains
-        .map(d => '<th class="num" title="Domaine ' + d.num + " — " + window.Store.escapeHtml(d.title) + '">' + window.Store.escapeHtml(d.shortLabel) + "</th>")
+        .map(d => '<th class="num" title="Domaine ' + d.num + " - " + window.Store.escapeHtml(d.title) + '">' + window.Store.escapeHtml(d.shortLabel) + "</th>")
         .join("") +
       '<th class="num">Global</th><th class="num">Score</th><th>Statut</th><th class="num">Dernière activité</th>';
 
@@ -613,7 +613,7 @@ export const TEACHER_APP_JS = `/**
         })
         .join("");
 
-      const scoreText = st.globalScorePct !== null ? st.globalScorePct + " %" : "—";
+      const scoreText = st.globalScorePct !== null ? st.globalScorePct + " %" : "-";
       const scoreClass =
         st.globalScorePct === null
           ? "muted"
@@ -668,7 +668,7 @@ export const TEACHER_APP_JS = `/**
     document.getElementById("detail-kpi-progress-sub").textContent = st.globalAnswered + " / " + st.globalTotal + " questions";
 
     const scEl = document.getElementById("detail-kpi-score");
-    scEl.textContent = st.globalScorePct !== null ? st.globalScorePct + " %" : "—";
+    scEl.textContent = st.globalScorePct !== null ? st.globalScorePct + " %" : "-";
     scEl.className =
       "kpi-value " +
       (st.globalScorePct === null ? "" : st.globalScorePct >= 85 ? "text-ok" : st.globalScorePct < 70 ? "text-ko" : "");
@@ -680,7 +680,7 @@ export const TEACHER_APP_JS = `/**
 
     document.getElementById("detail-domains-tbody").innerHTML = st.domainStats
       .map(ds => {
-        const scoreDisplay = ds.scorePct !== null ? ds.scorePct + " %" : "—";
+        const scoreDisplay = ds.scorePct !== null ? ds.scorePct + " %" : "-";
         const barCls = ds.scorePct === null ? "" : ds.scorePct >= 85 ? "ok" : ds.scorePct < 70 ? "ko" : "";
         let stateBadge = '<span class="muted">Non commencé</span>';
         if (ds.answered > 0) {
@@ -689,7 +689,7 @@ export const TEACHER_APP_JS = `/**
           else stateBadge = '<span class="badge badge-warn">À consolider</span>';
         }
         return (
-          '<tr><td><div class="cell-main">' + window.Store.escapeHtml(ds.shortLabel) + " — " + window.Store.escapeHtml(ds.title) + "</div></td>" +
+          '<tr><td><div class="cell-main">' + window.Store.escapeHtml(ds.shortLabel) + " - " + window.Store.escapeHtml(ds.title) + "</div></td>" +
           '<td class="num">' + ds.answered + "/" + ds.total + "</td>" +
           '<td class="num"><span class="mini-bar"><span class="mini-bar-fill ' + barCls + '" style="width:' + (ds.scorePct || 0) + '%"></span></span>' + scoreDisplay + "</td>" +
           "<td>" + stateBadge + "</td></tr>"
@@ -728,7 +728,7 @@ export const TEACHER_APP_JS = `/**
     domSelect.innerHTML =
       '<option value="all">Tous les domaines</option>' +
       window.APP_CONFIG.domains
-        .map(d => '<option value="' + d.id + '">' + d.shortLabel + " — " + window.Store.escapeHtml(d.title) + "</option>")
+        .map(d => '<option value="' + d.id + '">' + d.shortLabel + " - " + window.Store.escapeHtml(d.title) + "</option>")
         .join("");
     domSelect.value = detailDomainFilter;
 
@@ -826,7 +826,7 @@ export const TEACHER_APP_JS = `/**
     domSelect.innerHTML =
       '<option value="all">Tous les domaines</option>' +
       window.APP_CONFIG.domains
-        .map(d => '<option value="' + d.id + '">' + d.shortLabel + " — " + window.Store.escapeHtml(d.title) + "</option>")
+        .map(d => '<option value="' + d.id + '">' + d.shortLabel + " - " + window.Store.escapeHtml(d.title) + "</option>")
         .join("");
     domSelect.value = qDomainFilter;
 
@@ -892,7 +892,7 @@ export const TEACHER_APP_JS = `/**
 
     const domSelect = document.getElementById("qe-domain");
     domSelect.innerHTML = window.APP_CONFIG.domains
-      .map(d => '<option value="' + d.id + '">' + d.shortLabel + " — " + window.Store.escapeHtml(d.title) + "</option>")
+      .map(d => '<option value="' + d.id + '">' + d.shortLabel + " - " + window.Store.escapeHtml(d.title) + "</option>")
       .join("");
     domSelect.value = existing ? existing.domain : qDomainFilter !== "all" ? qDomainFilter : "D1";
     document.getElementById("qe-notion").value = existing ? existing.notion || "" : "";

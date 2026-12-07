@@ -1,5 +1,5 @@
 /**
- * Domaine 3 — Innover avec l'intelligence artificielle de Google Cloud
+ * Domaine 3 - Innover avec l'intelligence artificielle de Google Cloud
  *
  * Pour ajouter ou modifier une question, éditez simplement un objet ci-dessous :
  * - id          : identifiant numérique unique

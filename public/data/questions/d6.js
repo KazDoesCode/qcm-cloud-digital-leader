@@ -1,5 +1,5 @@
 /**
- * Domaine 6 — Scaling avec la suite Google Cloud Operations
+ * Domaine 6 - Scaling avec la suite Google Cloud Operations
  *
  * Pour ajouter ou modifier une question, éditez simplement un objet ci-dessous :
  * - id          : identifiant numérique unique

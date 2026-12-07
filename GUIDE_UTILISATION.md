@@ -1,4 +1,4 @@
-# Guide d'utilisation simplifié — QCM Google Cloud Digital Leader
+# Guide d'utilisation simplifié - QCM Google Cloud Digital Leader
 
 Ce guide explique comment utiliser l'application au quotidien côté **étudiant** et côté **professeur**.
 
@@ -50,12 +50,12 @@ L'Espace prof n'apparaît nulle part sur le site étudiant. Il est accessible un
 
 Deux méthodes simples :
 
-### Méthode A — En direct depuis l'Espace prof (sans code)
+### Méthode A - En direct depuis l'Espace prof (sans code)
 1. Ouvrez l'onglet **Banque de questions** dans l'Espace prof.
 2. Cliquez sur **+ Ajouter une question** (ou **Modifier** / **Suppr.** sur une question existante).
 3. Enregistrez : la modification est sauvegardée dans Cloudflare D1 et **immédiatement visible** pour tous les étudiants.
 
-### Méthode B — Dans les fichiers du projet (`d1.js` à `d6.js`)
+### Méthode B - Dans les fichiers du projet (`d1.js` à `d6.js`)
 1. Ouvrez le fichier du domaine concerné dans `public/data/questions/` (`d1.js` à `d6.js`).
 2. Ajoutez ou modifiez un bloc question :
    ```js

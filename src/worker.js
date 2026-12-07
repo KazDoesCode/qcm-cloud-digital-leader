@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker — QCM Google Cloud Digital Leader
+ * Cloudflare Worker - QCM Google Cloud Digital Leader
  *
  * Sécurité implémentée :
  * - Aucun lien ni asset Espace prof dans public/ (servi uniquement sur env.TEACHER_PATH)
@@ -269,7 +269,7 @@ async function clearLoginFailures(env, ipHash) {
 }
 
 /* ==========================================================================
-   Helpers D1 — Lecture / écriture étudiants & questions
+   Helpers D1 - Lecture / écriture étudiants & questions
    ========================================================================== */
 
 async function fetchQuestionOverrides(env) {

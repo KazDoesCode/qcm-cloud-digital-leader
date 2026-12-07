@@ -2,7 +2,7 @@
  * Configuration publique de l'application QCM Google Cloud Digital Leader.
  */
 window.APP_CONFIG = {
-  appTitle: "QCM — Google Cloud Digital Leader",
+  appTitle: "QCM - Google Cloud Digital Leader",
   appSubtitle: "Entraînement par domaine et examen blanc",
 
   // Seuil de réussite visé (en %)
