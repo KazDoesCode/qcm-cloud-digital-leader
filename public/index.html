@@ -77,6 +77,29 @@
             <button type="button" id="btn-start-exam" class="btn btn-primary">Lancer l'examen blanc</button>
           </div>
 
+          <div class="mix-box">
+            <div class="mix-header">
+              <div>
+                <h2 style="margin-bottom: 2px;">Entraînement sur mesure - Mix de domaines</h2>
+                <div class="muted" id="mix-summary">Cochez les domaines à mélanger et choisissez votre format.</div>
+              </div>
+              <button type="button" id="btn-mix-toggle-all" class="btn btn-secondary btn-sm">Tout désélectionner</button>
+            </div>
+
+            <div class="mix-domains-grid" id="mix-domains-list"></div>
+
+            <div class="mix-controls-row">
+              <div class="mix-format-group" id="mix-formats-group"></div>
+              <div class="mix-actions-right">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="opt-mix-instant" checked>
+                  Correction immédiate
+                </label>
+                <button type="button" id="btn-start-custom-mix" class="btn btn-primary">Lancer la série</button>
+              </div>
+            </div>
+          </div>
+
           <h2>Tests par domaine</h2>
           <div class="table-wrap">
             <table class="data-table">

@@ -43,6 +43,8 @@
     });
 
     document.getElementById("btn-start-exam").addEventListener("click", () => window.QuizUI.startFullExam());
+    document.getElementById("btn-mix-toggle-all").addEventListener("click", () => window.QuizUI.toggleAllMixDomains());
+    document.getElementById("btn-start-custom-mix").addEventListener("click", () => window.QuizUI.startCustomMix());
     document.getElementById("btn-retry-wrong").addEventListener("click", () => window.QuizUI.startWrongPool());
     document.getElementById("btn-quiz-quit").addEventListener("click", () => window.QuizUI.goHome(false));
     document.getElementById("btn-flag").addEventListener("click", () => window.QuizUI.toggleFlag());

@@ -157,7 +157,7 @@ export function renderTeacherHtml(teacherPath) {
             <div class="kpi-cell">
               <div class="kpi-label">Avancement global</div>
               <div class="kpi-value" id="detail-kpi-progress">0 %</div>
-              <div class="kpi-sub" id="detail-kpi-progress-sub">0 / 180 questions</div>
+              <div class="kpi-sub" id="detail-kpi-progress-sub">0 / 600 questions</div>
             </div>
             <div class="kpi-cell">
               <div class="kpi-label">Score global</div>

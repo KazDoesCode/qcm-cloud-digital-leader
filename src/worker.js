@@ -17,6 +17,7 @@ const SESSION_TTL_SEC = 12 * 60 * 60; // 12 heures
 const MAX_LOGIN_FAILS = 8;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const VALID_DOMAINS = new Set(["D1", "D2", "D3", "D4", "D5", "D6"]);
+const STATIC_MAX_QUESTION_ID = 600;
 
 /* ==========================================================================
    Utilitaires cryptographiques & sécurité (Web Crypto API)
@@ -294,7 +295,7 @@ async function fetchQuestionOverrides(env) {
         answer: Number(row.answer),
         explanation: row.explanation || ""
       };
-      if (obj.id <= 180) {
+      if (obj.id <= STATIC_MAX_QUESTION_ID) {
         updated[obj.id] = obj;
       } else {
         added.push(obj);
@@ -422,8 +423,8 @@ async function handleStudentSession(request, env) {
   }
 
   const now = new Date().toISOString();
-  const type = ["domain", "exam", "wrong"].includes(body.type) ? body.type : "domain";
-  const domainId = typeof body.domainId === "string" ? body.domainId.slice(0, 16) : null;
+  const type = ["domain", "exam", "wrong", "custom"].includes(body.type) ? body.type : "domain";
+  const domainId = typeof body.domainId === "string" ? body.domainId.slice(0, 24) : null;
   const title = String(body.title || "Session QCM").trim().slice(0, 160);
   const scorePct = Math.max(0, Math.min(100, Math.round(Number(body.scorePct) || 0)));
   const correctCount = Math.max(0, Math.min(items.length, Math.round(Number(body.correctCount) || 0)));
@@ -655,8 +656,8 @@ async function handleTeacherSaveQuestion(request, env) {
   let id = Number(body.id);
   if (body.isNew || !Number.isInteger(id) || id < 1) {
     const row = await env.DB.prepare("SELECT MAX(id) AS max_id FROM question_overrides").first();
-    const maxOverride = row && row.max_id ? Number(row.max_id) : 180;
-    id = Math.max(180, maxOverride) + 1;
+    const maxOverride = row && row.max_id ? Number(row.max_id) : STATIC_MAX_QUESTION_ID;
+    id = Math.max(STATIC_MAX_QUESTION_ID, maxOverride) + 1;
   }
 
   await env.DB.prepare(

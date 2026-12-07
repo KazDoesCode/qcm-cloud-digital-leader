@@ -5,6 +5,8 @@
   const LETTERS = ["A", "B", "C", "D"];
   let session = null;
   let timerHandle = null;
+  let selectedMixDomains = null;
+  let selectedMixFormatId = "medium";
 
   function shuffle(arr) {
     const copy = arr.slice();
@@ -136,7 +138,187 @@
       wrongBtn.disabled = existingWrong.length === 0;
     }
 
+    renderMixBuilder(allQs);
+
     showSubScreen("home");
+  }
+
+  function ensureMixState() {
+    if (!selectedMixDomains) {
+      selectedMixDomains = new Set((window.APP_CONFIG.domains || []).map(d => d.id));
+    }
+    const formats = getCustomFormats();
+    if (!formats.some(f => f.id === selectedMixFormatId) && formats.length > 0) {
+      selectedMixFormatId = formats[0].id;
+    }
+  }
+
+  function getCustomFormats() {
+    if (Array.isArray(window.APP_CONFIG.customFormats) && window.APP_CONFIG.customFormats.length > 0) {
+      return window.APP_CONFIG.customFormats;
+    }
+    return [
+      { id: "fast", label: "Rapide", count: 15, durationMinutes: 15 },
+      { id: "medium", label: "Moyen", count: 30, durationMinutes: 35 },
+      { id: "long", label: "Long", count: 60, durationMinutes: 90 }
+    ];
+  }
+
+  function renderMixBuilder(allQs) {
+    ensureMixState();
+    const domains = window.APP_CONFIG.domains || [];
+    const formats = getCustomFormats();
+    const listEl = document.getElementById("mix-domains-list");
+    const formatsEl = document.getElementById("mix-formats-group");
+    const toggleAllBtn = document.getElementById("btn-mix-toggle-all");
+    const startBtn = document.getElementById("btn-start-custom-mix");
+    const summaryEl = document.getElementById("mix-summary");
+
+    if (!listEl || !formatsEl) return;
+
+    listEl.innerHTML = "";
+    domains.forEach(d => {
+      const checked = selectedMixDomains.has(d.id);
+      const label = document.createElement("label");
+      label.className = "mix-domain-chip" + (checked ? " selected" : "");
+      label.innerHTML = `
+        <input type="checkbox" ${checked ? "checked" : ""} value="${d.id}">
+        <span><strong>${window.Store.escapeHtml(d.shortLabel)}</strong> - ${window.Store.escapeHtml(d.title)}</span>
+      `;
+      label.querySelector("input").addEventListener("change", e => {
+        if (e.target.checked) selectedMixDomains.add(d.id);
+        else selectedMixDomains.delete(d.id);
+        renderMixBuilder(window.Store.getAllQuestions());
+      });
+      listEl.appendChild(label);
+    });
+
+    formatsEl.innerHTML = "";
+    formats.forEach(f => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mix-format-btn" + (f.id === selectedMixFormatId ? " active" : "");
+      btn.innerHTML = `
+        <span class="mix-format-label">${window.Store.escapeHtml(f.label)}</span>
+        <span class="mix-format-meta">${f.count} Q • ${f.durationMinutes} min</span>
+      `;
+      btn.addEventListener("click", () => {
+        selectedMixFormatId = f.id;
+        renderMixBuilder(window.Store.getAllQuestions());
+      });
+      formatsEl.appendChild(btn);
+    });
+
+    const allSelected = domains.length > 0 && selectedMixDomains.size === domains.length;
+    if (toggleAllBtn) {
+      toggleAllBtn.textContent = allSelected ? "Tout désélectionner" : "Tout sélectionner";
+    }
+
+    const availablePool = allQs.filter(q => selectedMixDomains.has(q.domain));
+    const activeFmt = formats.find(f => f.id === selectedMixFormatId) || formats[0];
+    const effectiveCount = Math.min(activeFmt.count, availablePool.length);
+
+    if (summaryEl) {
+      if (selectedMixDomains.size === 0) {
+        summaryEl.textContent = "Sélectionnez au moins un domaine pour lancer une série.";
+      } else {
+        const labels = domains.filter(d => selectedMixDomains.has(d.id)).map(d => d.shortLabel).join(", ");
+        summaryEl.textContent = `${selectedMixDomains.size} domaine(s) (${labels}) • ${effectiveCount} questions tirées sur ${availablePool.length} disponibles.`;
+      }
+    }
+    if (startBtn) {
+      startBtn.disabled = effectiveCount === 0;
+    }
+  }
+
+  function toggleAllMixDomains() {
+    ensureMixState();
+    const domains = window.APP_CONFIG.domains || [];
+    if (selectedMixDomains.size === domains.length) {
+      selectedMixDomains.clear();
+    } else {
+      domains.forEach(d => selectedMixDomains.add(d.id));
+    }
+    renderMixBuilder(window.Store.getAllQuestions());
+  }
+
+  function startCustomMix(overrideCfg) {
+    const name = requireStudentName();
+    if (!name) return;
+
+    ensureMixState();
+    const domains = window.APP_CONFIG.domains || [];
+    const formats = getCustomFormats();
+    const chosenDomainIds = overrideCfg
+      ? overrideCfg.domainIds.slice()
+      : domains.filter(d => selectedMixDomains.has(d.id)).map(d => d.id);
+
+    if (chosenDomainIds.length === 0) {
+      if (window.StudentApp && window.StudentApp.showToast) {
+        window.StudentApp.showToast("Sélectionnez au moins un domaine à mixer.");
+      }
+      return;
+    }
+
+    const formatId = overrideCfg ? overrideCfg.formatId : selectedMixFormatId;
+    const fmt = formats.find(f => f.id === formatId) || formats[0];
+    const instant = overrideCfg
+      ? overrideCfg.instantFeedback
+      : Boolean(document.getElementById("opt-mix-instant").checked);
+
+    // Tirage équilibré sur les domaines choisis, puis complétion aléatoire si besoin
+    const buckets = {};
+    let totalAvailable = 0;
+    chosenDomainIds.forEach(dId => {
+      buckets[dId] = shuffle(window.Store.getQuestionsByDomain(dId));
+      totalAvailable += buckets[dId].length;
+    });
+    const targetCount = Math.min(fmt.count, totalAvailable);
+    if (targetCount === 0) return;
+
+    const picked = [];
+    const baseQuota = Math.floor(targetCount / chosenDomainIds.length);
+    let remainder = targetCount % chosenDomainIds.length;
+    const shuffledDomains = shuffle(chosenDomainIds);
+
+    shuffledDomains.forEach(dId => {
+      const take = baseQuota + (remainder > 0 ? 1 : 0);
+      if (remainder > 0) remainder--;
+      picked.push(...buckets[dId].splice(0, take));
+    });
+
+    if (picked.length < targetCount) {
+      let leftovers = [];
+      chosenDomainIds.forEach(dId => {
+        leftovers = leftovers.concat(buckets[dId]);
+      });
+      picked.push(...shuffle(leftovers).slice(0, targetCount - picked.length));
+    }
+
+    const student = window.Store.ensureStudent(name);
+    const shortList = chosenDomainIds.length === domains.length ? "Tous domaines" : chosenDomainIds.join("+");
+    const durationMin =
+      effectiveMinutes(fmt.durationMinutes, fmt.count, picked.length);
+
+    launchSession({
+      studentName: student.name,
+      type: "custom",
+      domainId: chosenDomainIds.length === domains.length ? "ALL" : chosenDomainIds.join(","),
+      title: `Mix ${fmt.label} (${shortList} • ${picked.length} Q)`,
+      questions: shuffle(picked),
+      durationSec: durationMin * 60,
+      instantFeedback: instant,
+      customCfg: {
+        domainIds: chosenDomainIds,
+        formatId: fmt.id,
+        instantFeedback: instant
+      }
+    });
+  }
+
+  function effectiveMinutes(baseMinutes, baseCount, actualCount) {
+    if (!baseCount || actualCount >= baseCount) return baseMinutes;
+    return Math.max(5, Math.round((baseMinutes * actualCount) / baseCount));
   }
 
   function hasActiveSession() {
@@ -225,6 +407,7 @@
     if (!session) return goHome(true);
     if (session.type === "domain") startDomain(session.domainId);
     else if (session.type === "exam") startFullExam();
+    else if (session.type === "custom") startCustomMix(session.customCfg);
     else startWrongPool();
   }
 
@@ -584,6 +767,8 @@
     goHome,
     startDomain,
     startFullExam,
+    startCustomMix,
+    toggleAllMixDomains,
     startWrongPool,
     restartSame,
     checkCurrent,

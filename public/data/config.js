@@ -12,6 +12,13 @@ window.APP_CONFIG = {
   examQuestionsPerDomain: 10,
   examDurationMinutes: 90,
 
+  // Formats du constructeur "Mix de domaines"
+  customFormats: [
+    { id: "fast", label: "Rapide", count: 15, durationMinutes: 15 },
+    { id: "medium", label: "Moyen", count: 30, durationMinutes: 35 },
+    { id: "long", label: "Long", count: 60, durationMinutes: 90 }
+  ],
+
   // Liste des domaines (fichiers correspondants : public/data/questions/d1.js ... d6.js)
   domains: [
     {
