@@ -13,9 +13,12 @@
 import { renderTeacherHtml, TEACHER_APP_JS } from "./teacher-page.js";
 
 const COOKIE_NAME = "cdl_teacher_session";
+const STUDENT_COOKIE_NAME = "cdl_student_session";
 const SESSION_TTL_SEC = 12 * 60 * 60; // 12 heures
+const STUDENT_SESSION_TTL_SEC = 30 * 24 * 60 * 60; // 30 jours
 const MAX_LOGIN_FAILS = 8;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const PBKDF2_ITERATIONS = 100000;
 const VALID_DOMAINS = new Set(["D1", "D2", "D3", "D4", "D5", "D6"]);
 const STATIC_MAX_QUESTION_ID = 600;
 
@@ -67,10 +70,49 @@ async function importHmacKey(secret) {
   );
 }
 
-async function createSessionToken(secret) {
+function toHex(bytes) {
+  return Array.from(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes))
+    .map(b => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function fromHex(hex) {
+  const clean = String(hex || "");
+  const out = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
+async function hashPin(pin, saltHex) {
+  const saltBytes = saltHex ? fromHex(saltHex) : crypto.getRandomValues(new Uint8Array(16));
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw",
+    textEncoder.encode(String(pin)),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt: saltBytes, iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+    keyMaterial,
+    256
+  );
+  return { saltHex: toHex(saltBytes), hashHex: toHex(bits) };
+}
+
+async function verifyPin(pin, saltHex, expectedHashHex) {
+  if (!saltHex || !expectedHashHex) return false;
+  const { hashHex } = await hashPin(pin, saltHex);
+  return timingSafeEqualText(hashHex, expectedHashHex);
+}
+
+async function createSessionToken(secret, extraPayload = {}, ttlSec = SESSION_TTL_SEC) {
   const payloadObj = {
     role: "teacher",
-    exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SEC,
+    ...extraPayload,
+    exp: Math.floor(Date.now() / 1000) + ttlSec,
     jti: crypto.randomUUID()
   };
   const payloadB64 = toBase64Url(textEncoder.encode(JSON.stringify(payloadObj)));
@@ -79,29 +121,29 @@ async function createSessionToken(secret) {
   return `${payloadB64}.${toBase64Url(sig)}`;
 }
 
-async function verifySessionToken(token, secret) {
-  if (!token || !secret || typeof token !== "string") return false;
+async function verifySessionToken(token, secret, expectedRole = "teacher") {
+  if (!token || !secret || typeof token !== "string") return null;
   const parts = token.split(".");
-  if (parts.length !== 2) return false;
+  if (parts.length !== 2) return null;
   const [payloadB64, sigB64] = parts;
-  if (!payloadB64 || !sigB64) return false;
+  if (!payloadB64 || !sigB64) return null;
 
   try {
     const key = await importHmacKey(secret);
     const expectedSig = await crypto.subtle.sign("HMAC", key, textEncoder.encode(payloadB64));
     const expectedB64 = toBase64Url(expectedSig);
     const sigMatch = await timingSafeEqualText(sigB64, expectedB64);
-    if (!sigMatch) return false;
+    if (!sigMatch) return null;
 
     const payloadBytes = fromBase64Url(payloadB64);
     const payload = JSON.parse(new TextDecoder().decode(payloadBytes));
-    if (payload.role !== "teacher") return false;
+    if (payload.role !== expectedRole) return null;
     if (typeof payload.exp !== "number" || payload.exp < Math.floor(Date.now() / 1000)) {
-      return false;
+      return null;
     }
-    return true;
+    return payload;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -117,9 +159,9 @@ function getCookie(request, name) {
   return null;
 }
 
-function buildSessionCookieHeader(token, isHttps, maxAgeSec) {
+function buildSessionCookieHeader(token, isHttps, maxAgeSec, cookieName = COOKIE_NAME) {
   const parts = [
-    `${COOKIE_NAME}=${token}`,
+    `${cookieName}=${token}`,
     "Path=/",
     "HttpOnly",
     "SameSite=Strict",
@@ -306,18 +348,14 @@ async function fetchQuestionOverrides(env) {
   return { updated, added, deletedIds };
 }
 
-async function fetchAllStudentsWithDetails(env) {
-  const [studentsRes, answersRes, bestRes, attemptsRes] = await env.DB.batch([
-    env.DB.prepare("SELECT id, name, is_demo, last_activity FROM students ORDER BY last_activity DESC"),
-    env.DB.prepare("SELECT student_id, question_id, last_answer, is_correct, attempts, wrong_count, last_at FROM student_answers"),
-    env.DB.prepare("SELECT student_id, domain_id, best_score FROM student_best_scores"),
-    env.DB.prepare("SELECT id, student_id, date, type, domain_id, title, score_pct, correct_count, total, elapsed_sec FROM attempts ORDER BY date DESC")
-  ]);
-
+function hydrateStudentRecords(studentsRows, answersRows, bestRows, attemptsRows) {
   const map = {};
-  for (const s of studentsRes.results || []) {
+  for (const s of studentsRows || []) {
     map[s.id] = {
       id: s.id,
+      username: s.username || null,
+      firstName: s.first_name || null,
+      lastName: s.last_name || null,
       name: s.name,
       isDemo: Boolean(s.is_demo),
       lastActivity: s.last_activity || null,
@@ -327,7 +365,7 @@ async function fetchAllStudentsWithDetails(env) {
     };
   }
 
-  for (const a of answersRes.results || []) {
+  for (const a of answersRows || []) {
     if (!map[a.student_id]) continue;
     map[a.student_id].questionResults[a.question_id] = {
       lastAnswer: a.last_answer === null ? null : Number(a.last_answer),
@@ -338,12 +376,12 @@ async function fetchAllStudentsWithDetails(env) {
     };
   }
 
-  for (const b of bestRes.results || []) {
+  for (const b of bestRows || []) {
     if (!map[b.student_id]) continue;
     map[b.student_id].bestDomainScores[b.domain_id] = Number(b.best_score);
   }
 
-  for (const att of attemptsRes.results || []) {
+  for (const att of attemptsRows || []) {
     if (!map[att.student_id]) continue;
     if (map[att.student_id].attempts.length < 50) {
       map[att.student_id].attempts.push({
@@ -363,10 +401,57 @@ async function fetchAllStudentsWithDetails(env) {
   return map;
 }
 
+async function fetchAllStudentsWithDetails(env) {
+  const [studentsRes, answersRes, bestRes, attemptsRes] = await env.DB.batch([
+    env.DB.prepare("SELECT id, username, first_name, last_name, name, is_demo, last_activity FROM students ORDER BY last_activity DESC"),
+    env.DB.prepare("SELECT student_id, question_id, last_answer, is_correct, attempts, wrong_count, last_at FROM student_answers"),
+    env.DB.prepare("SELECT student_id, domain_id, best_score FROM student_best_scores"),
+    env.DB.prepare("SELECT id, student_id, date, type, domain_id, title, score_pct, correct_count, total, elapsed_sec FROM attempts ORDER BY date DESC")
+  ]);
+
+  return hydrateStudentRecords(studentsRes.results, answersRes.results, bestRes.results, attemptsRes.results);
+}
+
+async function fetchSingleStudentWithDetails(env, studentId) {
+  const [studentsRes, answersRes, bestRes, attemptsRes] = await env.DB.batch([
+    env.DB.prepare("SELECT id, username, first_name, last_name, name, is_demo, last_activity FROM students WHERE id = ?").bind(studentId),
+    env.DB.prepare("SELECT student_id, question_id, last_answer, is_correct, attempts, wrong_count, last_at FROM student_answers WHERE student_id = ?").bind(studentId),
+    env.DB.prepare("SELECT student_id, domain_id, best_score FROM student_best_scores WHERE student_id = ?").bind(studentId),
+    env.DB.prepare("SELECT id, student_id, date, type, domain_id, title, score_pct, correct_count, total, elapsed_sec FROM attempts WHERE student_id = ? ORDER BY date DESC LIMIT 50").bind(studentId)
+  ]);
+
+  const map = hydrateStudentRecords(studentsRes.results, answersRes.results, bestRes.results, attemptsRes.results);
+  return map[studentId] || null;
+}
+
 function validateStudentName(name) {
   const clean = String(name || "").trim().replace(/\s+/g, " ");
   if (!clean || clean.length > 80) {
     throw new HttpError(400, "Nom d'étudiant invalide (1 à 80 caractères).");
+  }
+  return clean;
+}
+
+function validateUsername(raw) {
+  const clean = String(raw || "").trim().toLowerCase();
+  if (!/^[a-z0-9._-]{3,32}$/.test(clean)) {
+    throw new HttpError(400, "Nom d'utilisateur invalide (3 à 32 caractères : lettres, chiffres, ., _, -).");
+  }
+  return clean;
+}
+
+function validatePin(raw) {
+  const clean = String(raw || "").trim();
+  if (!/^\d{4}$/.test(clean)) {
+    throw new HttpError(400, "Le code PIN doit contenir exactement 4 chiffres.");
+  }
+  return clean;
+}
+
+function validatePersonName(raw, label) {
+  const clean = String(raw || "").trim().replace(/\s+/g, " ");
+  if (!clean || clean.length > 40) {
+    throw new HttpError(400, `${label} invalide (1 à 40 caractères).`);
   }
   return clean;
 }
@@ -380,10 +465,112 @@ function validateAnswerIndex(val) {
   return n;
 }
 
+async function getStudentSessionSecret(env) {
+  if (!env.SESSION_SECRET) {
+    throw new HttpError(503, "Configuration serveur incomplète (SESSION_SECRET manquant).");
+  }
+  return env.SESSION_SECRET;
+}
+
+async function requireStudentSession(request, env) {
+  const secret = await getStudentSessionSecret(env);
+  const token = getCookie(request, STUDENT_COOKIE_NAME);
+  const payload = await verifySessionToken(token, secret, "student");
+  if (!payload || !payload.sub) {
+    throw new HttpError(401, "Connexion étudiant requise.");
+  }
+  const row = await env.DB.prepare("SELECT id, username, first_name, last_name, name FROM students WHERE id = ?")
+    .bind(payload.sub)
+    .first();
+  if (!row) {
+    throw new HttpError(401, "Session étudiant expirée ou introuvable.");
+  }
+  return row;
+}
+
+async function handleStudentRegister(request, env, isHttps) {
+  const secret = await getStudentSessionSecret(env);
+  const body = await readJsonBody(request, 8 * 1024);
+  const username = validateUsername(body.username);
+  const pin = validatePin(body.pin);
+  const firstName = validatePersonName(body.firstName, "Prénom");
+  const lastName = validatePersonName(body.lastName, "Nom");
+  const fullName = `${firstName} ${lastName}`;
+
+  const existing = await env.DB.prepare("SELECT id FROM students WHERE username = ?").bind(username).first();
+  if (existing) {
+    return jsonResponse({ error: "Ce nom d'utilisateur est déjà utilisé." }, 409);
+  }
+
+  const studentId = `stu_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  const { saltHex, hashHex } = await hashPin(pin);
+  const now = new Date().toISOString();
+
+  await env.DB.prepare(
+    `INSERT INTO students (id, username, first_name, last_name, name, pin_hash, pin_salt, is_demo, last_activity, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`
+  )
+    .bind(studentId, username, firstName, lastName, fullName, hashHex, saltHex, now, now)
+    .run();
+
+  const token = await createSessionToken(secret, { role: "student", sub: studentId, username }, STUDENT_SESSION_TTL_SEC);
+  const student = await fetchSingleStudentWithDetails(env, studentId);
+
+  return jsonResponse(
+    { ok: true, student },
+    201,
+    { "Set-Cookie": buildSessionCookieHeader(token, isHttps, STUDENT_SESSION_TTL_SEC, STUDENT_COOKIE_NAME) }
+  );
+}
+
+async function handleStudentLogin(request, env, isHttps) {
+  const secret = await getStudentSessionSecret(env);
+  const body = await readJsonBody(request, 8 * 1024);
+  const username = validateUsername(body.username);
+  const pin = validatePin(body.pin);
+
+  const ipHash = `student_ip::${await getClientIpHash(request, env)}`;
+  const userHash = `student_user::${await sha256Hex(`${username}::${secret}`)}`;
+
+  const [ipLimit, userLimit] = await Promise.all([
+    checkLoginRateLimit(env, ipHash),
+    checkLoginRateLimit(env, userHash)
+  ]);
+  if (ipLimit.blocked || userLimit.blocked) {
+    const waitMin = Math.max(ipLimit.waitMin || 0, userLimit.waitMin || 0);
+    return jsonResponse(
+      { error: `Trop de tentatives. Réessayez dans ${waitMin} minute(s).` },
+      429
+    );
+  }
+
+  const row = await env.DB.prepare(
+    "SELECT id, username, pin_hash, pin_salt FROM students WHERE username = ?"
+  )
+    .bind(username)
+    .first();
+
+  const pinOk = row ? await verifyPin(pin, row.pin_salt, row.pin_hash) : false;
+  if (!row || !pinOk) {
+    await Promise.all([recordLoginFailure(env, ipHash), recordLoginFailure(env, userHash)]);
+    return jsonResponse({ error: "Nom d'utilisateur ou code PIN incorrect." }, 401);
+  }
+
+  await Promise.all([clearLoginFailures(env, ipHash), clearLoginFailures(env, userHash)]);
+  const token = await createSessionToken(secret, { role: "student", sub: row.id, username: row.username }, STUDENT_SESSION_TTL_SEC);
+  const student = await fetchSingleStudentWithDetails(env, row.id);
+
+  return jsonResponse(
+    { ok: true, student },
+    200,
+    { "Set-Cookie": buildSessionCookieHeader(token, isHttps, STUDENT_SESSION_TTL_SEC, STUDENT_COOKIE_NAME) }
+  );
+}
+
 async function handleStudentSingleAnswer(request, env) {
+  const authStudent = await requireStudentSession(request, env);
   const body = await readJsonBody(request, 16 * 1024);
-  const name = validateStudentName(body.studentName);
-  const studentId = slugifyName(name);
+  const studentId = authStudent.id;
   const qId = Number(body.questionId);
   if (!Number.isInteger(qId) || qId < 1 || qId > 100000) {
     throw new HttpError(400, "Identifiant de question invalide.");
@@ -394,10 +581,8 @@ async function handleStudentSingleAnswer(request, env) {
 
   await env.DB.batch([
     env.DB.prepare(
-      `INSERT INTO students (id, name, is_demo, last_activity, created_at)
-       VALUES (?, ?, 0, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET name = excluded.name, is_demo = 0, last_activity = excluded.last_activity`
-    ).bind(studentId, name, now, now),
+      `UPDATE students SET last_activity = ? WHERE id = ?`
+    ).bind(now, studentId),
     env.DB.prepare(
       `INSERT INTO student_answers (student_id, question_id, last_answer, is_correct, attempts, wrong_count, last_at)
        VALUES (?, ?, ?, ?, 1, ?, ?)
@@ -414,9 +599,9 @@ async function handleStudentSingleAnswer(request, env) {
 }
 
 async function handleStudentSession(request, env) {
+  const authStudent = await requireStudentSession(request, env);
   const body = await readJsonBody(request, 128 * 1024);
-  const name = validateStudentName(body.studentName);
-  const studentId = slugifyName(name);
+  const studentId = authStudent.id;
   const items = Array.isArray(body.items) ? body.items : [];
   if (items.length === 0 || items.length > 250) {
     throw new HttpError(400, "Liste de réponses invalide.");
@@ -433,10 +618,8 @@ async function handleStudentSession(request, env) {
 
   const statements = [
     env.DB.prepare(
-      `INSERT INTO students (id, name, is_demo, last_activity, created_at)
-       VALUES (?, ?, 0, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET name = excluded.name, is_demo = 0, last_activity = excluded.last_activity`
-    ).bind(studentId, name, now, now),
+      `UPDATE students SET last_activity = ? WHERE id = ?`
+    ).bind(now, studentId),
     env.DB.prepare(
       `INSERT INTO attempts (id, student_id, date, type, domain_id, title, score_pct, correct_count, total, elapsed_sec)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
@@ -489,8 +672,8 @@ async function requireTeacherSession(request, env) {
     throw new HttpError(503, "Configuration serveur incomplète (SESSION_SECRET manquant).");
   }
   const token = getCookie(request, COOKIE_NAME);
-  const ok = await verifySessionToken(token, env.SESSION_SECRET);
-  if (!ok) {
+  const payload = await verifySessionToken(token, env.SESSION_SECRET, "teacher");
+  if (!payload) {
     throw new HttpError(401, "Session enseignant requise.");
   }
 }
@@ -527,7 +710,7 @@ async function handleTeacherLogin(request, env, isHttps) {
   }
 
   await clearLoginFailures(env, ipHash);
-  const token = await createSessionToken(env.SESSION_SECRET);
+  const token = await createSessionToken(env.SESSION_SECRET, { role: "teacher" }, SESSION_TTL_SEC);
   console.log(JSON.stringify({ message: "teacher login success" }));
 
   return jsonResponse(
@@ -691,6 +874,24 @@ export default {
         if (method === "GET" && pathname === "/api/questions/overrides") {
           const overrides = await fetchQuestionOverrides(env);
           return jsonResponse(overrides);
+        }
+        if (method === "POST" && pathname === "/api/student/register") {
+          return await handleStudentRegister(request, env, isHttps);
+        }
+        if (method === "POST" && pathname === "/api/student/login") {
+          return await handleStudentLogin(request, env, isHttps);
+        }
+        if (method === "POST" && pathname === "/api/student/logout") {
+          return jsonResponse(
+            { ok: true },
+            200,
+            { "Set-Cookie": buildSessionCookieHeader("", isHttps, 0, STUDENT_COOKIE_NAME) }
+          );
+        }
+        if (method === "GET" && pathname === "/api/student/me") {
+          const authStudent = await requireStudentSession(request, env);
+          const student = await fetchSingleStudentWithDetails(env, authStudent.id);
+          return jsonResponse({ authenticated: true, student });
         }
         if (method === "POST" && pathname === "/api/student/answer") {
           return await handleStudentSingleAnswer(request, env);

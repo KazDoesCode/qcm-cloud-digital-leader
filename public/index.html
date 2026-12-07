@@ -18,32 +18,69 @@
           <div class="site-sub" id="site-sub">Entraînement par domaine et examen blanc</div>
         </div>
       </div>
-      <div class="top-nav" style="align-items: center; gap: 10px;">
-        <span class="muted" id="sync-status-pill" style="font-size: 12.5px;"></span>
-      </div>
     </div>
   </header>
 
   <main class="main">
     <section id="view-student" class="main-narrow">
 
-      <!-- Bandeau identification rapide -->
-      <div class="student-bar">
+      <!-- Bandeau compte étudiant (connexion ou inscription) -->
+      <div id="student-auth-box" class="student-auth-card">
+        <div class="student-auth-header">
+          <div class="subtab-group">
+            <button type="button" id="tab-student-login" class="subtab-btn active">Connexion</button>
+            <button type="button" id="tab-student-register" class="subtab-btn">Inscription</button>
+          </div>
+          <span class="student-status-note" id="student-auth-hint">Connectez-vous pour enregistrer et conserver votre progression.</span>
+        </div>
+
+        <form id="student-login-form" class="student-auth-form">
+          <div class="student-auth-field">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" class="input" placeholder="ex: camille.l" maxlength="32" autocomplete="username" required>
+          </div>
+          <div class="student-auth-field student-auth-field-pin">
+            <label for="login-pin">Code PIN (4 chiffres)</label>
+            <input type="password" id="login-pin" class="input" placeholder="••••" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="current-password" required>
+          </div>
+          <button type="submit" id="btn-student-login" class="btn btn-primary">Se connecter</button>
+        </form>
+
+        <form id="student-register-form" class="student-auth-form hidden">
+          <div class="student-auth-field">
+            <label for="reg-username">Username</label>
+            <input type="text" id="reg-username" class="input" placeholder="ex: camille.l" minlength="3" maxlength="32" autocomplete="username" required>
+          </div>
+          <div class="student-auth-field">
+            <label for="reg-firstname">Prénom</label>
+            <input type="text" id="reg-firstname" class="input" placeholder="Camille" maxlength="40" autocomplete="given-name" required>
+          </div>
+          <div class="student-auth-field">
+            <label for="reg-lastname">Nom</label>
+            <input type="text" id="reg-lastname" class="input" placeholder="Laurent" maxlength="40" autocomplete="family-name" required>
+          </div>
+          <div class="student-auth-field student-auth-field-pin">
+            <label for="reg-pin">Code PIN (4 chiffres)</label>
+            <input type="password" id="reg-pin" class="input" placeholder="4 chiffres" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="new-password" required>
+          </div>
+          <button type="submit" id="btn-student-register" class="btn btn-primary">S'inscrire</button>
+        </form>
+
+        <div id="student-auth-error" class="pin-error hidden" style="margin-top: 8px; margin-bottom: 0;"></div>
+      </div>
+
+      <!-- Bandeau session active -->
+      <div id="student-session-bar" class="student-bar hidden">
         <div class="student-bar-left">
-          <label for="student-name-input">Prénom et nom :</label>
-          <input
-            type="text"
-            id="student-name-input"
-            class="input"
-            placeholder="Ex : Camille Laurent"
-            maxlength="80"
-            autocomplete="name"
-          >
+          <span>Connecté : <strong id="student-display-name"></strong> <span class="muted" id="student-display-username"></span></span>
           <span class="student-status-note" id="student-progress-summary"></span>
         </div>
         <div class="student-bar-right">
           <button type="button" id="btn-export-student-copy" class="btn btn-secondary btn-sm" disabled title="Télécharger votre progression personnelle en JSON">
             Sauvegarde locale (.json)
+          </button>
+          <button type="button" id="btn-student-logout" class="btn btn-ghost btn-sm">
+            Déconnexion
           </button>
         </div>
       </div>

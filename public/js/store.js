@@ -95,26 +95,106 @@
     }
   }
 
-  async function syncSingleAnswerToServer(studentName, question, userAnswer) {
+  async function authJsonFetch(url, options) {
+    const res = await fetch(url, {
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", ...((options && options.headers) || {}) },
+      ...options
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || "Erreur serveur (" + res.status + ")");
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function setAuthenticatedStudent(student) {
+    if (!student || !student.id) return null;
+    state.students[student.id] = {
+      id: student.id,
+      username: student.username || null,
+      firstName: student.firstName || null,
+      lastName: student.lastName || null,
+      name: student.name,
+      isDemo: false,
+      lastActivity: student.lastActivity || null,
+      bestDomainScores: student.bestDomainScores || {},
+      questionResults: student.questionResults || {},
+      attempts: student.attempts || []
+    };
+    state.currentStudentId = student.id;
+    persistLocal();
+    return state.students[student.id];
+  }
+
+  async function checkStudentSession() {
+    if (!isRemoteMode) return getCurrentStudent();
+    try {
+      const data = await authJsonFetch("/api/student/me", { method: "GET" });
+      if (data && data.authenticated && data.student) {
+        return setAuthenticatedStudent(data.student);
+      }
+    } catch (err) {
+      if (err && err.status === 401) {
+        state.currentStudentId = "";
+        persistLocal();
+      }
+    }
+    return null;
+  }
+
+  async function registerStudent(payload) {
+    const data = await authJsonFetch("/api/student/register", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    return setAuthenticatedStudent(data.student);
+  }
+
+  async function loginStudent(payload) {
+    const data = await authJsonFetch("/api/student/login", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    return setAuthenticatedStudent(data.student);
+  }
+
+  async function logoutStudent() {
+    if (isRemoteMode) {
+      try {
+        await authJsonFetch("/api/student/logout", { method: "POST" });
+      } catch {}
+    }
+    state.currentStudentId = "";
+    persistLocal();
+  }
+
+  async function syncSingleAnswerToServer(question, userAnswer) {
     if (!isRemoteMode) return false;
     try {
       const res = await fetch("/api/student/answer", {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          studentName,
           questionId: question.id,
           userAnswer,
           isCorrect: userAnswer === question.answer
         })
       });
+      if (res.status === 401) {
+        state.currentStudentId = "";
+        persistLocal();
+      }
       return res.ok;
     } catch {
       return false;
     }
   }
 
-  async function syncSessionToServer(studentName, sessionPayload) {
+  async function syncSessionToServer(sessionPayload) {
     if (!isRemoteMode) return false;
     try {
       const items = sessionPayload.questions.map((q, i) => ({
@@ -125,9 +205,9 @@
       }));
       const res = await fetch("/api/student/session", {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          studentName,
           type: sessionPayload.type,
           domainId: sessionPayload.domainId,
           title: sessionPayload.title,
@@ -137,6 +217,10 @@
           items
         })
       });
+      if (res.status === 401) {
+        state.currentStudentId = "";
+        persistLocal();
+      }
       return res.ok;
     } catch {
       return false;
@@ -279,8 +363,8 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
       .map(([qId]) => Number(qId));
   }
 
-  function recordSingleAnswer(studentName, question, userAnswer) {
-    const student = ensureStudent(studentName);
+  function recordSingleAnswer(studentOrName, question, userAnswer) {
+    const student = getCurrentStudent() || ensureStudent(studentOrName);
     const now = new Date().toISOString();
     const isCorrect = userAnswer === question.answer;
     const prev = student.questionResults[question.id] || { attempts: 0, wrongCount: 0 };
@@ -295,11 +379,11 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
     student.lastActivity = now;
     persistLocal();
 
-    return syncSingleAnswerToServer(student.name, question, userAnswer);
+    return syncSingleAnswerToServer(question, userAnswer);
   }
 
-  function recordCompletedSession(studentName, sessionPayload) {
-    const student = ensureStudent(studentName);
+  function recordCompletedSession(studentOrName, sessionPayload) {
+    const student = getCurrentStudent() || ensureStudent(studentOrName);
     const now = new Date().toISOString();
 
     sessionPayload.questions.forEach((q, i) => {
@@ -339,7 +423,7 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
     student.lastActivity = now;
     persistLocal();
 
-    return syncSessionToServer(student.name, sessionPayload);
+    return syncSessionToServer(sessionPayload);
   }
 
   /* ========================================================================
@@ -715,6 +799,10 @@ window.QUESTION_BANK_FILES.${domainId} = ${JSON.stringify(list, null, 2)};
     isServerSynced: () => serverOverridesLoaded,
     loadServerQuestionOverrides,
     hydrateFromServer,
+    checkStudentSession,
+    registerStudent,
+    loginStudent,
+    logoutStudent,
     getAllQuestions,
     getQuestionById,
     getQuestionsByDomain,

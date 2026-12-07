@@ -17,36 +17,46 @@
     return copy;
   }
 
-  function requireStudentName() {
-    const input = document.getElementById("student-name-input");
-    const val = (input ? input.value.trim() : "").replace(/\s+/g, " ");
-    if (!val) {
-      if (input) {
-        input.focus();
-        input.style.borderColor = "var(--ko)";
-        setTimeout(() => {
-          input.style.borderColor = "";
-        }, 2000);
-      }
-      if (window.StudentApp && window.StudentApp.showToast) {
-        window.StudentApp.showToast("Saisissez votre prénom et nom en haut avant de commencer.");
-      }
-      return null;
+  function requireAuthenticatedStudent() {
+    const cur = window.Store.getCurrentStudent();
+    if (cur) return cur;
+
+    const authBox = document.getElementById("student-auth-box");
+    const loginUser = document.getElementById("login-username");
+    const regUser = document.getElementById("reg-username");
+    const loginForm = document.getElementById("student-login-form");
+    if (authBox) {
+      authBox.style.borderColor = "var(--ko)";
+      setTimeout(() => {
+        authBox.style.borderColor = "";
+      }, 2000);
     }
-    return val;
+    if (loginForm && !loginForm.classList.contains("hidden") && loginUser) {
+      loginUser.focus();
+    } else if (regUser) {
+      regUser.focus();
+    }
+    if (window.StudentApp && window.StudentApp.showToast) {
+      window.StudentApp.showToast("Connectez-vous ou inscrivez-vous en haut avant de commencer.");
+    }
+    return null;
   }
 
   function syncStudentBar() {
-    const input = document.getElementById("student-name-input");
+    const authBox = document.getElementById("student-auth-box");
+    const sessionBar = document.getElementById("student-session-bar");
+    const displayName = document.getElementById("student-display-name");
+    const displayUser = document.getElementById("student-display-username");
     const exportBtn = document.getElementById("btn-export-student-copy");
     const statusNote = document.getElementById("student-progress-summary");
 
     const cur = window.Store.getCurrentStudent();
-    if (input && document.activeElement !== input) {
-      input.value = cur ? cur.name : "";
-    }
+    if (authBox) authBox.classList.toggle("hidden", Boolean(cur));
+    if (sessionBar) sessionBar.classList.toggle("hidden", !cur);
 
     if (cur) {
+      if (displayName) displayName.textContent = cur.name || "";
+      if (displayUser) displayUser.textContent = cur.username ? `(@${cur.username})` : "";
       const st = window.Store.computeStudentStats(cur);
       if (statusNote) {
         const scorePart = st.globalScorePct !== null ? ` • Score : ${st.globalScorePct} %` : "";
@@ -54,16 +64,8 @@
       }
       if (exportBtn) exportBtn.disabled = st.globalAnswered === 0;
     } else {
-      if (statusNote) statusNote.textContent = "Renseignez votre prénom et nom pour enregistrer votre avancement.";
       if (exportBtn) exportBtn.disabled = true;
     }
-  }
-
-  function onStudentNameChange() {
-    const input = document.getElementById("student-name-input");
-    if (!input) return;
-    window.Store.setCurrentStudentByName(input.value);
-    renderHome();
   }
 
   function showSubScreen(name) {
@@ -243,8 +245,8 @@
   }
 
   function startCustomMix(overrideCfg) {
-    const name = requireStudentName();
-    if (!name) return;
+    const student = requireAuthenticatedStudent();
+    if (!student) return;
 
     ensureMixState();
     const domains = window.APP_CONFIG.domains || [];
@@ -295,7 +297,6 @@
       picked.push(...shuffle(leftovers).slice(0, targetCount - picked.length));
     }
 
-    const student = window.Store.ensureStudent(name);
     const shortList = chosenDomainIds.length === domains.length ? "Tous domaines" : chosenDomainIds.join("+");
     const durationMin =
       effectiveMinutes(fmt.durationMinutes, fmt.count, picked.length);
@@ -338,14 +339,13 @@
   }
 
   function startDomain(domainId) {
-    const name = requireStudentName();
-    if (!name) return;
+    const student = requireAuthenticatedStudent();
+    if (!student) return;
 
     const dom = window.APP_CONFIG.domains.find(d => d.id === domainId);
     const qs = shuffle(window.Store.getQuestionsByDomain(domainId));
     if (qs.length === 0) return;
 
-    const student = window.Store.ensureStudent(name);
     const instant = Boolean(document.getElementById("opt-instant").checked);
 
     launchSession({
@@ -360,8 +360,8 @@
   }
 
   function startFullExam() {
-    const name = requireStudentName();
-    if (!name) return;
+    const student = requireAuthenticatedStudent();
+    if (!student) return;
 
     const perDom = window.APP_CONFIG.examQuestionsPerDomain || 10;
     let pool = [];
@@ -371,7 +371,6 @@
     });
     if (pool.length === 0) return;
 
-    const student = window.Store.ensureStudent(name);
     launchSession({
       studentName: student.name,
       type: "exam",
@@ -384,10 +383,9 @@
   }
 
   function startWrongPool() {
-    const name = requireStudentName();
-    if (!name) return;
+    const cur = requireAuthenticatedStudent();
+    if (!cur) return;
 
-    const cur = window.Store.ensureStudent(name);
     const wrongIds = new Set(window.Store.getStudentWrongQuestionIds(cur));
     const qs = shuffle(window.Store.getAllQuestions().filter(q => wrongIds.has(q.id)));
     if (qs.length === 0) return;
@@ -762,7 +760,6 @@
 
   window.QuizUI = {
     renderHome,
-    onStudentNameChange,
     hasActiveSession,
     goHome,
     startDomain,

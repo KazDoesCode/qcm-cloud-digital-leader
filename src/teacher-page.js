@@ -622,9 +622,10 @@ export const TEACHER_APP_JS = `/**
           ? "text-ko"
           : "";
       const demoTag = st.student.isDemo ? ' <span class="badge" style="font-size:11px; font-weight:500;">Exemple</span>' : "";
+      const userHandle = st.student.username ? ' <span class="muted" style="font-weight:400;">(@' + window.Store.escapeHtml(st.student.username) + ")</span>" : "";
 
       tr.innerHTML =
-        '<td><div class="cell-main">' + window.Store.escapeHtml(st.student.name) + demoTag + '</div>' +
+        '<td><div class="cell-main">' + window.Store.escapeHtml(st.student.name) + userHandle + demoTag + '</div>' +
         '<div class="cell-sub">' + st.globalAnswered + "/" + st.globalTotal + " questions vues • " + st.attemptCount + " test(s)</div></td>" +
         domCells +
         '<td class="num"><strong>' + st.globalProgressPct + " %</strong></td>" +
@@ -658,7 +659,9 @@ export const TEACHER_APP_JS = `/**
     }
     const st = window.Store.computeStudentStats(student);
 
-    document.getElementById("detail-student-name").textContent = student.name;
+    document.getElementById("detail-student-name").textContent = student.username
+      ? student.name + " (@" + student.username + ")"
+      : student.name;
     const badgeEl = document.getElementById("detail-student-badge");
     badgeEl.textContent = st.status.label;
     badgeEl.className = "badge " + st.status.badgeClass;

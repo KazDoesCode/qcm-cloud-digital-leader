@@ -13,6 +13,96 @@
     toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
   }
 
+  function setAuthMode(mode) {
+    const loginTab = document.getElementById("tab-student-login");
+    const regTab = document.getElementById("tab-student-register");
+    const loginForm = document.getElementById("student-login-form");
+    const regForm = document.getElementById("student-register-form");
+    const errEl = document.getElementById("student-auth-error");
+
+    const isLogin = mode === "login";
+    if (loginTab) loginTab.classList.toggle("active", isLogin);
+    if (regTab) regTab.classList.toggle("active", !isLogin);
+    if (loginForm) loginForm.classList.toggle("hidden", !isLogin);
+    if (regForm) regForm.classList.toggle("hidden", isLogin);
+    if (errEl) errEl.classList.add("hidden");
+  }
+
+  function showAuthError(msg) {
+    const errEl = document.getElementById("student-auth-error");
+    if (!errEl) return;
+    errEl.textContent = msg;
+    errEl.classList.remove("hidden");
+  }
+
+  async function handleLoginSubmit(e) {
+    e.preventDefault();
+    const userEl = document.getElementById("login-username");
+    const pinEl = document.getElementById("login-pin");
+    const btn = document.getElementById("btn-student-login");
+    const errEl = document.getElementById("student-auth-error");
+
+    if (errEl) errEl.classList.add("hidden");
+    if (btn) btn.disabled = true;
+
+    try {
+      await window.Store.loginStudent({
+        username: userEl ? userEl.value : "",
+        pin: pinEl ? pinEl.value : ""
+      });
+      if (pinEl) pinEl.value = "";
+      window.QuizUI.renderHome();
+      showToast("Connexion réussie.");
+    } catch (err) {
+      showAuthError(err.message);
+      if (pinEl) {
+        pinEl.value = "";
+        pinEl.focus();
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function handleRegisterSubmit(e) {
+    e.preventDefault();
+    const userEl = document.getElementById("reg-username");
+    const firstEl = document.getElementById("reg-firstname");
+    const lastEl = document.getElementById("reg-lastname");
+    const pinEl = document.getElementById("reg-pin");
+    const btn = document.getElementById("btn-student-register");
+    const errEl = document.getElementById("student-auth-error");
+
+    if (errEl) errEl.classList.add("hidden");
+    if (btn) btn.disabled = true;
+
+    try {
+      await window.Store.registerStudent({
+        username: userEl ? userEl.value : "",
+        firstName: firstEl ? firstEl.value : "",
+        lastName: lastEl ? lastEl.value : "",
+        pin: pinEl ? pinEl.value : ""
+      });
+      if (pinEl) pinEl.value = "";
+      window.QuizUI.renderHome();
+      showToast("Compte créé. Vous êtes connecté.");
+    } catch (err) {
+      showAuthError(err.message);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  async function handleLogout() {
+    if (window.QuizUI.hasActiveSession()) {
+      if (!confirm("Se déconnecter et quitter le test en cours ?")) return;
+      window.QuizUI.goHome(true);
+    }
+    await window.Store.logoutStudent();
+    window.QuizUI.renderHome();
+    showToast("Déconnecté.");
+  }
+
   async function init() {
     if (window.Store && window.Store.initSiteLogo) {
       window.Store.initSiteLogo("site-logo");
@@ -26,17 +116,11 @@
       if (subEl) subEl.textContent = window.APP_CONFIG.appSubtitle;
     }
 
-    const nameInput = document.getElementById("student-name-input");
-    if (nameInput) {
-      nameInput.addEventListener("change", () => window.QuizUI.onStudentNameChange());
-      nameInput.addEventListener("blur", () => window.QuizUI.onStudentNameChange());
-      nameInput.addEventListener("keydown", e => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          nameInput.blur();
-        }
-      });
-    }
+    document.getElementById("tab-student-login").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("tab-student-register").addEventListener("click", () => setAuthMode("register"));
+    document.getElementById("student-login-form").addEventListener("submit", handleLoginSubmit);
+    document.getElementById("student-register-form").addEventListener("submit", handleRegisterSubmit);
+    document.getElementById("btn-student-logout").addEventListener("click", handleLogout);
 
     document.getElementById("btn-export-student-copy").addEventListener("click", () => {
       window.QuizUI.exportCurrentStudentCopy();
@@ -58,12 +142,11 @@
     document.getElementById("btn-rev-all").addEventListener("click", () => window.QuizUI.filterReview("all"));
     document.getElementById("btn-rev-wrong").addEventListener("click", () => window.QuizUI.filterReview("wrong"));
 
-    // Charger les éventuelles questions ajoutées/modifiées côté serveur (D1)
-    const synced = await window.Store.loadServerQuestionOverrides();
-    const pill = document.getElementById("sync-status-pill");
-    if (pill) {
-      pill.textContent = synced ? "Suivi connecté" : "Mode local";
-    }
+    // Charger les éventuelles questions ajoutées/modifiées côté serveur (D1) et vérifier la session étudiant
+    await Promise.all([
+      window.Store.loadServerQuestionOverrides(),
+      window.Store.checkStudentSession()
+    ]);
 
     window.QuizUI.renderHome();
   }

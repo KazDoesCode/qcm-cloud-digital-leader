@@ -139,7 +139,7 @@ body {
 }
 
 .site-logo {
-  height: 64px;
+  height: 96px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -156,7 +156,7 @@ body {
 
 @media (max-width: 640px) {
   .site-logo {
-    height: 48px;
+    height: 72px;
   }
   .cert-badge {
     height: 52px;
@@ -445,6 +445,53 @@ h3 {
 .student-status-note {
   font-size: 12.5px;
   color: var(--text-muted);
+}
+
+.student-auth-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.student-auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.student-auth-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.student-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 150px;
+}
+
+.student-auth-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.student-auth-field-pin {
+  flex: 0 0 130px;
+}
+
+.student-auth-field-pin .input {
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-align: center;
 }
 
 /* ==========================================================================
