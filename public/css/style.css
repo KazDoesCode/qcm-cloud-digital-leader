@@ -145,6 +145,20 @@ body {
   object-fit: contain;
 }
 
+.cert-badge {
+  height: 68px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .cert-badge {
+    height: 52px;
+  }
+}
+
 .site-title {
   font-size: 16px;
   font-weight: 700;

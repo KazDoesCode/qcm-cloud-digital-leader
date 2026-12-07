@@ -20,7 +20,7 @@ export function renderTeacherHtml(teacherPath) {
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img id="site-logo" class="site-logo hidden" src="/images/logo.png" alt="Logo">
+        <img id="site-logo" class="site-logo" src="/images/header_logo.png" alt="Google Cloud">
         <div>
           <div class="site-title">Espace prof — Google Cloud Digital Leader</div>
           <div class="site-sub">Suivi centralisé des étudiants et gestion de la banque de questions</div>

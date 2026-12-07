@@ -79,10 +79,11 @@ Deux méthodes simples :
 
 ---
 
-## 4. Ajouter un logo (ex. logo Google)
+## 4. Images & logos
 
-Déposez votre image dans le dossier `public/images/` en la nommant `logo.png` (`public/images/logo.png`).
-Elle s'affichera automatiquement à côté du titre dans la barre supérieure (côté étudiant et côté prof) après déploiement.
+Les images sont stockées dans `public/images/` :
+- `public/images/header_logo.png` : logo affiché dans la barre supérieure (côté étudiant et côté prof).
+- `public/images/Cloud-Digital-Leader.png` : badge de certification affiché sur la page d'accueil étudiant.
 
 ---
 
