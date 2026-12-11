@@ -17,10 +17,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Une chaîne de magasins subit des pics de fréquentation quatre fois par an lors des soldes. Elle souhaite éviter d'acheter des serveurs surdimensionnés qui restent sous-utilisés le reste de l'année. Quel avantage financier du Cloud répond directement à ce besoin ?",
     "options": [
-      "L'amortissement comptable sur 10 ans du matériel physique.",
-      "Le passage des dépenses d'investissement (CAPEX) aux dépenses d'exploitation facturées à l'usage (OPEX).",
-      "La suppression de toute facturation lors des périodes de forte charge.",
-      "Le passage d'un modèle OPEX à un modèle CAPEX fixe."
+      "L'amortissement comptable linéaire de serveurs physiques dédiés sur une durée de cinq ans.",
+      "Le passage d'investissements CAPEX fixes à des dépenses OPEX facturées à l'usage.",
+      "La réservation anticipée de capacités annuelles maximales sur un modèle à forfait fixe.",
+      "Le basculement des coûts opérationnels OPEX vers des immobilisations matérielles CAPEX."
     ],
     "answer": 1,
     "explanation": "Le Cloud permet de remplacer des achats matériels lourds (CAPEX) par des dépenses opérationnelles variables adaptées à la consommation réelle (OPEX / Pay-as-you-go)."
@@ -31,10 +31,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Un directeur financier évalue le coût réel de maintien d'un datacenter interne par rapport à une migration vers Google Cloud. Outre le prix d'achat des serveurs, quels éléments doit-il inclure dans le calcul du TCO (Total Cost of Ownership) ?",
     "options": [
-      "Le coût des postes de travail individuels des commerciaux.",
-      "Les remises sur engagement d'utilisation de Google Cloud.",
-      "Uniquement les frais de bande passante Internet.",
-      "L'électricité, la climatisation, le foncier, les licences logicielles et la maintenance opérationnelle."
+      "Les remises sur engagement d'utilisation de un ou trois ans proposées dans Google Cloud.",
+      "Le budget de formation initiale des utilisateurs finaux aux nouveaux outils collaboratifs.",
+      "Uniquement la bande passante Internet sortante facturée par les opérateurs télécoms tiers.",
+      "L'énergie, le refroidissement, l'immobilier, les licences et la maintenance opérationnelle."
     ],
     "answer": 3,
     "explanation": "Le TCO (Coût Total de Possession) englobe l'acquisition initiale ainsi que tous les coûts cachés d'exploitation sur site : énergie, refroidissement, immobilier, licences et personnel."
@@ -45,10 +45,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Une banque conserve ses systèmes centraux de gestion de comptes sur ses propres serveurs internes tout en déployant son portail d'analyse marketing sur Google Cloud, relié à son datacenter. Quel modèle de déploiement utilise-t-elle ?",
     "options": [
-      "Cloud privé hébergé",
-      "Software as a Service (SaaS)",
-      "Cloud hybride",
-      "Cloud public exclusif"
+      "Un environnement Cloud privé hébergé sur site",
+      "Un modèle Software as a Service sans infrastructure",
+      "Un modèle de déploiement en Cloud hybride",
+      "Un déploiement exclusif en Cloud public"
     ],
     "answer": 2,
     "explanation": "Le Cloud hybride combine une infrastructure sur site (on-premises / Cloud privé) et un Cloud public (Google Cloud) interconnectés."
@@ -59,10 +59,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Une entreprise internationale déploie ses charges de travail analytiques sur Google Cloud et ses applications ERP sur AWS afin de ne pas dépendre d'un fournisseur unique. Quel est le nom de cette approche ?",
     "options": [
-      "Multicloud",
-      "Cloud communautaire",
-      "Cloud hybride",
-      "Virtualisation locale"
+      "Une stratégie Multicloud",
+      "Un Cloud communautaire dédié",
+      "Une architecture Cloud hybride",
+      "Une virtualisation sur site"
     ],
     "answer": 0,
     "explanation": "Le Multicloud consiste à utiliser plusieurs fournisseurs de Cloud public simultanément pour éviter l'enfermement propriétaire (vendor lock-in) et tirer parti des forces de chaque plateforme."
@@ -73,10 +73,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Dans le modèle de responsabilité partagée de Google Cloud, quel élément reste toujours sous la responsabilité du client, qu'il utilise un service IaaS, PaaS ou SaaS ?",
     "options": [
-      "Le remplacement des disques durs défectueux dans les baies serveurs.",
-      "La gestion des identités et des accès (IAM) ainsi que la protection de ses propres données.",
-      "La mise à jour matérielle du réseau de fibre optique.",
-      "La sécurité physique et le contrôle d'accès aux datacenters."
+      "Le remplacement des disques défectueux et de la mémoire dans les baies.",
+      "La gestion des accès IAM et la protection des données hébergées.",
+      "La maintenance matérielle du réseau dorsal et des câbles sous-marins.",
+      "La sécurité physique des bâtiments et le contrôle d'accès aux salles."
     ],
     "answer": 1,
     "explanation": "Google gère toujours la sécurité DU Cloud (physique, matériel, réseau). Le client reste toujours responsable de la sécurité DANS le Cloud : ses données et les droits d'accès IAM."
@@ -101,10 +101,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de services (IaaS, PaaS, SaaS)",
     "q": "Une équipe de développeurs veut déployer une API web conteneurisée sans gérer ni serveurs virtuels, ni système d'exploitation, ni mise à l'échelle manuelle. Quel modèle et quel service conviennent le mieux ?",
     "options": [
-      "SaaS avec Google Drive",
+      "SaaS avec Google Workspace",
       "PaaS / Serverless avec Cloud Run",
-      "IaaS avec Compute Engine",
-      "On-premises sur serveur dédié"
+      "IaaS avec instances Compute Engine",
+      "On-premises sur serveurs dédiés"
     ],
     "answer": 1,
     "explanation": "Cloud Run est une plateforme sans serveur (PaaS / Serverless) qui exécute des conteneurs directement à partir du code sans administration d'infrastructure."
@@ -117,10 +117,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "Compute Engine (IaaS)",
       "Cloud SQL (DBaaS)",
-      "Google Workspace (SaaS)",
-      "Google Kubernetes Engine (CaaS)"
+      "Google Kubernetes Engine (CaaS)",
+      "Google Workspace (SaaS)"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Google Workspace (Gmail, Docs, Sheets, Drive, Meet) est une solution SaaS prête à l'emploi entièrement gérée par Google."
   },
   {
@@ -129,10 +129,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une assurance française doit héberger les données de ses assurés en France pour respecter le RGPD tout en garantissant la continuité de service si un datacenter subit une coupure électrique. Quelle architecture choisir ?",
     "options": [
-      "Déployer sur une seule zone de la région europe-west9 (Paris).",
-      "Déployer sur une zone aux États-Unis et une en Asie.",
+      "Déployer sur une seule zone isolée dans la région europe-west9 (Paris).",
+      "Répartir les instances entre une région américaine et une région asiatique.",
       "Déployer sur plusieurs zones au sein de la région europe-west9 (Paris).",
-      "Héberger l'application sur un serveur unique au siège social."
+      "Héberger l'application sur un serveur physique dédié au siège social."
     ],
     "answer": 2,
     "explanation": "Une région Google Cloud (comme europe-west9 à Paris) comprend au moins 3 zones isolées. Le déploiement multi-zones assure la haute disponibilité locale tout en respectant la localisation en France."
@@ -143,10 +143,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une plateforme mondiale de réservation veut s'assurer que ses services restent disponibles même en cas de catastrophe naturelle paralysant l'ensemble d'une région géographique. Quelle stratégie de déploiement est requise ?",
     "options": [
-      "Déploiement sur un seul cluster local",
-      "Augmentation de la mémoire RAM des serveurs",
-      "Déploiement zonal unique",
-      "Déploiement multi-régional"
+      "Déploiement sur un seul cluster interne",
+      "Augmentation verticale de la RAM serveur",
+      "Déploiement sur une zone unique isolée",
+      "Déploiement distribué multi-régional"
     ],
     "answer": 3,
     "explanation": "Le déploiement multi-régional réplique les services sur plusieurs régions distantes afin de garantir la continuité d'activité en cas de sinistre régional majeur."
@@ -157,10 +157,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Comment l'infrastructure réseau mondiale de Google améliore-t-elle les performances pour des utilisateurs situés sur un autre continent ?",
     "options": [
-      "En désactivant le chiffrement des paquets réseau.",
-      "En captant le trafic dès le Point de Présence (PoP) le plus proche pour le transporter sur le réseau privé en fibre optique de Google.",
-      "En stockant toutes les données sur les appareils des utilisateurs.",
-      "En faisant transiter tout le trafic par l'Internet public standard."
+      "En désactivant le chiffrement TLS entre les datacenters afin d'accélérer le routage.",
+      "En captant le trafic au PoP le plus proche pour l'acheminer sur le réseau privé Google.",
+      "En répliquant l'intégralité des bases de données directement sur le navigateur client.",
+      "En acheminant les requêtes via l'Internet public jusqu'à la région d'origine."
     ],
     "answer": 1,
     "explanation": "Les Points de Présence (PoP / Edge) de Google connectent les utilisateurs au plus près au réseau privé mondial de Google, réduisant la latence et la gigue."
@@ -171,10 +171,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Une grande entreprise entame sa transformation Cloud et crée une équipe interne réunissant architectes, sécurité, finance et métiers pour définir les standards et accompagner les projets. Comment appelle-t-on cette équipe ?",
     "options": [
-      "Un comité d'achat de licences sur site",
-      "Un groupe de maintenance matérielle",
-      "Un centre d'assistance téléphonique de niveau 1",
-      "Un Cloud Center of Excellence (CCoE)"
+      "Un comité interne d'achat de licences logicielles",
+      "Une cellule de maintenance matérielle dédiée",
+      "Un centre d'assistance utilisateur de niveau 1",
+      "Un Cloud Center of Excellence pluridisciplinaire"
     ],
     "answer": 3,
     "explanation": "Le Cloud Center of Excellence (CCoE) est la cellule pluridisciplinaire chargée de diffuser les bonnes pratiques, la gouvernance et l'acculturation Cloud dans l'organisation."
@@ -185,10 +185,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Pourquoi la transformation numérique encourage-t-elle les organisations à passer d'une gestion en mode « Projet » à une gestion en mode « Produit » ?",
     "options": [
-      "Pour augmenter les coûts d'investissement initial.",
-      "Pour livrer des évolutions en continu, intégrer rapidement les retours clients et réduire le Time-to-Market.",
-      "Pour figer le cahier des charges sur plusieurs années sans changement.",
-      "Pour réduire la collaboration entre développeurs et équipes métiers."
+      "Pour concentrer tout le budget dans un investissement CAPEX initial unique.",
+      "Pour livrer en continu, intégrer les retours clients et réduire le Time-to-Market.",
+      "Pour figer le périmètre fonctionnel sur plusieurs années sans révision.",
+      "Pour séparer strictement les équipes de développement des équipes métiers."
     ],
     "answer": 1,
     "explanation": "L'approche produit favorise l'amélioration continue et des cycles de livraison courts, permettant d'innover plus vite et de réduire le délai de mise sur le marché (Time-to-Market)."
@@ -199,10 +199,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Dans un service PaaS comme App Engine, qui est responsable de l'application des correctifs de sécurité du système d'exploitation sous-jacent ?",
     "options": [
-      "Le fournisseur d'accès Internet local.",
-      "L'utilisateur final via son navigateur.",
-      "Google Cloud, automatiquement dans le cadre du service managé.",
-      "L'administrateur système du client chaque mois."
+      "Le fournisseur d'accès Internet assurant la liaison réseau.",
+      "L'utilisateur final lorsqu'il ouvre l'application web.",
+      "Google Cloud, dans le cadre de la plateforme managée.",
+      "L'administrateur système interne du client chaque mois."
     ],
     "answer": 2,
     "explanation": "En PaaS, Google gère l'infrastructure physique, la virtualisation et le système d'exploitation (y compris les correctifs de sécurité), permettant au client de se concentrer sur son code."
@@ -213,10 +213,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Développement durable & Sobriété",
     "q": "Une entreprise souhaite réduire son empreinte carbone numérique en hébergeant ses traitements informatiques sur une infrastructure alimentée par des énergies décarbonées. Quel avantage de Google Cloud répond à cet enjeu ?",
     "options": [
-      "Google Cloud associe 100 % de sa consommation électrique annuelle à des achats d'énergie renouvelable et permet de choisir des régions à faible intensité carbone.",
-      "Google Cloud éteint automatiquement tous ses serveurs chaque nuit.",
-      "Google Cloud limite l'accès aux services aux heures creuses.",
-      "Google Cloud impose l'utilisation de serveurs sur site non climatisés."
+      "Google Cloud compense 100 % de son électricité en énergie renouvelable et propose des régions bas carbone.",
+      "Google Cloud met automatiquement en veille toutes les instances de production pendant la nuit locale.",
+      "Google Cloud limite l'exécution des charges analytiques aux seules plages horaires à tarif réduit.",
+      "Google Cloud transfère le refroidissement des serveurs sur des équipements dédiés sur site client."
     ],
     "answer": 0,
     "explanation": "Google Cloud exploite des datacenters parmi les plus efficaces énergétiquement au monde, compense sa consommation électrique en énergie renouvelable et indique les régions bas carbone (Low CO2)."
@@ -227,10 +227,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Quel est le principal risque d'une approche « Lift and Shift » (migration à l'identique vers des VM) sans optimisation ultérieure dans le Cloud ?",
     "options": [
-      "L'obligation de réécrire tout le code applicatif avant la migration.",
-      "L'impossibilité totale de démarrer les machines virtuelles.",
-      "La perte immédiate de toutes les données existantes.",
-      "Ne pas tirer pleinement parti de l'élasticité et des services managés pour réduire les coûts et la charge opérationnelle."
+      "L'obligation de réécrire intégralement tout le code applicatif avant tout transfert.",
+      "L'impossibilité technique d'exécuter d'anciens systèmes d'exploitation sur des VM.",
+      "La suppression automatique des licences logicielles existantes dès le basculement.",
+      "Sous-exploiter l'élasticité et les services managés, en conservant coûts et gestion OS."
     ],
     "answer": 3,
     "explanation": "Le Lift and Shift permet de migrer vite, mais sans modernisation progressive vers des services managés ou l'autoscaling, les coûts et l'administration OS restent proches d'un datacenter classique."
@@ -241,10 +241,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Une startup lance une application mobile grand public dont le nombre d'utilisateurs peut passer de 1 000 à 500 000 en quelques heures après une campagne médiatique. Quelle propriété fondamentale du Cloud est indispensable ?",
     "options": [
-      "L'amortissement comptable linéaire.",
-      "Le stockage sur bande magnétique locale.",
-      "La réservation manuelle de serveurs physiques avec délai de 6 semaines.",
-      "L'élasticité (mise à l'échelle automatique à la hausse et à la baisse)."
+      "L'amortissement comptable linéaire du matériel sur site.",
+      "La sauvegarde programmée sur bandes magnétiques locales.",
+      "La réservation manuelle de serveurs physiques sur six semaines.",
+      "L'élasticité avec mise à l'échelle automatique dynamique."
     ],
     "answer": 3,
     "explanation": "L'élasticité permet d'ajuster dynamiquement la capacité de calcul en fonction de la demande réelle, puis de réduire les ressources lorsque le pic retombe."
@@ -255,9 +255,9 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Une entreprise utilise Google Cloud pour héberger son site e-commerce et conserve son système de gestion de production industriel dans son usine pour des raisons de latence machine locale. Quel modèle illustre cette organisation ?",
     "options": [
-      "SaaS pur",
-      "Externalisation complète",
-      "Cloud hybride",
+      "Modèle SaaS pur",
+      "Externalisation totale",
+      "Un Cloud hybride",
       "Multicloud public"
     ],
     "answer": 2,
@@ -269,10 +269,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Dans une architecture Google Cloud, quelle est la relation hiérarchique exacte entre une Région et une Zone ?",
     "options": [
-      "Une Zone contient plusieurs Points de Présence mais aucun serveur.",
-      "Une Région et une Zone désignent exactement le même bâtiment.",
-      "Une Région est une zone géographique précise composée de plusieurs Zones (généralement 3 ou plus) physiquement isolées.",
-      "Une Zone regroupe plusieurs Régions réparties sur plusieurs continents."
+      "Une Zone regroupe plusieurs Points de Présence Edge sans héberger de ressources Cloud.",
+      "Une Région et une Zone désignent un unique datacenter physique partagé.",
+      "Une Région regroupe plusieurs Zones physiquement isolées dans une aire précise.",
+      "Une Zone rassemble plusieurs Régions réparties sur différents continents."
     ],
     "answer": 2,
     "explanation": "Chaque Région Google Cloud est divisée en plusieurs Zones (centres de données indépendants en alimentation et réseau) pour garantir la tolérance aux pannes locales."
@@ -283,10 +283,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Une société souhaite éviter de signer des contrats pluriannuels rigides pour tester un nouveau service numérique pendant trois mois. Quel principe économique de Google Cloud facilite cette expérimentation ?",
     "options": [
-      "La facturation à l'usage (Pay-as-you-go) sans engagement initial.",
-      "L'achat obligatoire de matériel dédié.",
-      "Le paiement d'une licence perpétuelle par processeur.",
-      "L'immobilisation d'un budget CAPEX sur 5 ans."
+      "La facturation à l'usage sans engagement pluriannuel.",
+      "L'achat anticipé de serveurs physiques dédiés en salle.",
+      "Le paiement d'une licence perpétuelle par cœur processeur.",
+      "L'immobilisation d'un budget CAPEX fixe sur cinq années."
     ],
     "answer": 0,
     "explanation": "Le modèle Pay-as-you-go permet de lancer un projet pilote à moindre coût et de l'arrêter à tout moment sans coût irrécupérable."
@@ -297,10 +297,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Lorsqu'une entreprise passe du modèle sur site (On-premises) au modèle IaaS (Compute Engine), quelles responsabilités sont transférées à Google ?",
     "options": [
-      "Le développement du code métier et la gestion des utilisateurs.",
-      "La configuration du pare-feu applicatif et le chiffrement des fichiers clients.",
-      "La gestion des mots de passe administrateurs de l'OS invité.",
-      "La sécurité physique du datacenter, le matériel serveur, le stockage physique et le réseau sous-jacent."
+      "Le développement applicatif et la gestion des comptes utilisateurs finaux.",
+      "La configuration du pare-feu applicatif et le chiffrement côté client.",
+      "L'administration système des machines virtuelles et des comptes de l'OS.",
+      "La sécurité physique des sites, les serveurs et le réseau sous-jacent."
     ],
     "answer": 3,
     "explanation": "En IaaS, Google prend en charge toute la couche physique et la virtualisation, tandis que le client conserve la gestion de l'OS, des applications et des données."
@@ -311,10 +311,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Quelle affirmation décrit le mieux le passage d'une informatique « orientée infrastructure » à une informatique « orientée innovation » grâce au Cloud ?",
     "options": [
-      "Les équipes IT consacrent moins de temps à la maintenance matérielle (MCO) et davantage à la création de valeur métier.",
-      "Les développeurs n'ont plus accès aux outils d'automatisation.",
-      "Les entreprises suppriment tous leurs environnements de test.",
-      "Les équipes IT doivent assembler elles-mêmes leurs serveurs avant chaque déploiement."
+      "Les équipes IT réduisent la maintenance matérielle pour se concentrer sur la valeur métier.",
+      "Les développeurs délèguent l'ensemble de l'automatisation CI/CD à des prestataires externes.",
+      "Les entreprises suppriment leurs environnements de préproduction afin d'accélérer les sorties.",
+      "Les équipes IT consacrent davantage de budget au renouvellement du matériel sur site."
     ],
     "answer": 0,
     "explanation": "En déléguant la gestion des infrastructures à Google Cloud, les équipes internes libèrent du temps et du budget pour innover sur les produits et services clients."
@@ -325,9 +325,9 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une entreprise veut déployer un site vitrine statique à l'échelle mondiale avec un temps de chargement minimal pour les visiteurs en Europe, en Amérique et en Asie. Quel service compléterait idéalement son hébergement ?",
     "options": [
-      "Cloud VPN",
-      "Cloud HSM",
-      "Transfer Appliance",
+      "Cloud VPN (Virtual Private Network)",
+      "Cloud HSM (Hardware Security Module)",
+      "Transfer Appliance (boîtier physique)",
       "Cloud CDN (Content Delivery Network)"
     ],
     "answer": 3,
@@ -340,9 +340,9 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Une organisation publique souhaite conserver le contrôle total de son infrastructure interne tout en adoptant les technologies de conteneurs et la gestion unifiée de Google Cloud dans son propre datacenter. Quelle solution répond à ce cas ?",
     "options": [
       "Cloud Storage Archive",
-      "Looker Studio",
+      "Compute Engine Bare Metal",
       "Google Distributed Cloud",
-      "Google Workspace"
+      "App Engine Standard"
     ],
     "answer": 2,
     "explanation": "Google Distributed Cloud étend l'infrastructure et les services managés de Google Cloud directement dans les datacenters du client ou en périphérie (Edge)."
@@ -353,10 +353,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Quel terme désigne le risque de dépendance technique et commerciale d'une entreprise envers un seul fournisseur de Cloud public ?",
     "options": [
-      "Time-to-Market",
+      "Time-to-Market (délai de mise en marché)",
       "Vendor lock-in (enfermement propriétaire)",
-      "Zero Trust",
-      "Disaster Recovery"
+      "Zero Trust (confiance zéro par défaut)",
+      "Disaster Recovery (reprise après sinistre)"
     ],
     "answer": 1,
     "explanation": "Le vendor lock-in désigne la difficulté à migrer d'un fournisseur Cloud à un autre. L'utilisation de standards ouverts (Kubernetes, conteneurs) et du Multicloud permet de le limiter."
@@ -367,10 +367,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Une entreprise souhaite que ses développeurs puissent créer et supprimer des environnements de test en quelques minutes sans attendre la validation d'une commande de matériel. Quel bénéfice du Cloud est mis en avant ?",
     "options": [
-      "La conservation légale WORM.",
-      "La réduction de la bande passante réseau.",
-      "L'agilité et le provisionnement en libre-service à la demande.",
-      "L'isolation physique sur site."
+      "La conservation réglementaire immuable sur bande.",
+      "La limitation volontaire de la bande passante.",
+      "Le provisionnement agile en libre-service.",
+      "L'isolation physique sur serveurs dédiés."
     ],
     "answer": 2,
     "explanation": "Le libre-service à la demande permet d'allouer des ressources en quelques secondes via console, CLI ou API, accélérant fortement les cycles de développement."
@@ -383,10 +383,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "Persistent Disk",
       "Google Meet",
-      "App Engine",
-      "Compute Engine"
+      "Compute Engine",
+      "App Engine"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "App Engine (tout comme Cloud Run) est une plateforme PaaS permettant de déployer du code applicatif sans gérer l'infrastructure sous-jacente."
   },
   {
@@ -395,10 +395,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Pourquoi une entreprise choisit-elle souvent d'abord de migrer ses environnements de développement et de test vers le Cloud avant ses systèmes de production critiques ?",
     "options": [
-      "Parce que Google Cloud interdit l'hébergement d'applications de production.",
-      "Parce que le chiffrement n'est disponible qu'en environnement de test.",
-      "Parce que ces environnements ont des besoins intermittents faciles à arrêter la nuit et présentent un faible risque opérationnel.",
-      "Parce que les environnements de test n'utilisent pas de réseau."
+      "Parce que Google Cloud facture les environnements de production au double la première année.",
+      "Parce que les outils de supervision et de chiffrement exigent une validation préalable en recette.",
+      "Parce qu'ils ont un usage intermittent facile à arrêter hors horaires ouvrés et un faible risque.",
+      "Parce que les environnements de test fonctionnent sans authentification ni segmentation réseau."
     ],
     "answer": 2,
     "explanation": "Migrer d'abord les environnements de dev/test permet de réaliser des économies rapides (arrêt hors heures ouvrées) tout en formant les équipes aux pratiques Cloud."
@@ -411,10 +411,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "Le DNS (Domain Name System)",
       "Le RPO (Recovery Point Objective)",
-      "Le ROI (Return on Investment)",
-      "Le SLA (Service Level Agreement)"
+      "Le SLA (Service Level Agreement)",
+      "Le ROI (Return on Investment)"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Le ROI (Retour sur Investissement) évalue le gain financier net obtenu par rapport au coût investi dans le projet."
   },
   {
@@ -423,10 +423,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Quelle est la principale différence entre un Cloud privé et un Cloud public comme Google Cloud ?",
     "options": [
-      "Le Cloud privé est dédié exclusivement à une seule organisation, tandis que le Cloud public mutualise une infrastructure à très grande échelle entre plusieurs clients avec isolation logique stricte.",
-      "Le Cloud privé est toujours gratuit, contrairement au Cloud public.",
-      "Le Cloud public ne permet pas de chiffrer les données.",
-      "Le Cloud privé fonctionne sans aucun serveur physique."
+      "Le Cloud privé dédie l'infrastructure à une organisation, alors que le Cloud public la mutualise avec isolation.",
+      "Le Cloud privé impose un modèle OPEX facturé à la seconde, contrairement au Cloud public basé sur le CAPEX.",
+      "Le Cloud public interdit l'usage de clés de chiffrement gérées par le client pour des raisons de mutualisation.",
+      "Le Cloud privé offre une élasticité mondiale illimitée sans investissement matériel préalable ni maintenance."
     ],
     "answer": 0,
     "explanation": "Dans le Cloud public, Google exploite des datacenters mutualisés à grande échelle offrant élasticité et économies d'échelle, tout en garantissant une isolation stricte entre clients."
@@ -451,10 +451,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Différenciateurs Google Cloud (AI Hypercomputer)",
     "q": "Pourquoi Google Cloud met-il en avant son architecture « AI Hypercomputer » auprès des entreprises qui développent ou déploient des modèles d'IA à grande échelle ?",
     "options": [
-      "Elle combine calcul spécialisé (TPU/GPU), réseau ultra-rapide, logiciels ouverts et facturation flexible.",
-      "Elle limite l'exécution des modèles uniquement aux bases relationnelles SQL.",
-      "Elle supprime le besoin de sécuriser les données d'entraînement.",
-      "Elle impose l'achat physique de serveurs GPU dans les locaux du client."
+      "Elle associe puces TPU et GPU, réseau haut débit, logiciels ouverts et consommation flexible.",
+      "Elle restreint l'inférence des modèles génératifs aux seules bases relationnelles SQL managées.",
+      "Elle supprime l'obligation de chiffrer et de gouverner les jeux de données d'entraînement.",
+      "Elle impose l'installation physique de baies GPU propriétaires dans le datacenter du client."
     ],
     "answer": 0,
     "explanation": "L'AI Hypercomputer de Google Cloud intègre matériel optimisé (TPU et GPU), réseau haute performance, standards logiciels ouverts et modèles de consommation flexibles."
@@ -465,10 +465,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Open source & Standards ouverts",
     "q": "Un DSI craint de rester bloqué chez un unique fournisseur Cloud s'il adopte des technologies propriétaires fermées. Quelle orientation de Google Cloud répond à cette préoccupation ?",
     "options": [
-      "La conversion automatique de tout code Java en langage propriétaire.",
-      "L'obligation d'utiliser un système d'exploitation propriétaire Google sur chaque serveur.",
-      "L'interdiction d'héberger des charges de travail chez un autre fournisseur Cloud.",
-      "L'engagement envers l'open source et les standards ouverts comme Kubernetes, TensorFlow ou Ray."
+      "La réécriture automatique des applications internes dans un langage propriétaire Google Cloud.",
+      "L'obligation d'exécuter un système d'exploitation propriétaire unique sur chaque machine virtuelle.",
+      "L'exclusivité contractuelle interdisant de déployer des charges chez un autre fournisseur Cloud.",
+      "L'adoption de l'open source et de standards ouverts tels que Kubernetes, TensorFlow ou Ray."
     ],
     "answer": 3,
     "explanation": "Google Cloud s'appuie fortement sur l'open source et les standards ouverts (Kubernetes, TensorFlow, Apache Beam, etc.) pour favoriser la portabilité et réduire le verrouillage fournisseur (vendor lock-in)."
@@ -479,10 +479,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Lors du calcul du coût total de possession (TCO) d'un datacenter interne par rapport au Cloud, quel coût caché sur site est souvent sous-estimé ?",
     "options": [
-      "L'électricité, le refroidissement, l'immobilier et le temps passé par les équipes à maintenir le matériel.",
-      "Le tarif horaire public des API Cloud gratuites.",
-      "La gratuité des licences réseau sur site.",
-      "Les remises sur engagement de 3 ans offertes par le Cloud public."
+      "L'énergie, la climatisation, l'immobilier et la maintenance matérielle des équipes.",
+      "Les frais mensuels des API d'observabilité intégrées dans le Cloud public managé.",
+      "La facturation horaire des licences open source gratuites sur des postes internes.",
+      "Les remises sur engagement de trois ans appliquées aux ressources Cloud managées."
     ],
     "answer": 0,
     "explanation": "Le TCO sur site inclut non seulement le prix d'achat des serveurs, mais aussi l'espace immobilier, l'énergie, la climatisation, le remplacement matériel et la maintenance opérationnelle."
@@ -493,10 +493,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Une entreprise industrielle constate que 65 % de son budget IT est absorbé par l'entretien d'anciens serveurs plutôt que par l'innovation produit. Quel impact financier majeur la migration Cloud vise-t-elle ?",
     "options": [
-      "Supprimer totalement la fonction financière de l'entreprise.",
-      "Réallouer les ressources humaines et budgétaires de la maintenance matérielle vers des projets créateurs de valeur.",
-      "Augmenter les dépenses CAPEX immobilisées sur 5 ans.",
-      "Multiplier le nombre de datacenters physiques internes."
+      "Externaliser l'ensemble du pilotage budgétaire et comptable de la direction IT.",
+      "Réallouer budgets et équipes de la maintenance matérielle vers des projets à valeur.",
+      "Accroître les immobilisations CAPEX sur cinq ans pour sécuriser les coûts fixes.",
+      "Multiplier les datacenters internes afin d'internaliser chaque couche matérielle."
     ],
     "answer": 1,
     "explanation": "En confiant l'infrastructure physique au fournisseur Cloud, les équipes consacrent moins de temps à la maintenance et davantage à l'innovation et à la différentiation métier."
@@ -522,9 +522,9 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Une équipe veut exécuter un logiciel progiciel ancien qui exige un noyau Linux précis et un contrôle complet du système d'exploitation, tout en évitant d'acheter du matériel physique. Quel modèle Cloud convient le mieux ?",
     "options": [
       "IaaS (Compute Engine)",
-      "SaaS",
-      "Stockage objet uniquement",
-      "PaaS sans état"
+      "SaaS (Google Workspace)",
+      "Storage (Cloud Storage)",
+      "PaaS (App Engine)"
     ],
     "answer": 0,
     "explanation": "Le modèle IaaS (Infrastructure as a Service), comme Compute Engine, donne le contrôle total sur le système d'exploitation et les logiciels installés sur des machines virtuelles."
@@ -535,10 +535,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de services (IaaS, PaaS, SaaS)",
     "q": "Une startup veut lancer son application web rapidement en ne fournissant que son code source, en laissant Google Cloud gérer le dimensionnement des serveurs, le système d'exploitation et les correctifs d'exécution. Quel modèle choisit-elle ?",
     "options": [
-      "IaaS brut",
-      "Cloud privé hébergé sur site",
+      "IaaS (Infrastructure as a Service)",
+      "On-premises (hébergement sur site)",
       "PaaS (Platform as a Service)",
-      "Colocation en datacenter tiers"
+      "Colocation (baies en datacenter tiers)"
     ],
     "answer": 2,
     "explanation": "Le PaaS abstrait l'infrastructure sous-jacente et le système d'exploitation afin que les développeurs se concentrent uniquement sur leur code et leurs données."
@@ -549,12 +549,12 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Selon le modèle de responsabilité partagée de Google Cloud, quel élément demeure TOUJOURS sous la responsabilité du client, quel que soit le modèle (IaaS, PaaS ou SaaS) ?",
     "options": [
-      "La sécurité physique des badges d'accès aux datacenters Google.",
-      "La maintenance des câbles réseau sous-marins entre régions.",
-      "La classification des données, la gouvernance des accès utilisateurs et le contenu des données.",
-      "Le remplacement des disques durs défectueux dans les baies Google."
+      "La sécurité physique des accès et de la vidéosurveillance des datacenters.",
+      "La maintenance des routeurs dorsaux et câbles réseau sous-marins mondiaux.",
+      "Le remplacement des disques défectueux et de la mémoire dans les baies.",
+      "La classification, la gouvernance des accès et le contenu des données."
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Dans tous les modèles Cloud, le client reste propriétaire et responsable de ses données, de leur classification et de la gestion des droits d'accès de ses utilisateurs."
   },
   {
@@ -564,9 +564,9 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Dans un environnement IaaS (Compute Engine), qui est responsable de l'application des correctifs de sécurité sur le système d'exploitation invité (OS) de la machine virtuelle ?",
     "options": [
       "Exclusivement Google Cloud de façon automatique.",
-      "Le fournisseur d'accès Internet du client.",
-      "Le client.",
-      "Uniquement l'autorité de régulation locale."
+      "Le fournisseur d'accès Internet gérant le transit.",
+      "Le client qui administre la machine virtuelle.",
+      "L'autorité de régulation nationale compétente."
     ],
     "answer": 2,
     "explanation": "En IaaS, Google gère la sécurité de l'infrastructure physique et de l'hyperviseur, mais le client gère le système d'exploitation invité, ses correctifs et ses applications."
@@ -577,10 +577,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Comment évolue la part de responsabilité opérationnelle du client lorsqu'il passe d'une infrastructure sur site au IaaS, puis au PaaS, puis au SaaS ?",
     "options": [
-      "Elle reste strictement identique dans tous les modèles.",
-      "Elle disparaît complètement en SaaS, y compris pour les mots de passe des employés.",
-      "Elle augmente progressivement à chaque étape.",
-      "Elle diminue progressivement à mesure que Google Cloud prend en charge davantage de couches techniques."
+      "Elle reste strictement identique pour toutes les couches dans chaque modèle.",
+      "Elle disparaît totalement en SaaS, y compris pour les comptes et les données.",
+      "Elle augmente à chaque étape, car le client contrôle davantage le matériel.",
+      "Elle diminue à mesure que Google Cloud prend en charge plus de couches."
     ],
     "answer": 3,
     "explanation": "Plus on monte vers des services managés (IaaS -> PaaS -> SaaS), plus Google prend en charge de couches (matériel, OS, runtime, application), tout en laissant au client la gestion de ses données et accès."
@@ -591,10 +591,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une plateforme de streaming vidéo veut réduire le temps de chargement des fichiers statiques (images, extraits vidéo) pour des utilisateurs situés sur tous les continents. Quel service Google Cloud utiliser en priorité ?",
     "options": [
-      "Cloud CDN via les emplacements Edge (POP)",
-      "Cloud Storage Archive sans cache",
-      "Une seule zone dans une région centrale",
-      "Un serveur DNS interne non routable"
+      "Cloud CDN sur les emplacements Edge",
+      "Cloud Storage Archive sans mise en cache",
+      "Une zone unique dans une région centrale",
+      "Un résolveur Cloud DNS privé interne"
     ],
     "answer": 0,
     "explanation": "Cloud CDN met en cache les contenus statiques dans les points de présence Edge proches des utilisateurs finaux afin de réduire la latence et la charge d'origine."
@@ -605,10 +605,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Dans le vocabulaire réseau, que mesure précisément la « latence » pour une application web ?",
     "options": [
-      "Le volume maximal de données transférables par seconde.",
-      "Le délai nécessaire pour qu'un paquet de données atteigne sa destination et revienne.",
-      "Le coût mensuel d'une adresse IP publique.",
-      "Le nombre de zones contenues dans une région."
+      "Le débit maximal de données transférables par seconde sur le lien.",
+      "Le temps aller-retour d'un paquet entre client et destination.",
+      "Le volume mensuel de trafic réseau sortant facturé par région.",
+      "Le nombre de sauts DNS traversés entre deux zones distinctes."
     ],
     "answer": 1,
     "explanation": "La latence correspond au temps de trajet aller-retour d'un signal réseau (mesuré en millisecondes), tandis que la bande passante mesure la capacité de débit."
@@ -619,10 +619,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Quelle différence existe-t-il entre la « latence » et la « bande passante » ?",
     "options": [
-      "La bande passante ne concerne que les bases de données relationnelles.",
-      "La bande passante mesure le délai d'un paquet, la latence mesure la taille du disque.",
-      "La latence est le temps de réponse réseau ; la bande passante est la quantité de données pouvant circuler par unité de temps.",
-      "Les deux termes désignent exactement la même métrique."
+      "La bande passante ne s'applique qu'aux transferts internes entre bases de données.",
+      "La bande passante mesure le délai d'un paquet, et la latence la capacité du disque.",
+      "La latence mesure le délai de réponse, tandis que la bande passante mesure le débit.",
+      "Les deux termes désignent la même métrique de débit maximal mesurée en millisecondes."
     ],
     "answer": 2,
     "explanation": "La latence mesure la vitesse de transmission d'un paquet (délai), alors que la bande passante mesure le débit maximal disponible (capacité)."
@@ -633,10 +633,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Pourquoi Google Cloud recommande-t-il de répartir les instances d'une application critique sur plusieurs « zones » au sein d'une même « région » ?",
     "options": [
-      "Pour éviter de payer la bande passante réseau interne.",
-      "Pour changer automatiquement de fuseau horaire chaque heure.",
-      "Parce qu'une seule zone ne supporte pas le protocole HTTPS.",
-      "Pour résister à une panne matérielle, électrique ou réseau affectant un datacenter isolé."
+      "Pour supprimer la facturation du trafic réseau inter-zones interne.",
+      "Pour répartir la résidence des données entre plusieurs continents.",
+      "Parce qu'une zone unique ne permet pas l'équilibrage de charge HTTPS.",
+      "Pour tolérer la panne électrique ou réseau d'un datacenter isolé."
     ],
     "answer": 3,
     "explanation": "Chaque zone dans une région dispose d'une alimentation, d'un refroidissement et d'un réseau indépendants, ce qui protège contre la défaillance d'un site unique."
@@ -647,10 +647,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Quel service internet traduit un nom de domaine lisible comme `app.exemple.fr` en adresse IP compréhensible par les routeurs réseau ?",
     "options": [
-      "Le protocole DHCP local de bureau",
-      "Le système DNS (Domain Name System), géré côté Google Cloud par Cloud DNS",
-      "Un compartiment Cloud Storage Archive",
-      "Un pare-feu applicatif WAF"
+      "Le service DHCP attribuant les adresses locales du réseau",
+      "Le système DNS géré dans Google Cloud via Cloud DNS",
+      "Un équilibreur de charge Cloud Load Balancing interne",
+      "Un pare-feu applicatif Cloud Armor en bordure réseau"
     ],
     "answer": 1,
     "explanation": "Le DNS assure la résolution des noms de domaine vers les adresses IP ; Cloud DNS est le service DNS global à haute disponibilité et faible latence de Google Cloud."
@@ -661,10 +661,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Quelle caractéristique différencie une « multi-région » Google Cloud d'une « région » unique ?",
     "options": [
-      "Une multi-région regroupe plusieurs régions d'une grande zone géographique (ex. Europe ou États-Unis) pour une redondance étendue.",
-      "Une multi-région désigne un serveur installé chez le client.",
-      "Une multi-région ne fonctionne que pour Compute Engine.",
-      "Une multi-région est toujours moins disponible qu'une zone unique."
+      "Une multi-région réplique les données sur une vaste aire géographique pour plus de résilience.",
+      "Une multi-région désigne un cluster hybride déployé directement dans les locaux d'un client.",
+      "Une multi-région s'applique uniquement aux instances de calcul Compute Engine sans stockage.",
+      "Une multi-région offre un niveau de disponibilité inférieur à celui d'une zone isolée."
     ],
     "answer": 0,
     "explanation": "Une localisation multi-régionale (ex. `EU`, `US`, `ASIA`) réplique automatiquement les données (comme dans Cloud Storage ou BigQuery) sur de vastes zones géographiques."
@@ -676,8 +676,8 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Une entreprise de média monte ses vidéos en haute définition sur des postes locaux reliés à son NAS interne, mais utilise le rendu GPU et le stockage d'archives sur Google Cloud. Quel modèle d'architecture emploie-t-elle ?",
     "options": [
       "Cloud privé exclusif",
-      "Architecture mono-région sans connexion",
-      "SaaS pur",
+      "Architecture mono-région",
+      "Modèle SaaS intégral",
       "Architecture hybride"
     ],
     "answer": 3,
@@ -689,10 +689,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Une compagnie aérienne déploie son site de réservation sur Google Cloud tout en conservant sa plateforme de fidélité sur AWS pour des raisons historiques et de résilience. Quel modèle décrit cette stratégie ?",
     "options": [
-      "Edge computing uniquement",
-      "Cloud privé interne",
-      "Multicloud",
-      "Serverless mono-fournisseur"
+      "Edge computing exclusif",
+      "Cloud privé sur site",
+      "Stratégie Multicloud",
+      "Serverless mono-Cloud"
     ],
     "answer": 2,
     "explanation": "Le multicloud consiste à utiliser simultanément des services de deux fournisseurs de Cloud public ou plus."
@@ -703,10 +703,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Pourquoi une entreprise adopte-t-elle une stratégie multicloud avec des outils comme GKE Enterprise ?",
     "options": [
-      "Pour éviter la dépendance à un fournisseur unique, exploiter les meilleurs services de chaque Cloud et uniformiser l'exploitation.",
-      "Parce que Google Cloud n'accepte pas les conteneurs Linux.",
-      "Pour doubler artificiellement sa consommation électrique.",
-      "Pour supprimer le besoin d'authentification IAM."
+      "Pour limiter la dépendance fournisseur, choisir le meilleur service et unifier la gestion.",
+      "Pour contourner l'absence de prise en charge des conteneurs Linux dans certains Clouds.",
+      "Pour répartir obligatoirement chaque requête utilisateur sur deux réseaux distincts.",
+      "Pour supprimer le besoin de définir des politiques de sécurité et de contrôle IAM."
     ],
     "answer": 0,
     "explanation": "Le multicloud permet d'optimiser la portabilité, de bénéficier des meilleurs services de chaque plateforme et d'unifier la gouvernance via des plans de contrôle comme GKE Enterprise."
@@ -717,10 +717,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Une enseigne de prêt-à-porter veut faire face à des pics multipliés par 10 lors du Black Friday sans surprovisionner ses serveurs toute l'année. Quel avantage Cloud répond à ce besoin ?",
     "options": [
-      "La localisation des données dans une seule salle serveur",
+      "La localisation des données dans une salle unique",
       "La réplication synchrone vers bande magnétique",
       "L'élasticité et la scalabilité automatique à la demande",
-      "L'achat anticipé de matériel sur 5 ans"
+      "L'achat anticipé de serveurs physiques sur cinq ans"
     ],
     "answer": 2,
     "explanation": "L'élasticité permet d'augmenter automatiquement la capacité lors des pics de charge puis de la réduire une fois le pic passé, en ne payant que ce qui est consommé."
@@ -731,10 +731,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Dans le Google Cloud Adoption Framework, que caractérise la phase « Tactique » par rapport à la phase « Stratégique » ?",
     "options": [
-      "La phase Tactique nécessite de réécrire toutes les applications en assembleur.",
-      "Les deux termes désignent le même niveau d'automatisation.",
-      "La phase Stratégique interdit toute utilisation de services managés.",
-      "La phase Tactique vise des résultats rapides et ciblés (optimisation des coûts ou migration simple), tandis que la phase Stratégique transforme durablement l'organisation et l'innovation."
+      "La phase Tactique impose une refonte complète des applications avant toute migration.",
+      "Les deux phases désignent exactement le même niveau de gouvernance organisationnelle.",
+      "La phase Stratégique exclut le recours aux services managés pour garder le contrôle.",
+      "La phase Tactique vise des gains rapides ciblés, tandis que la Stratégique transforme l'IT."
     ],
     "answer": 3,
     "explanation": "Le framework Google distingue les niveaux Tactique (gains rapides, réduction de coûts), Stratégique (alignement métier/IT, scalabilité) et Transformationnel (innovation continue pilotée par les données et l'IA)."
@@ -745,10 +745,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Quels sont les quatre thèmes clés évalués par le Cloud Adoption Framework de Google Cloud pour mesurer la maturité d'une entreprise ?",
     "options": [
-      "Learn (Apprendre), Lead (Diriger), Scale (Passer à l'échelle), Secure (Sécuriser)",
-      "SQL, NoSQL, HTML, CSS",
-      "Réseau, Disques, Imprimantes, Routeurs",
-      "CAPEX, OPEX, TCO, ROI uniquement"
+      "Learn, Lead, Scale et Secure",
+      "Compute, Storage, Network et IAM",
+      "IaaS, PaaS, SaaS et Serverless",
+      "CAPEX, OPEX, TCO et FinOps"
     ],
     "answer": 0,
     "explanation": "Le Google Cloud Adoption Framework évalue la maturité selon quatre thèmes : Learn (compétences), Lead (gouvernance/leadership), Scale (exploitation Cloud) et Secure (sécurité)."
@@ -759,10 +759,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Une entreprise souhaite former rapidement ses équipes non techniques (marketing, finance, chefs de projet) aux concepts Cloud afin d'accélérer ses projets numériques. Quel frein majeur lève-t-elle ?",
     "options": [
-      "L'absence de régions Cloud en Europe",
-      "La limitation du nombre de tables dans BigQuery",
-      "L'obsolescence des câbles Ethernet",
-      "Le déficit de compétences et la résistance culturelle au changement (thème Learn/Lead)"
+      "Le manque de régions Google Cloud disponibles en Europe",
+      "Les limites techniques de capacité d'analyse dans BigQuery",
+      "L'incompatibilité matérielle des anciens réseaux internes",
+      "Le manque de compétences et la résistance au changement"
     ],
     "answer": 3,
     "explanation": "La transformation Cloud échoue souvent sans accompagnement humain : développer les compétences Cloud transverses et la culture collaborative est un pilier de l'adoption."
@@ -773,10 +773,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Pourquoi le modèle « silos techniques traditionnels » (équipes dev, sécu et ops totalement isolées) freine-t-il l'agilité d'une entreprise ?",
     "options": [
-      "Il réduit les coûts de licences logicielles.",
-      "Il rallonge les délais de livraison, multiplie les transferts manuels et ralentit la détection des anomalies.",
-      "Il empêche l'utilisation d'adresses IP privées.",
-      "Il oblige à utiliser le mode serverless."
+      "Il réduit artificiellement les coûts de licences sans améliorer la vélocité.",
+      "Il allonge les délais, multiplie les transferts manuels et retarde les correctifs.",
+      "Il interdit la segmentation des sous-réseaux VPC et l'usage d'adresses IP privées.",
+      "Il impose de basculer toutes les charges existantes vers une architecture serverless."
     ],
     "answer": 1,
     "explanation": "Les silos génèrent des frictions et des délais entre développement, sécurité et exploitation ; le Cloud favorise des équipes pluridisciplinaires DevOps et SecOps."
@@ -787,10 +787,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Développement durable & Sobriété",
     "q": "Une entreprise engagée dans la neutralité carbone doit choisir une région Google Cloud pour un gros calcul batch non urgent. Quel critère l'aide à minimiser son impact environnemental ?",
     "options": [
-      "Exécuter les calculs uniquement en classe de stockage Archive.",
-      "Choisir la région avec le plus grand nombre d'adresses IPv4 disponibles.",
-      "Sélectionner une région affichant un fort taux d'énergie décarbonée (CFE %) dans le sélecteur de régions Google Cloud.",
-      "Déployer sur site sur des serveurs anciens refroidis manuellement."
+      "Exécuter les traitements batch en classe de stockage Archive pour limiter les I/O.",
+      "Choisir la région offrant le plus grand bloc d'adresses IPv4 publiques disponibles.",
+      "Sélectionner une région à fort taux d'énergie sans carbone dans le sélecteur.",
+      "Déployer les traitements sur des serveurs internes anciens refroidis à l'air libre."
     ],
     "answer": 2,
     "explanation": "Google Cloud publie l'indicateur Carbon Free Energy (CFE %) par région et propose un sélecteur de régions bas carbone ainsi que l'outil Carbon Footprint."
@@ -801,10 +801,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Développement durable & Sobriété",
     "q": "Pourquoi l'hébergement de charges de travail dans les datacenters hyperscale de Google Cloud réduit-il généralement l'empreinte énergétique par rapport à un datacenter d'entreprise classique ?",
     "options": [
-      "Parce que Google Cloud n'utilise aucun système de refroidissement.",
-      "Grâce à une efficacité énergétique (PUE) très optimisée, au refroidissement piloté par IA et à l'achat massif d'énergie sans carbone.",
-      "Parce que les machines virtuelles Cloud ne consomment pas d'électricité.",
-      "Parce que le Cloud public supprime le besoin de stockage persistant."
+      "Parce que les datacenters Cloud fonctionnent sans aucun système de refroidissement actif.",
+      "Grâce à un PUE très optimisé, au refroidissement piloté par IA et à l'énergie décarbonée.",
+      "Parce que les machines virtuelles mutualisées consomment une énergie électrique nulle.",
+      "Parce que le Cloud public supprime entièrement le recours aux disques de stockage persistants."
     ],
     "answer": 1,
     "explanation": "Les datacenters Google affichent un PUE parmi les plus bas du secteur, optimisent leur refroidissement via l'IA et mutualisent les ressources pour éviter les serveurs oisifs."
@@ -815,10 +815,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Une mutuelle santé reçoit beaucoup de demandes répétitives et veut libérer ses conseillers humains pour les dossiers complexes grâce au numérique. Quel bénéfice business illustre ce projet ?",
     "options": [
-      "L'augmentation volontaire du temps d'attente client.",
-      "La suppression de la sécurité réseau.",
-      "Le passage du format OPEX au CAPEX.",
-      "L'automatisation des tâches à faible valeur ajoutée pour améliorer l'expérience client et la productivité."
+      "L'externalisation complète de la relation client vers des centres d'appels sans outils numériques.",
+      "La suppression des contrôles d'authentification IAM pour fluidifier l'accès au portail assuré.",
+      "Le passage d'un modèle budgétaire OPEX à un investissement CAPEX fixe sur plusieurs années.",
+      "L'automatisation des tâches répétitives pour améliorer la productivité et l'expérience client."
     ],
     "answer": 3,
     "explanation": "La transformation numérique vise à automatiser les tâches répétitives (via Cloud et IA) afin que les collaborateurs se concentrent sur des interactions humaines à forte valeur."
@@ -829,10 +829,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Un cabinet de conseil international ouvre une filiale à Tokyo et constate des lenteurs pour les utilisateurs japonais qui accèdent à un serveur situé en Europe. Quelle première amélioration architecturelle envisager ?",
     "options": [
-      "Passer de disques SSD à des bandes magnétiques.",
-      "Déployer des ressources ou des points de présence plus proches de l'Asie (région Tokyo/Osaka ou Cloud CDN).",
-      "Désactiver le chiffrement TLS pour accélérer les paquets.",
-      "Remplacer les noms de domaine DNS par des fichiers papier."
+      "Remplacer les disques SSD persistants par une classe de stockage Archive multi-région.",
+      "Rapprocher les ressources de l'Asie via une région locale ou Cloud CDN.",
+      "Désactiver le chiffrement TLS entre client et serveur pour réduire la taille des paquets.",
+      "Augmenter la mémoire RAM des serveurs européens sans modifier la topologie réseau."
     ],
     "answer": 1,
     "explanation": "La distance physique augmente la latence réseau ; rapprocher le calcul ou la mise en cache (régions locales, Cloud CDN) améliore nettement le temps de réponse."
@@ -843,10 +843,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Quelle particularité du réseau mondial de fibre optique de Google Cloud profite directement aux utilisateurs finaux ?",
     "options": [
-      "Tous les paquets transitent obligatoirement par un unique routeur central en Californie.",
-      "Le trafic reste sur le réseau privé mondial de Google le plus longtemps possible jusqu'au point de présence le plus proche de l'utilisateur (Premium Tier).",
-      "Les utilisateurs doivent installer un câble dédié chez eux.",
-      "Le réseau ne supporte que les requêtes HTTP non chiffrées."
+      "Tous les paquets transitent systématiquement par un point d'entrée centralisé aux États-Unis.",
+      "Le trafic reste sur la dorsale privée Google jusqu'au point de présence le plus proche.",
+      "Les clients finaux doivent souscrire une liaison fibre dédiée auprès d'un opérateur partenaire.",
+      "La dorsale globale ne transporte que le trafic HTTP non chiffré afin de réduire la latence."
     ],
     "answer": 1,
     "explanation": "Avec le réseau mondial privé Google (et le niveau Premium Tier), le trafic voyage sur la dorsale Google à faible latence et entre/sort au point Edge le plus proche de l'utilisateur."
@@ -857,10 +857,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de services (IaaS, PaaS, SaaS)",
     "q": "Une entreprise hésite entre développer elle-même un outil de visioconférence sur Compute Engine ou souscrire à un outil SaaS existant. Quel argument penche en faveur du SaaS ?",
     "options": [
-      "La volonté d'augmenter le nombre d'administrateurs système requis.",
-      "L'obligation de gérer manuellement les correctifs du système d'exploitation.",
-      "Un déploiement quasi immédiat (Time-to-Market) sans coûts d'ingénierie ni maintenance d'infrastructure.",
-      "Le besoin d'écrire soi-même les pilotes audio matériels."
+      "La possibilité de personnaliser finement les paramètres du noyau Linux sous-jacent.",
+      "L'administration manuelle des correctifs système et de la montée en charge serveur.",
+      "Un déploiement quasi immédiat sans coûts d'ingénierie ni maintenance d'infrastructure.",
+      "La maîtrise complète du dimensionnement matériel des machines virtuelles dédiées."
     ],
     "answer": 2,
     "explanation": "Pour des besoins standards non différenciants (messagerie, visioconférence, bureautique), le SaaS offre le meilleur délai de mise en œuvre et le plus faible effort d'exploitation."
@@ -871,10 +871,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de services (IaaS, PaaS, SaaS)",
     "q": "Quelle affirmation résume le mieux la différence entre IaaS et PaaS ?",
     "options": [
-      "En IaaS le client gère l'OS et le runtime sur des VM ; en PaaS le fournisseur gère l'OS et le runtime pour exécuter le code du client.",
-      "L'IaaS est toujours gratuit contrairement au PaaS.",
-      "En IaaS le fournisseur gère le code applicatif ; en PaaS le client achète les disques physiques.",
-      "Le PaaS ne fonctionne que sur site sans Internet."
+      "En IaaS le client gère l'OS sur des VM ; en PaaS Google gère OS et runtime.",
+      "L'IaaS est facturé uniquement au stockage, alors que le PaaS est facturé à l'heure.",
+      "En IaaS Google gère le code applicatif ; en PaaS le client administre l'hyperviseur.",
+      "Le PaaS s'exécute uniquement sur site interne, tandis que l'IaaS exige le Cloud public."
     ],
     "answer": 0,
     "explanation": "L'IaaS fournit des briques d'infrastructure (VM, réseau, stockage) à administrer ; le PaaS fournit une plateforme prête à exécuter du code sans gérer l'OS."
@@ -885,10 +885,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Une direction générale veut évaluer le retour sur investissement (ROI) d'une migration vers Google Cloud. Quel facteur positif entre dans le calcul du ROI au-delà de la simple facture IT ?",
     "options": [
-      "Uniquement le poids en kilogrammes des anciens serveurs.",
-      "Le nombre de lignes de logs générées par jour.",
-      "L'accélération de la mise sur le marché de nouveaux services, la réduction des pannes et la hausse du chiffre d'affaires numérique.",
-      "La durée d'amortissement fixe sur 15 ans d'un bâtiment."
+      "Uniquement la valeur résiduelle de revente des anciens serveurs physiques.",
+      "Le volume brut de journaux d'audit collectés chaque jour par les équipes.",
+      "La réduction du Time-to-Market, la baisse des pannes et les nouveaux revenus.",
+      "La durée d'amortissement fixe sur quinze ans des locaux informatiques."
     ],
     "answer": 2,
     "explanation": "Le ROI Cloud combine les économies d'exploitation et les gains business : mise sur le marché plus rapide, meilleure disponibilité et nouvelles sources de revenus."
@@ -899,10 +899,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Pourquoi le modèle « paiement à l'usage » (Pay-as-you-go) réduit-il le risque financier lors du lancement d'un nouveau produit numérique ?",
     "options": [
-      "Parce qu'il garantit le succès commercial du produit.",
-      "Parce que toutes les bases de données sont illimitées gratuitement.",
-      "Parce que Google Cloud rembourse les salaires de l'équipe marketing en cas d'échec.",
-      "Parce que l'entreprise ne paie que pour les ressources consommées et peut arrêter l'expérience sans matériel invendu sur les bras."
+      "Parce qu'il garantit contractuellement un retour sur investissement positif dès trois mois.",
+      "Parce que les services d'infrastructure et les bases managées restent gratuits en test.",
+      "Parce que Google Cloud crédite automatiquement l'ensemble des coûts en cas d'arrêt.",
+      "Parce que l'entreprise paie à l'usage réel et arrête sans matériel immobilisé."
     ],
     "answer": 3,
     "explanation": "Expérimenter dans le Cloud n'exige aucun achat matériel irréversible : si un prototype échoue, on supprime les ressources et la facturation s'arrête."
@@ -913,9 +913,9 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Quel terme décrit une entreprise qui conçoit et exploite ses applications spécifiquement pour tirer parti de l'élasticité, des conteneurs, du serverless et de l'automatisation du Cloud ?",
     "options": [
-      "Coldline",
+      "Stockage Coldline",
       "On-premises hérité",
-      "Cloud-native",
+      "Approche Cloud-native",
       "Mainframe monolithique"
     ],
     "answer": 2,
@@ -927,10 +927,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Une administration publique soumise à une réglementation stricte doit conserver certaines archives ultra-confidentielles dans son propre datacenter tout en utilisant Google Cloud pour des portails citoyens. Quel choix répond à cette contrainte ?",
     "options": [
-      "Le remplacement complet du Cloud par des clés USB.",
-      "Un déploiement hybride reliant de façon sécurisée le site interne et Google Cloud.",
-      "La suppression de toutes les sauvegardes locales.",
-      "La publication des archives en accès public sur Internet."
+      "Une migration intégrale sur site avec déconnexion complète du Cloud public.",
+      "Un déploiement hybride reliant de manière sécurisée le datacenter à Google Cloud.",
+      "La suppression des sauvegardes locales au profit d'un unique bucket régional.",
+      "La réplication des archives confidentielles dans une multi-région publique."
     ],
     "answer": 1,
     "explanation": "Le modèle hybride permet de garder les données sensibles sur site selon la réglementation tout en bénéficiant de la scalabilité du Cloud public pour les autres services."
@@ -941,10 +941,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Un e-commerçant français veut offrir une excellente réactivité en France tout en se prémunissant contre la panne complète d'un datacenter. Quelle configuration déployer ?",
     "options": [
-      "Un serveur physique unique sous un bureau à Lyon.",
-      "Un bucket Archive sans réplication.",
-      "Une architecture déployée sur au moins deux zones distinctes de la région `europe-west9` (Paris).",
-      "Une seule VM dans une zone unique aux États-Unis."
+      "Un serveur dédié unique hébergé localement dans les bureaux de Lyon.",
+      "Un compartiment Cloud Storage Archive configuré en zone unique locale.",
+      "Une architecture répartie sur plusieurs zones de la région europe-west9.",
+      "Une machine virtuelle isolée dans une seule zone située aux États-Unis."
     ],
     "answer": 2,
     "explanation": "Déployer sur plusieurs zones dans `europe-west9` garantit à la fois une très faible latence pour les utilisateurs en France et la haute disponibilité en cas de panne d'une zone."
@@ -955,10 +955,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Quelle est la fonction d'un emplacement Edge (Point of Presence / POP) dans l'infrastructure Google Cloud ?",
     "options": [
-      "Connecter les utilisateurs finaux au réseau mondial Google au plus près de chez eux et diffuser les contenus mis en cache.",
-      "Héberger les bases Cloud Spanner mono-zone.",
-      "Remplacer le pare-feu de l'entreprise sur poste client.",
-      "Stocker exclusivement les factures mensuelles PDF."
+      "Rapprocher les utilisateurs du réseau mondial Google et servir les contenus en cache.",
+      "Héberger les nœuds principaux des bases relationnelles Cloud Spanner mono-région.",
+      "Remplacer l'ensemble des pare-feux internes et politiques IAM sur les postes clients.",
+      "Archiver à froid les journaux d'audit et factures mensuelles sur bandes magnétiques."
     ],
     "answer": 0,
     "explanation": "Les emplacements Edge (POP) assurent l'interconnexion rapide avec les utilisateurs finaux et servent le trafic mis en cache via Cloud CDN et Cloud Armor."
@@ -969,12 +969,12 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Lorsqu'un client configure volontairement un bucket Cloud Storage en accès public alors qu'il contient des données clients privées, qui est responsable de la fuite dans le modèle de responsabilité partagée ?",
     "options": [
-      "Le client, car la configuration des permissions d'accès (IAM) et de ses données lui incombe.",
-      "Le navigateur web de l'utilisateur.",
-      "Le fournisseur d'énergie du datacenter.",
-      "Google Cloud, car il gère le disque physique."
+      "Google Cloud, en tant que responsable des disques physiques et de l'infrastructure.",
+      "L'éditeur du navigateur web utilisé par le visiteur pour lire le bucket.",
+      "L'opérateur télécom fournissant la liaison réseau jusqu'à la région Cloud.",
+      "Le client, responsable de la configuration des accès IAM et de ses données."
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Google sécurise l'infrastructure Cloud, mais la bonne configuration des autorisations d'accès, des politiques IAM et des données relève de la responsabilité du client."
   },
   {
@@ -983,10 +983,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Pourquoi le partage des données entre départements (ventes, logistique, finance) est-il un moteur majeur de la transformation numérique ?",
     "options": [
-      "Il brise les silos d'information pour fournir une vision client unifiée et accélérer la prise de décision.",
-      "Il empêche les employés de consulter leurs e-mails.",
-      "Il oblige à imprimer tous les rapports quotidiens.",
-      "Il force chaque service à acheter son propre datacenter."
+      "Il supprime les silos pour offrir une vue unifiée et accélérer les décisions.",
+      "Il bloque l'accès direct des employés aux données pour réduire le trafic interne.",
+      "Il impose de dupliquer manuellement chaque table de données dans tous les services.",
+      "Il contraint chaque direction métier à financer son propre datacenter dédié local."
     ],
     "answer": 0,
     "explanation": "Décloisonner les données permet à toute l'entreprise de travailler sur une source fiable et partagée, base indispensable de l'analytique et de l'IA."
@@ -997,10 +997,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Open source & Standards ouverts",
     "q": "Comment l'utilisation de standards ouverts (conteneurs OCI, Kubernetes, SQL standard) réduit-elle le risque technologique d'une entreprise ?",
     "options": [
-      "En rendant le code source illisible pour les développeurs internes.",
-      "En permettant de déplacer plus facilement les applications entre environnement sur site, Google Cloud et d'autres Clouds.",
-      "En empêchant toute mise à jour logicielle.",
-      "En supprimant le besoin de tests."
+      "En compilant le code source dans un format binaire propriétaire propre à un seul Cloud.",
+      "En facilitant la portabilité des applications entre site local, Google Cloud et tiers.",
+      "En figeant définitivement les versions logicielles pour éviter toute maintenance future.",
+      "En supprimant les phases de tests d'intégration avant la mise en production continue."
     ],
     "answer": 1,
     "explanation": "Les standards ouverts évitent de réécrire intégralement les applications si l'entreprise souhaite changer d'environnement ou combiner plusieurs Clouds."
@@ -1011,10 +1011,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "IA agentique & Transformation numérique",
     "q": "Comment l'IA générative et les agents IA transforment-ils le travail des équipes support client par rapport aux automates à règles fixes d'ancienne génération ?",
     "options": [
-      "Ils nécessitent une recompilation manuelle pour chaque question utilisateur.",
-      "Ils comprennent le langage naturel, synthétisent les historiques et exécutent des actions vérifiées dans les systèmes métier.",
-      "Ils se limitent à des boutons oui/non figés sans compréhension de contexte.",
-      "Ils remplacent le réseau VPC."
+      "Ils exigent une recompilation complète du modèle pour chaque nouvelle question client.",
+      "Ils comprennent le langage naturel, résument le contexte et agissent sur les systèmes.",
+      "Ils se limitent à des arbres de décision figés sans mémoire ni intégration d'API.",
+      "Ils remplacent l'ensemble des réseaux VPC et des pare-feux périmétriques de l'entreprise."
     ],
     "answer": 1,
     "explanation": "Les agents modernes propulsés par l'IA générative comprennent l'intention, puisent dans les bases documentaires d'entreprise et appellent des API métier pour résoudre des demandes complexes."
@@ -1025,10 +1025,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Dans quel scénario une entreprise choisit-elle un « Cloud privé » sur site plutôt qu'un Cloud public ?",
     "options": [
-      "Lorsqu'elle veut bénéficier de capacités mondiales illimitées sans aucun investissement initial.",
-      "Lorsqu'elle veut utiliser BigQuery sans gérer de serveur.",
-      "Lorsqu'elle veut partager des serveurs physiques avec d'autres entreprises pour réduire ses coûts.",
-      "Lorsqu'une contrainte réglementaire stricte, de souveraineté physique ou de matériel spécifique impose que l'infrastructure reste dédiée dans ses locaux."
+      "Lorsqu'elle recherche une élasticité mondiale immédiate sans aucun investissement matériel.",
+      "Lorsqu'elle souhaite exploiter des services serverless managés comme BigQuery sans serveur.",
+      "Lorsqu'elle veut mutualiser des serveurs physiques avec d'autres clients pour baisser les coûts.",
+      "Lorsqu'une exigence réglementaire ou matérielle impose une infrastructure dédiée sur site."
     ],
     "answer": 3,
     "explanation": "Un Cloud privé offre les principes du Cloud sur une infrastructure dédiée à une seule organisation, souvent justifiée par des exigences légales ou matérielles spécifiques, au prix d'un CAPEX plus élevé."
@@ -1039,12 +1039,12 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Une société média prévoit de traiter 500 To de données pendant seulement 3 semaines pour un événement sportif international. Quel modèle de coût Cloud est le plus adapté ?",
     "options": [
-      "Souscrire un engagement matériel de 7 ans sur site.",
-      "Attendre 6 mois pour agrandir la salle machine interne.",
-      "Consommer des ressources Cloud à la demande (OPEX) pendant 3 semaines puis les libérer.",
-      "Acheter 40 baies de serveurs physiques en CAPEX."
+      "Souscrire un engagement matériel sur sept ans dans un datacenter interne.",
+      "Consommer des ressources Cloud en OPEX pendant trois semaines puis les libérer.",
+      "Planifier sur six mois l'extension électrique et physique de la salle machine.",
+      "Acheter quarante baies de serveurs physiques en budget CAPEX fixe."
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Le paiement à l'usage en OPEX permet d'absorber un pic temporaire massif sans immobiliser de capital dans du matériel devenu inutile après l'événement."
   },
   {
@@ -1053,10 +1053,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Pourquoi dit-on souvent que la transformation numérique est autant un changement organisationnel que technologique ?",
     "options": [
-      "Parce que le Cloud impose de changer tous les ordinateurs portables des salariés.",
-      "Parce que seuls les juristes utilisent Kubernetes.",
-      "Parce qu'elle demande d'adapter la culture, les processus décisionnels, la collaboration métier/IT et la formation continue.",
-      "Parce qu'il faut supprimer toute documentation interne."
+      "Parce que le passage au Cloud impose de renouveler tout le parc de postes de travail.",
+      "Parce que l'exploitation des plateformes Cloud est réservée aux seules directions juridiques.",
+      "Parce qu'elle exige d'aligner culture, gouvernance, collaboration métier-IT et formation.",
+      "Parce qu'elle nécessite de supprimer la documentation technique au profit d'échanges oraux."
     ],
     "answer": 2,
     "explanation": "Adopter de nouveaux outils sans faire évoluer la culture, la gouvernance et les compétences limite fortement les gains attendus du Cloud."
@@ -1067,12 +1067,12 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Qu'est-ce qu'une « zone » dans la topologie Google Cloud ?",
     "options": [
-      "Un continent entier regroupant 15 pays.",
-      "Un compte de facturation Google Cloud.",
-      "Le poste de travail d'un développeur.",
-      "Une zone de déploiement correspondant à un ou plusieurs datacenters isolés au sein d'une région."
+      "Une aire multi-régionale couvrant tout un continent.",
+      "Un domaine de déploiement composé d'un ou plusieurs datacenters.",
+      "Un compte de facturation regroupant plusieurs projets Cloud.",
+      "Un environnement de développement isolé sur un poste local."
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Une région Google Cloud est composée de plusieurs zones (généralement 3 ou plus), chaque zone étant un domaine de défaillance indépendant."
   },
   {
@@ -1081,10 +1081,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Dans le modèle SaaS (exemple : Google Workspace), quelle tâche relève de Google et NON du client ?",
     "options": [
-      "Maintenir les serveurs, le système d'exploitation, le code applicatif et les correctifs de la plateforme.",
-      "Former les employés aux bonnes pratiques anti-phishing.",
-      "Décider quels employés ont accès à un dossier sensible.",
-      "Configurer la double authentification pour les collaborateurs."
+      "Maintenir les serveurs, le système d'exploitation et les correctifs de la plateforme.",
+      "Sensibiliser et former l'ensemble des collaborateurs aux attaques par hameçonnage.",
+      "Définir quels employés et groupes disposent d'un accès à chaque dossier sensible.",
+      "Configurer la politique de double authentification et le cycle de vie des comptes."
     ],
     "answer": 0,
     "explanation": "En SaaS, le fournisseur gère toute la pile technique (matériel, OS, logiciel applicatif), tandis que le client reste responsable de ses utilisateurs, droits et données."
@@ -1095,10 +1095,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de services (IaaS, PaaS, SaaS)",
     "q": "Une équipe veut automatiser l'envoi de notifications chaque fois qu'une image est déposée dans Cloud Storage, sans provisionner aucun serveur ni conteneur. Quel paradigme Cloud utilise-t-elle ?",
     "options": [
-      "Stockage sur bande magnétique",
-      "Serverless (FaaS / PaaS managé comme Cloud Run functions)",
-      "Bare Metal sur site",
-      "Serveur physique dédié en colocation"
+      "Stockage séquentiel sur bande magnétique",
+      "Informatique Serverless pilotée par événements",
+      "Infrastructure Bare Metal hébergée sur site",
+      "Serveurs physiques dédiés en colocation tiers"
     ],
     "answer": 1,
     "explanation": "L'informatique sans serveur (serverless) déclenche du code à la demande sur événement, avec mise à l'échelle automatique jusqu'à zéro et facturation à l'exécution."
@@ -1109,12 +1109,12 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Différenciateurs Google Cloud (AI Hypercomputer)",
     "q": "Quel avantage différenciant Google Cloud apporte-t-il grâce à l'expérience acquise sur ses propres services grand public (Search, YouTube, Maps, Gmail) ?",
     "options": [
-      "Une restriction aux seuls navigateurs mobiles.",
-      "Des capacités d'échelle mondiale, d'IA avancée, de sécurité intégrée dès la conception et d'exploitation SRE éprouvées sur des milliards d'utilisateurs.",
-      "L'obligation pour chaque client d'afficher des publicités YouTube.",
-      "Un accès gratuit illimité aux GPU pour le minage de cryptomonnaies."
+      "Une compatibilité limitée aux navigateurs Chrome et aux terminaux mobiles Android.",
+      "L'obligation d'intégrer des emplacements publicitaires YouTube dans les applications.",
+      "Une infrastructure mondiale, une sécurité native, l'IA et des pratiques SRE éprouvées.",
+      "Un accès illimité et gratuit aux accélérateurs GPU pour les calculs intensifs externes."
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Google Cloud met à disposition des entreprises la même infrastructure mondiale, les mêmes pratiques SRE et les mêmes innovations IA/réseau qui propulsent ses services à l'échelle planétaire."
   },
   {
@@ -1123,10 +1123,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Une entreprise retail décide de migrer son ERP vieillissant tel quel vers des machines virtuelles Compute Engine pour respecter une date de fermeture de datacenter dans 4 mois. Pourquoi ce choix « Lift and Shift » est-il pertinent ici ?",
     "options": [
-      "Il réécrit toute l'application en microservices serverless en 2 jours.",
-      "Il permet une migration rapide avec un minimum de modifications applicatives afin de respecter l'échéance, quitte à moderniser ensuite.",
-      "Il supprime automatiquement tous les bugs de l'ERP.",
-      "Il transforme l'ERP en application SaaS gratuite."
+      "Il réécrit automatiquement le progiciel monolithique en microservices serverless natifs.",
+      "Il migre rapidement avec peu de changements pour tenir le délai avant modernisation.",
+      "Il corrige automatiquement les anomalies de code et optimise les requêtes SQL de l'ERP.",
+      "Il convertit immédiatement le progiciel sur site en service SaaS mutualisé sans licence."
     ],
     "answer": 1,
     "explanation": "Le Lift and Shift (Rehost) est idéal lorsqu'une contrainte de temps forte (fin de bail datacenter) impose de quitter l'infrastructure physique rapidement avant une modernisation ultérieure."
@@ -1137,10 +1137,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "À quoi sert une adresse IP publique statique sur une charge de travail Google Cloud ?",
     "options": [
-      "À remplacer les rôles IAM.",
-      "À identifier de façon constante un point d'entrée exposé sur Internet afin qu'il ne change pas après redémarrage.",
-      "À chiffrer automatiquement le contenu des bases SQL.",
-      "À mesurer l'empreinte carbone d'une région."
+      "À remplacer les rôles IAM et les certificats TLS entre deux sous-réseaux VPC.",
+      "À conserver un point d'entrée Internet fixe qui survit aux redémarrages.",
+      "À chiffrer automatiquement les flux entrants vers les bases relationnelles.",
+      "À mesurer l'empreinte carbone et la latence d'une région Google Cloud."
     ],
     "answer": 1,
     "explanation": "Une adresse IP externe statique reste associée à une ressource ou un équilibreur de charge dans le temps, facilitant les enregistrements DNS stables et les listes d'autorisation partenaires."
@@ -1151,10 +1151,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Qu'est-ce que le « coût d'opportunité » lors du maintien d'une infrastructure obsolète sur site ?",
     "options": [
-      "La valeur des projets innovants non réalisés parce que le budget et les équipes sont immobilisés sur la maintenance de l'existant.",
-      "Le montant exact de la facture d'électricité mensuelle.",
-      "Le coût d'un câble réseau Ethernet.",
-      "La remise obtenue en payant 3 ans d'avance."
+      "La valeur des projets innovants manqués à cause des budgets figés en maintenance.",
+      "Le montant mensuel d'électricité et de refroidissement facturé au datacenter.",
+      "Le surcoût de bande passante réseau lors d'une migration massive vers le Cloud.",
+      "La remise obtenue en souscrivant un engagement anticipé sur trois ans."
     ],
     "answer": 0,
     "explanation": "Le coût d'opportunité représente les bénéfices business manqués lorsque les talents et budgets restent absorbés par le maintien technique plutôt que l'innovation."
@@ -1165,10 +1165,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Une banque utilise des API métier internes situées dans son datacenter mais souhaite y exposer des partenaires externes de façon sécurisée via Google Cloud. Quelle topologie met-elle en place ?",
     "options": [
-      "Une déconnexion totale d'Internet.",
-      "Une architecture hybride connectant son datacenter et Google Cloud.",
-      "Une migration sur bandes magnétiques.",
-      "Un environnement exclusivement sur poste local."
+      "Une isolation réseau sans aucune interconnexion externe.",
+      "Une architecture hybride reliant site interne et Cloud.",
+      "Une réplication périodique sur bandes magnétiques froides.",
+      "Un environnement isolé exclusivement sur postes locaux."
     ],
     "answer": 1,
     "explanation": "Relier des systèmes conservés sur site à des services Cloud exposant des API (par exemple avec Apigee) constitue une architecture hybride."
@@ -1179,12 +1179,12 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Comment une entreprise peut-elle éviter l'échec d'une migration Cloud liée au « choc culturel » entre équipes métier et techniques ?",
     "options": [
-      "En supprimant les budgets de formation.",
-      "En nommant un sponsor exécutif, en définissant des objectifs métier mesurables et en créant un Cloud Center of Excellence (CCoE).",
-      "En interdisant au métier de participer aux décisions Cloud.",
-      "En migrant d'abord les applications les plus critiques sans aucun test."
+      "En réduisant les budgets de formation pour limiter les coûts initiaux.",
+      "En migrant d'abord les systèmes les plus critiques sans phase pilote.",
+      "En confiant toutes les décisions Cloud uniquement aux équipes techniques.",
+      "En combinant sponsor exécutif, objectifs métier clairs et cellule CCoE."
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Un sponsoring de direction fort, un CCoE transverse et des KPI business alignés garantissent une adoption fluide et partagée."
   },
   {
@@ -1195,8 +1195,8 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "Serveur tour local",
       "Cloud public",
-      "Infrastructure sur site (On-premises)",
-      "Réseau local isolé (LAN)"
+      "Site on-premises",
+      "Réseau local LAN"
     ],
     "answer": 1,
     "explanation": "Dans un Cloud public, les ressources informatiques sont détenues et gérées par un fournisseur tiers (comme Google Cloud) et accessibles à la demande via réseau."
@@ -1207,10 +1207,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Lorsqu'une entreprise utilise Cloud Run (plateforme sans serveur pour conteneurs), quelle couche reste sous la responsabilité du client ?",
     "options": [
-      "La mise à jour du noyau matériel hôte.",
-      "La maintenance du routeur de la zone Cloud.",
-      "La sécurité physique du datacenter.",
-      "Le code applicatif, les dépendances embarquées dans le conteneur et les permissions IAM configurées."
+      "La mise à jour du noyau Linux des serveurs physiques hôtes.",
+      "La maintenance des routeurs et commutateurs de la zone Cloud.",
+      "Le contrôle physique d'accès aux salles serveurs du datacenter.",
+      "Le code applicatif, les dépendances du conteneur et les accès IAM."
     ],
     "answer": 3,
     "explanation": "Avec Cloud Run, Google gère l'infrastructure et l'exécution serverless, mais le client reste responsable de son code, des librairies de son image conteneur et des accès IAM."
@@ -1221,10 +1221,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Développement durable & Sobriété",
     "q": "Un grand groupe doit fournir à ses actionnaires un rapport vérifiable sur les émissions carbone liées à son informatique Cloud. Quel avantage concret offre Google Cloud ?",
     "options": [
-      "Un suivi intégré via Cloud Carbon Footprint mesurant les émissions estimées par projet, service et région.",
-      "Aucune donnée n'est disponible dans le Cloud public.",
-      "Un compteur papier envoyé par courrier postal.",
-      "L'effacement automatique des données pour consommer moins."
+      "L'outil Cloud Carbon Footprint détaillant les émissions par projet et région.",
+      "Un relevé estimatif annuel forfaitaire calculé selon le chiffre d'affaires.",
+      "Un audit physique obligatoire réalisé sur site par le client chaque trimestre.",
+      "L'effacement automatique des données peu consultées pour réduire la facture."
     ],
     "answer": 0,
     "explanation": "Google Cloud propose Carbon Footprint, un outil intégré fournissant les émissions carbone brutes et basées sur le marché liées à la consommation Cloud, exportables vers BigQuery."
@@ -1235,10 +1235,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "IA agentique & Transformation numérique",
     "q": "Dans une transformation guidée par la donnée et l'IA, pourquoi Google Cloud insiste-t-il sur le lien entre Cloud moderne et réussite des projets IA ?",
     "options": [
-      "Parce que le Cloud unifie des données auparavant isolées et fournit à la demande la puissance TPU/GPU nécessaire à l'IA.",
-      "Parce que le Cloud supprime toute exigence de gouvernance.",
-      "Parce que l'IA n'a besoin d'aucune donnée si elle est hébergée sur site.",
-      "Parce que les modèles Gemini ne fonctionnent que sans connexion réseau."
+      "Parce qu'il unifie les données isolées et fournit des puces TPU et GPU à la demande.",
+      "Parce que le Cloud supprime les contraintes de gouvernance et de qualité des données.",
+      "Parce que l'IA générative fonctionne sans données d'entreprise lorsqu'elle est sur site.",
+      "Parce que les modèles Gemini s'exécutent uniquement sur des postes clients déconnectés."
     ],
     "answer": 0,
     "explanation": "Pas d'IA performante sans données fiables et unifiées : le Cloud rassemble données, capacité de calcul élastique (AI Hypercomputer) et plateformes IA managées."
@@ -1249,10 +1249,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une entreprise de jeux en ligne veut déployer des serveurs de jeu proches de ses joueurs en Europe et en Amérique du Nord afin de garantir un ping inférieur à 30 ms. Quelle dimension géographique de Google Cloud doit-elle exploiter ?",
     "options": [
-      "Une seule zone en Australie.",
-      "Uniquement le stockage Archive.",
-      "Les régions multiples réparties mondialement, combinées à un équilibrage de charge global.",
-      "Un disque dur local non connecté."
+      "Une zone unique isolée sur un seul continent éloigné.",
+      "Une classe de stockage Archive répliquée hors ligne.",
+      "Plusieurs régions proches avec équilibrage global.",
+      "Un cluster de calcul privé non routé sur Internet."
     ],
     "answer": 2,
     "explanation": "Déployer des backends dans plusieurs régions proches des joueurs avec un load balancer global dirige automatiquement chaque joueur vers la région la plus proche."
@@ -1263,10 +1263,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de services (IaaS, PaaS, SaaS)",
     "q": "Une PME utilise déjà Google Workspace (SaaS) et souhaite créer une petite application interne connectée à ses feuilles de calcul sans écrire de code serveur. Quel type d'offre complète bien sa démarche ?",
     "options": [
-      "L'achat de 20 serveurs rack dans une baie dédiée.",
-      "L'installation d'un cluster Hadoop sur site.",
-      "La réécriture d'un système d'exploitation maison.",
-      "Une plateforme no-code/low-code managée dans l'écosystème Cloud (comme AppSheet)."
+      "L'achat de vingt serveurs rack dédiés en salle.",
+      "Le déploiement d'un cluster Hadoop interne sur site.",
+      "Le développement sur mesure d'un serveur applicatif.",
+      "Une plateforme no-code managée telle qu'AppSheet."
     ],
     "answer": 3,
     "explanation": "Des solutions managées no-code comme AppSheet prolongent l'usage SaaS en permettant aux métiers de créer rapidement des applications sans gérer d'infrastructure."
@@ -1277,12 +1277,12 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Quelle erreur fréquente commet une organisation qui compare uniquement le prix mensuel d'une VM Cloud au prix d'achat d'un serveur amorti sur 5 ans ?",
     "options": [
-      "Elle compare deux offres SaaS identiques.",
-      "Elle inclut à tort les économies d'énergie.",
-      "Elle oublie les coûts sur site de maintenance, licences, refroidissement, réseau et sous-utilisation matérielle.",
-      "Elle surestime le coût du Wi-Fi domestique."
+      "Elle omet maintenance, licences, énergie, refroidissement et surcapacité.",
+      "Elle intègre par erreur les gains d'efficacité énergétique du Cloud.",
+      "Elle compare à tort deux abonnements SaaS aux périmètres identiques.",
+      "Elle surestime l'amortissement comptable des postes de travail clients."
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Une comparaison équitable passe par le TCO complet, intégrant électricité, climatisation, immobilier, administration système et capacité inutilisée sur site."
   },
   {
@@ -1291,10 +1291,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Open source & Standards ouverts",
     "q": "Un éditeur de logiciel français développe des applications conteneurisées sur Kubernetes et veut pouvoir les vendre à des clients utilisant Google Cloud, Azure ou un datacenter privé. Pourquoi est-ce possible ?",
     "options": [
-      "Parce que tous les fournisseurs partagent un seul mot de passe administrateur.",
-      "Parce que Kubernetes ne nécessite aucun système d'exploitation.",
-      "Parce que Kubernetes est un standard open source portable supporté de manière cohérente sur Google Cloud et d'autres environnements.",
-      "Parce que Google Cloud convertit automatiquement les conteneurs en macros Excel."
+      "Parce que les fournisseurs Cloud partagent automatiquement les mêmes comptes IAM.",
+      "Parce que les conteneurs Kubernetes s'exécutent sans aucun système d'exploitation.",
+      "Parce que Kubernetes est un standard open source portable entre plusieurs Clouds.",
+      "Parce que Google Cloud recompile chaque conteneur en code natif pour chaque Cloud."
     ],
     "answer": 2,
     "explanation": "S'appuyer sur des standards open source comme Kubernetes offre une portabilité entre Cloud publics et infrastructures sur site."
@@ -1305,10 +1305,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Une banque traditionnelle met 6 mois à lancer une nouvelle fonctionnalité mobile car chaque environnement de test demande 4 semaines de commande serveur. Quel bénéfice Cloud résout directement ce blocage ?",
     "options": [
-      "La réduction du nombre d'écrans dans les bureaux.",
-      "L'approvisionnement en libre-service à la demande en quelques secondes.",
-      "L'archivage réglementaire sur 10 ans.",
-      "La suppression de tous les tests de qualité."
+      "La mutualisation des postes de développement sur site.",
+      "Le provisionnement en libre-service à la demande.",
+      "L'archivage réglementaire immuable sur dix années.",
+      "La suppression des revues de qualité avant livraison."
     ],
     "answer": 1,
     "explanation": "Le libre-service automatisé (On-demand self-service) permet aux développeurs de créer et détruire des environnements de test en quelques secondes, accélérant le Time-to-Market."
@@ -1319,10 +1319,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Responsabilité partagée",
     "q": "Dans le modèle de responsabilité partagée, qu'appelle-t-on souvent la « sécurité DU Cloud » par opposition à la « sécurité DANS le Cloud » ?",
     "options": [
-      "Google gère la sécurité DU Cloud (infrastructure physique, matériel, réseau mondial) ; le client gère la sécurité DANS le Cloud (données, IAM, configurations).",
-      "Le client gère la sécurité physique des datacenters Google ; Google gère les mots de passe des clients.",
-      "Les deux expressions désignent exclusivement l'antivirus du poste de travail.",
-      "La sécurité DANS le Cloud est prise en charge par les opérateurs télécoms locaux."
+      "Google sécurise l'infrastructure matérielle et réseau ; le client protège données et accès.",
+      "Le client sécurise l'accès physique des datacenters ; Google gère les comptes utilisateurs.",
+      "Les deux notions couvrent uniquement l'antivirus et le chiffrement des postes de travail.",
+      "La sécurité DANS le Cloud relève exclusivement des opérateurs télécoms fournissant l'accès."
     ],
     "answer": 0,
     "explanation": "Google protège l'infrastructure sous-jacente (sécurité DU Cloud), tandis que le client sécurise ce qu'il déploie et configure (sécurité DANS le Cloud)."
@@ -1333,10 +1333,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une entreprise doit respecter une loi exigeant que les données médicales restent physiquement stockées sur le territoire allemand. Que doit-elle vérifier lors de la création de ses ressources Google Cloud ?",
     "options": [
-      "Sélectionner précisément une région située en Allemagne (par ex. `europe-west3` Francfort) plutôt qu'une multi-région globale.",
-      "Activer Cloud CDN sans restriction géographique.",
-      "Laisser le choix de région aléatoire à chaque déploiement.",
-      "Choisir la région la moins chère quel que soit le continent."
+      "Choisir explicitement une région allemande comme europe-west3 plutôt qu'une multi-région.",
+      "Activer Cloud CDN sans restriction géographique pour mettre en cache les données.",
+      "Laisser l'ordonnanceur répartir aléatoirement chaque ressource par région.",
+      "Sélectionner la région affichant le tarif horaire minimal sans contrainte géographique."
     ],
     "answer": 0,
     "explanation": "La souveraineté et la résidence des données nécessitent de déployer les ressources dans une région précise répondant aux exigences légales locales."
@@ -1347,10 +1347,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèles de déploiement (Hybride, Multicloud)",
     "q": "Quel avantage stratégique offre GKE Enterprise (anciennement Anthos) pour une entreprise qui exploite à la fois des serveurs sur site et Google Cloud ?",
     "options": [
-      "Remplacer le protocole TCP/IP par des disques durs externes.",
-      "Réduire la durée de garantie matérielle des serveurs locaux.",
-      "Supprimer automatiquement tous les clusters sur site dès le premier jour.",
-      "Gérer et appliquer de façon homogène les politiques, déploiements et sécurité des clusters Kubernetes sur site et dans plusieurs Clouds."
+      "Remplacer les liaisons VPN et Interconnect par des transferts manuels sur disques.",
+      "Allonger la durée d'amortissement matériel des serveurs physiques restés sur site.",
+      "Décommissionner automatiquement tous les clusters sur site dès l'activation Cloud.",
+      "Unifier gestion, déploiements et sécurité des clusters sur site et multi-Clouds."
     ],
     "answer": 3,
     "explanation": "GKE Enterprise fournit un plan de gestion unifié pour exécuter et sécuriser des applications conteneurisées sur site, sur Google Cloud et sur d'autres Clouds."
@@ -1361,10 +1361,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Transformation & Adoption Cloud",
     "q": "Pourquoi dit-on que la transformation numérique transforme la relation client de « réactive » en « proactive » ?",
     "options": [
-      "Parce que les clients doivent administrer eux-mêmes les serveurs Cloud.",
-      "Parce que le support ferme ses lignes téléphoniques.",
-      "Grâce à l'analyse en temps réel des usages et à l'IA, l'entreprise anticipe les besoins ou pannes avant même que le client ne se plaigne.",
-      "Parce que les données sont archivées sur bande tous les 5 ans."
+      "Parce que les clients administrent eux-mêmes la supervision de leurs instances Cloud.",
+      "Parce que le support remplace les canaux humains par des formulaires papier statiques.",
+      "Grâce à l'analyse en temps réel et l'IA, l'entreprise anticipe besoins et incidents.",
+      "Parce que les historiques clients sont archivés sur bande froide tous les cinq ans."
     ],
     "answer": 2,
     "explanation": "L'exploitation des données en temps réel et des modèles prédictifs/IA permet de proposer des recommandations personnalisées et d'alerter avant qu'un incident ne survienne."
@@ -1375,10 +1375,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Une entreprise veut lisser et réduire ses dépenses Cloud récurrentes pour des serveurs qui tournent 24h/24 toute l'année. Quel principe économique du Cloud public peut-elle activer ?",
     "options": [
-      "Des remises sur engagement d'utilisation (Committed Use Discounts - CUDs) sur 1 ou 3 ans.",
-      "Le passage en classe Archive pour des disques système actifs.",
-      "L'arrêt manuel des serveurs toutes les 5 minutes en production.",
-      "Le paiement comptant d'un bâtiment datacenter neuf."
+      "Des remises sur engagement d'utilisation sur un ou trois ans.",
+      "La migration de disques système actifs vers la classe Archive.",
+      "L'arrêt automatique des serveurs toutes les cinq minutes en production.",
+      "Le financement comptant d'un bâtiment datacenter interne dédié."
     ],
     "answer": 0,
     "explanation": "Pour des charges stables et prévisibles, les engagements (CUDs) réduisent fortement le coût OPEX par rapport au tarif à la demande."
@@ -1389,12 +1389,12 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "IA agentique & Transformation numérique",
     "q": "Une entreprise déploie plusieurs outils d'IA générative sans gouvernance et s'aperçoit que chaque service duplique des abonnements et utilise des données non vérifiées. Que doit-elle instaurer en priorité ?",
     "options": [
-      "Une stratégie unifiée de gouvernance Cloud et données, avec une plateforme centralisée et des garde-fous de sécurité.",
-      "La suppression des journaux d'audit.",
-      "L'achat de serveurs locaux non connectés pour chaque employé.",
-      "L'interdiction définitive de toute innovation numérique."
+      "L'achat de stations de travail isolées sans réseau pour chaque équipe métier.",
+      "La désactivation des journaux d'audit pour simplifier les accès aux modèles IA.",
+      "Une gouvernance Cloud et données unifiée, avec plateforme centrale et garde-fous.",
+      "La suspension définitive de tous les projets d'automatisation dans l'entreprise."
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "La réussite de la transformation Cloud/IA repose sur une gouvernance centralisée, des données maîtrisées et un socle de sécurité uniforme."
   },
   {
@@ -1403,10 +1403,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Différenciateurs Google Cloud (AI Hypercomputer)",
     "q": "Quelle combinaison résume les cinq grands différenciateurs mis en avant par Google Cloud pour l'entreprise ?",
     "options": [
-      "IA leader et AI Hypercomputer, plateforme de données unifiée, ouverture (open source/multicloud), sécurité intégrée et réseau mondial durable.",
-      "Facturation exclusivement annuelle sur papier, zéro chiffrement par défaut et support mono-langue.",
-      "Serveurs propriétaires fermés, absence d'API, stockage sur disquettes, monoposte et réseau local unique.",
-      "Obligation d'utiliser un seul modèle de machine virtuelle."
+      "IA avancée, données unifiées, ouverture multicloud, sécurité native et réseau durable.",
+      "Facturation annuelle forfaitaire, stockage mono-zone et support uniquement anglophone.",
+      "Matériel propriétaire fermé, API restreintes et exploitation réservée au modèle sur site.",
+      "Engagement matériel sur dix ans, modèle VM unique et absence de standards ouverts."
     ],
     "answer": 0,
     "explanation": "Google Cloud se différencie par son avance en IA/données, son ouverture (open source/multicloud), sa sécurité dès la conception et son infrastructure mondiale performante et décarbonée."
