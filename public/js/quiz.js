@@ -119,7 +119,6 @@
       return window.APP_CONFIG.customFormats;
     }
     return [
-      { id: "fast", label: "Rapide", count: 15, durationMinutes: 15 },
       { id: "medium", label: "Moyen", count: 30, durationMinutes: 35 },
       { id: "long", label: "Long", count: 60, durationMinutes: 90 }
     ];
