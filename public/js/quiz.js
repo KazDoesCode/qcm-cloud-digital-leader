@@ -406,7 +406,9 @@
     const domObj = window.APP_CONFIG.domains.find(d => d.id === q.domain);
 
     document.getElementById("q-progress").textContent =
-      `Question ${session.index + 1} sur ${total} • ${domObj ? "Domaine " + domObj.num : q.domain} - ${q.notion || ""}`;
+      session.type === "exam"
+        ? `Question ${session.index + 1} sur ${total}`
+        : `Question ${session.index + 1} sur ${total} • ${domObj ? "Domaine " + domObj.num : q.domain} - ${q.notion || ""}`;
     document.getElementById("question-text").textContent = q.q;
 
     const flagBtn = document.getElementById("btn-flag");
