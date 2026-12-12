@@ -183,8 +183,7 @@
       if (selectedMixDomains.size === 0) {
         summaryEl.textContent = "Sélectionnez au moins un domaine pour lancer une série.";
       } else {
-        const labels = domains.filter(d => selectedMixDomains.has(d.id)).map(d => d.shortLabel).join(", ");
-        summaryEl.textContent = `${selectedMixDomains.size} domaine(s) (${labels}) • ${effectiveCount} questions tirées sur ${availablePool.length} disponibles.`;
+        summaryEl.textContent = `${effectiveCount} questions tirées sur ${availablePool.length} disponibles.`;
       }
     }
     if (startBtn) {
