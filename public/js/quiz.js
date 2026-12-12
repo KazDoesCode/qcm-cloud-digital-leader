@@ -79,7 +79,6 @@
     syncStudentBar();
 
     const cur = window.Store.getCurrentStudent();
-    const stats = cur ? window.Store.computeStudentStats(cur) : null;
     const allQs = window.Store.getAllQuestions();
 
     const perDom = window.APP_CONFIG.examQuestionsPerDomain || 10;
@@ -90,46 +89,6 @@
     const examDesc = document.getElementById("exam-banner-desc");
     if (examDesc) {
       examDesc.textContent = `${examTotal} questions (${perDom} par domaine) • ${window.APP_CONFIG.examDurationMinutes} min • Correction complète en fin d'épreuve • Seuil ${window.APP_CONFIG.passThreshold} %`;
-    }
-
-    const tbody = document.getElementById("domains-tbody");
-    if (tbody) {
-      tbody.innerHTML = "";
-      window.APP_CONFIG.domains.forEach(d => {
-        const domQs = allQs.filter(q => q.domain === d.id);
-        const domStat = stats ? stats.domainById[d.id] : null;
-        const best = cur && cur.bestDomainScores ? cur.bestDomainScores[d.id] : undefined;
-
-        const progText =
-          domStat && domStat.answered > 0
-            ? `${domStat.progressPct} % (${domStat.answered}/${domStat.total})`
-            : "0 %";
-
-        let scoreHtml = "-";
-        if (best !== undefined) {
-          const cls = best >= (window.APP_CONFIG.passThreshold || 85) ? "text-ok" : "";
-          scoreHtml = `<span class="${cls}">${best} %</span>`;
-        } else if (domStat && domStat.scorePct !== null) {
-          scoreHtml = `${domStat.scorePct} %`;
-        }
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><div class="cell-main">Domaine ${d.num} - ${window.Store.escapeHtml(d.title)}</div></td>
-          <td class="num">${domQs.length}</td>
-          <td class="num">${d.duration} min</td>
-          <td class="num">${progText}</td>
-          <td class="num">${scoreHtml}</td>
-          <td class="num">
-            <button type="button" class="btn btn-primary btn-sm" ${domQs.length === 0 ? "disabled" : ""} data-start-domain="${d.id}">Commencer</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      tbody.querySelectorAll("[data-start-domain]").forEach(btn => {
-        btn.addEventListener("click", () => startDomain(btn.dataset.startDomain));
-      });
     }
 
     const wrongBtn = document.getElementById("btn-retry-wrong");
@@ -338,27 +297,6 @@
     return true;
   }
 
-  function startDomain(domainId) {
-    const student = requireAuthenticatedStudent();
-    if (!student) return;
-
-    const dom = window.APP_CONFIG.domains.find(d => d.id === domainId);
-    const qs = shuffle(window.Store.getQuestionsByDomain(domainId));
-    if (qs.length === 0) return;
-
-    const instant = Boolean(document.getElementById("opt-instant").checked);
-
-    launchSession({
-      studentName: student.name,
-      type: "domain",
-      domainId,
-      title: `Domaine ${dom.num} - ${dom.title}`,
-      questions: qs,
-      durationSec: (dom.duration || 30) * 60,
-      instantFeedback: instant
-    });
-  }
-
   function startFullExam() {
     const student = requireAuthenticatedStudent();
     if (!student) return;
@@ -403,8 +341,7 @@
 
   function restartSame() {
     if (!session) return goHome(true);
-    if (session.type === "domain") startDomain(session.domainId);
-    else if (session.type === "exam") startFullExam();
+    if (session.type === "exam") startFullExam();
     else if (session.type === "custom") startCustomMix(session.customCfg);
     else startWrongPool();
   }
@@ -762,7 +699,6 @@
     renderHome,
     hasActiveSession,
     goHome,
-    startDomain,
     startFullExam,
     startCustomMix,
     toggleAllMixDomains,

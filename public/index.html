@@ -96,7 +96,7 @@
           <div class="panel-header">
             <div>
               <h1>Séries d'entraînement</h1>
-              <p class="lead">Connectez-vous puis choisissez un domaine, un mix sur mesure ou un examen blanc. Votre avancement est enregistré automatiquement.</p>
+              <p class="lead">Connectez-vous puis lancez un examen blanc ou un entraînement sur mesure. Votre avancement est enregistré automatiquement.</p>
             </div>
             <a id="certif-badge-link" class="cert-link-box" href="https://www.skills.google/paths/9?locale=fr" target="_blank" rel="noopener noreferrer" title="Ouvrir le parcours officiel Google Cloud Digital Leader sur Google Skills">
               <img src="/images/Cloud-Digital-Leader.png" alt="Certification Google Cloud Digital Leader" class="cert-badge">
@@ -104,11 +104,7 @@
             </a>
           </div>
 
-          <div class="toolbar-inline">
-            <label class="checkbox-label">
-              <input type="checkbox" id="opt-instant" checked>
-              Afficher la correction immédiate après chaque question (tests par domaine)
-            </label>
+          <div class="toolbar-inline" style="justify-content: flex-end;">
             <button type="button" id="btn-retry-wrong" class="btn btn-secondary btn-sm" disabled>
               Réviser mes erreurs (0)
             </button>
@@ -143,23 +139,6 @@
                 <button type="button" id="btn-start-custom-mix" class="btn btn-primary">Lancer la série</button>
               </div>
             </div>
-          </div>
-
-          <h2>Tests par domaine</h2>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Domaine</th>
-                  <th class="num">Questions</th>
-                  <th class="num">Durée</th>
-                  <th class="num">Avancement</th>
-                  <th class="num">Meilleur score</th>
-                  <th class="num">Action</th>
-                </tr>
-              </thead>
-              <tbody id="domains-tbody"></tbody>
-            </table>
           </div>
         </div>
       </div>
@@ -251,7 +230,7 @@
 
           <div class="nav-group">
             <button type="button" id="btn-restart-same" class="btn btn-primary">Recommencer cette série</button>
-            <button type="button" id="btn-results-home" class="btn btn-secondary">Retour aux domaines</button>
+            <button type="button" id="btn-results-home" class="btn btn-secondary">Retour à l'accueil</button>
             <button type="button" id="btn-results-export" class="btn btn-secondary">Sauvegarde locale (.json)</button>
           </div>
         </div>
