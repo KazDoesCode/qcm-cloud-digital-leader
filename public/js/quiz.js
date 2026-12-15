@@ -45,6 +45,7 @@
   function syncStudentBar() {
     const authBox = document.getElementById("student-auth-box");
     const sessionBar = document.getElementById("student-session-bar");
+    const homeAuthLead = document.getElementById("home-auth-lead");
     const displayName = document.getElementById("student-display-name");
     const displayUser = document.getElementById("student-display-username");
     const exportBtn = document.getElementById("btn-export-student-copy");
@@ -53,6 +54,7 @@
     const cur = window.Store.getCurrentStudent();
     if (authBox) authBox.classList.toggle("hidden", Boolean(cur));
     if (sessionBar) sessionBar.classList.toggle("hidden", !cur);
+    if (homeAuthLead) homeAuthLead.classList.toggle("hidden", Boolean(cur));
 
     if (cur) {
       if (displayName) displayName.textContent = cur.name || "";
