@@ -31,10 +31,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Vertex AI & MLOps",
     "q": "Une société industrielle dispose de milliers de photos de pièces métalliques étiquetées « conforme » ou « défectueuse » et souhaite entraîner un modèle sur mesure avec un minimum de code. Quel outil Vertex AI choisir ?",
     "options": [
-      "Cloud Vision API pré-entraînée standard",
-      "Vertex AI Custom Training avec TensorFlow",
-      "Vertex AI AutoML pour modèles sur mesure",
-      "BigQuery ML avec requêtes SQL analytiques"
+      "Cloud Vision API",
+      "Vertex AI Custom Training",
+      "Vertex AI AutoML",
+      "BigQuery ML"
     ],
     "answer": 2,
     "explanation": "AutoML permet d'entraîner des modèles d'apprentissage automatique personnalisés de haute qualité sur ses propres données étiquetées sans écrire le code de l'algorithme."
@@ -45,10 +45,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Vertex AI & MLOps",
     "q": "Une équipe expérimentée de Data Scientists souhaite développer ses propres architectures PyTorch ou TensorFlow, contrôler finement les hyperparamètres et automatiser tout le cycle MLOps. Quelle plateforme unifiée utiliser ?",
     "options": [
-      "Vertex AI comme plateforme ML unifiée",
-      "BigQuery ML et Dataflow pour pipelines SQL",
-      "Cloud Run avec Cloud Build et Artifact Registry",
-      "Cloud Composer avec Compute Engine managé"
+      "Vertex AI",
+      "BigQuery ML",
+      "Dataproc",
+      "Cloud Composer"
     ],
     "answer": 0,
     "explanation": "Vertex AI est la plateforme unifiée d'IA et de Machine Learning de Google Cloud couvrant la préparation des données, l'entraînement personnalisé, le déploiement et le suivi MLOps."
@@ -73,10 +73,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Fondamentaux ML & Matériel (TPU)",
     "q": "Quel composant matériel conçu sur mesure par Google est spécifiquement optimisé pour accélérer massivement l'entraînement et l'inférence des grands modèles de Deep Learning et LLM ?",
     "options": [
-      "GPU généraliste pour calcul parallèle (Graphics Processing Unit)",
-      "TPU conçu par Google pour l'IA (Tensor Processing Unit)",
-      "CPU serveur multi-cœurs (Central Processing Unit)",
-      "DPU réseau pour accélération VPC (Data Processing Unit)"
+      "GPU (Graphics Processing Unit)",
+      "TPU (Tensor Processing Unit)",
+      "CPU (Central Processing Unit)",
+      "DPU (Data Processing Unit)"
     ],
     "answer": 1,
     "explanation": "Les TPU (Tensor Processing Units) sont des circuits intégrés spécialisés (ASIC) créés par Google pour exécuter à très haute vitesse les calculs matriciels des réseaux de neurones."
@@ -87,10 +87,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Solutions IA métier (Document AI, CCAI, Search)",
     "q": "Une compagnie d'assurance reçoit des milliers de factures et contrats PDF variés et souhaite extraire automatiquement les champs clés (montant, date, numéro de contrat) de manière structurée. Quel service Google Cloud choisir ?",
     "options": [
-      "Cloud Natural Language API pour texte brut",
-      "Cloud Vision API pour détection d'objets",
-      "Document AI pour extraction structurée",
-      "Cloud Storage avec BigQuery Data Transfer"
+      "Cloud Natural Language API",
+      "Cloud Vision API",
+      "Document AI",
+      "Cloud Translation API"
     ],
     "answer": 2,
     "explanation": "Document AI utilise l'IA spécialisée pour analyser, classer et extraire des données structurées à partir de documents non structurés (factures, formulaires, contrats)."
@@ -101,10 +101,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Solutions IA métier (Document AI, CCAI, Search)",
     "q": "Un centre d'appels souhaite déployer un agent conversationnel capable de comprendre l'intention des clients par téléphone ou chat et d'assister les conseillers humains en temps réel. Quelle solution Google Cloud répond à ce besoin ?",
     "options": [
-      "Cloud Speech-to-Text API et Cloud Translation API",
-      "Vertex AI Feature Store avec API Natural Language (NLP)",
-      "Contact Center AI (CCAI) avec agents virtuels Dialogflow",
-      "Cloud Pub/Sub avec Dataflow et Cloud Run functions"
+      "Cloud Speech-to-Text API",
+      "Cloud Natural Language API",
+      "Contact Center AI",
+      "Vertex AI Feature Store"
     ],
     "answer": 2,
     "explanation": "Contact Center AI (CCAI) et Dialogflow permettent de créer des agents virtuels vocaux et textuels naturels tout en assistant les agents humains pendant les appels."
@@ -143,10 +143,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "API IA pré-entraînées",
     "q": "Un site d'information souhaite analyser automatiquement les commentaires de ses lecteurs pour détecter s'ils expriment un sentiment positif, négatif ou neutre et identifier les personnes ou lieux cités. Quelle API utiliser ?",
     "options": [
-      "Cloud Speech-to-Text API pour flux audio",
-      "Cloud Natural Language API pour le texte",
-      "Cloud Translation API pour la traduction",
-      "Cloud Video Intelligence API pour les vidéos"
+      "Cloud Speech-to-Text API",
+      "Cloud Natural Language API",
+      "Cloud Translation API",
+      "Cloud Video Intelligence API"
     ],
     "answer": 1,
     "explanation": "Cloud Natural Language API analyse la structure et le sens d'un texte : analyse des sentiments, extraction d'entités et classification de contenu."
@@ -157,10 +157,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "API IA pré-entraînées",
     "q": "Une plateforme vidéo veut générer automatiquement des sous-titres synchronisés à partir de la piste audio de ses conférences enregistrées. Quel service d'IA pré-entraîné utiliser ?",
     "options": [
-      "Cloud Vision API pour extraction visuelle",
-      "Cloud Text-to-Speech API pour synthèse vocale",
-      "Cloud Natural Language API pour syntaxe",
-      "Cloud Speech-to-Text API pour audio"
+      "Cloud Vision API",
+      "Cloud Text-to-Speech API",
+      "Cloud Natural Language API",
+      "Cloud Speech-to-Text API"
     ],
     "answer": 3,
     "explanation": "Cloud Speech-to-Text convertit la parole audio en texte écrit avec reconnaissance de multiples langues et locuteurs."
@@ -173,7 +173,7 @@ window.QUESTION_BANK_FILES.D3 = [
     "options": [
       "Cloud Natural Language API",
       "Cloud Translation API",
-      "Cloud Vision API pour images",
+      "Cloud Vision API",
       "Cloud Speech-to-Text API"
     ],
     "answer": 2,
@@ -213,10 +213,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Solutions IA métier (Document AI, CCAI, Search)",
     "q": "Une entreprise veut déployer un moteur de recherche interne sémantique permettant à ses employés d'interroger des milliers de PDF, sites intranet et bases de données en langage naturel. Quelle solution Google Cloud est conçue pour cela ?",
     "options": [
-      "Cloud Natural Language API avec BigQuery",
-      "Vertex AI Search pour l'entreprise",
-      "Cloud Vision API avec Cloud Storage",
-      "Document AI couplé à Cloud SQL managé"
+      "Cloud Natural Language API",
+      "Vertex AI Search",
+      "Cloud Vision API",
+      "Document AI"
     ],
     "answer": 1,
     "explanation": "Vertex AI Search permet de créer rapidement des moteurs de recherche d'entreprise multimodaux et conversationnels ancrés sur les données internes."
@@ -255,10 +255,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Solutions IA métier (Document AI, CCAI, Search)",
     "q": "Une chaîne de supermarchés souhaite optimiser la présentation de ses produits en ligne et proposer des recommandations personnalisées en temps réel selon l'historique de navigation des clients. Quelle solution Google Cloud est dédiée à ce cas ?",
     "options": [
-      "BigQuery ML pour segmentation batch (SQL)",
-      "Cloud Natural Language API pour avis (NLP)",
-      "Document AI pour fiches produits (OCR)",
-      "Vertex AI Search for Retail (Recommendations AI)"
+      "BigQuery Data Transfer Service",
+      "Cloud Natural Language API",
+      "Vertex AI Feature Store",
+      "Vertex AI Search for Retail"
     ],
     "answer": 3,
     "explanation": "Vertex AI Search for Retail fournit des modèles de recherche et de recommandation produits optimisés pour le commerce de détail."
@@ -299,8 +299,8 @@ window.QUESTION_BANK_FILES.D3 = [
     "options": [
       "Cloud Source Repositories",
       "Gemini Code Assist",
-      "Artifact Registry privé",
-      "Cloud Deploy continu"
+      "Cloud Code",
+      "Artifact Registry"
     ],
     "answer": 1,
     "explanation": "Gemini Code Assist fournit une assistance au développement propulsée par l'IA dans les IDE et sur Google Cloud."
@@ -327,8 +327,8 @@ window.QUESTION_BANK_FILES.D3 = [
     "options": [
       "Cloud Video Intelligence API",
       "Cloud Natural Language API",
-      "Cloud Vision API pour images",
-      "Vertex AI Feature Store Cloud"
+      "Cloud Vision API",
+      "Vertex AI Feature Store"
     ],
     "answer": 0,
     "explanation": "Cloud Video Intelligence API analyse les fichiers vidéo pour reconnaître les objets, les scènes, le texte à l'écran et modérer les contenus."
@@ -381,10 +381,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "IA générative & Gemini",
     "q": "Une équipe marketing souhaite générer des visuels publicitaires originaux haute définition à partir de descriptions textuelles. Quel modèle disponible dans Vertex AI Model Garden est spécialisé dans la génération d'images ?",
     "options": [
-      "Chirp pour audio",
-      "Imagen pour images",
-      "Codey pour code source",
-      "Gemma pour texte léger"
+      "Chirp",
+      "Imagen",
+      "Codey",
+      "Gemma"
     ],
     "answer": 1,
     "explanation": "Imagen est le modèle de génération et d'édition d'images de haute qualité de Google disponible sur Vertex AI."
@@ -411,7 +411,7 @@ window.QUESTION_BANK_FILES.D3 = [
     "options": [
       "L'optimisation des coûts d'inférence sur Cloud TPU",
       "L'explicabilité mathématique par arbres de décision",
-      "La supervision humaine et la responsabilité métier",
+      "Le contrôle par un expert et la responsabilité",
       "La confidentialité des données par chiffrement"
     ],
     "answer": 2,
@@ -451,10 +451,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "IA agentique & Agent Platform",
     "q": "Une entreprise veut déployer des agents IA capables d'effectuer des recherches internes fiables dans ses documents (Drive, SharePoint, Jira) et de déclencher des actions métier autorisées pour chaque employé. Quelle solution Google Cloud répond à ce cas d'usage ?",
     "options": [
-      "Document AI avec Cloud Storage",
-      "Cloud Natural Language API avec BigQuery",
-      "Vertex AI Feature Store et Model Registry",
-      "Google Agentspace et Vertex AI Agent Builder"
+      "Vertex AI Model Registry",
+      "Cloud Natural Language API",
+      "Vertex AI Feature Store",
+      "Google Agentspace"
     ],
     "answer": 3,
     "explanation": "Vertex AI Agent Builder et Google Agentspace permettent de bâtir et déployer des agents d'entreprise ancrés sur les données internes (RAG) et connectés aux workflows métier."
@@ -493,10 +493,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Fondamentaux ML & Matériel (TPU)",
     "q": "Un robot logistique dans un entrepôt apprend à optimiser ses trajets par essais successifs en recevant une récompense lorsqu'il évite les obstacles et gagne du temps. De quel type d'apprentissage s'agit-il ?",
     "options": [
-      "La classification supervisée binaire",
+      "La classification supervisée",
       "La régression linéaire multivariée",
       "L'apprentissage par renforcement",
-      "Le clustering hiérarchique non supervisé"
+      "L'apprentissage non supervisé"
     ],
     "answer": 2,
     "explanation": "L'apprentissage par renforcement optimise une politique d'actions grâce à un système de récompenses et pénalités dans un environnement dynamique."
@@ -522,9 +522,9 @@ window.QUESTION_BANK_FILES.D3 = [
     "q": "Une équipe d'analystes dispose de 15 000 photos de toitures annotées « endommagée » ou « saine » mais ne compte aucun développeur expert PyTorch/TensorFlow. Quel outil de Vertex AI leur permet d'entraîner un modèle sur mesure facilement ?",
     "options": [
       "Vertex AI AutoML",
-      "Vertex AI Custom Code",
-      "Cloud Vision API standard",
-      "BigQuery ML avec SQL"
+      "Vertex AI Custom Training",
+      "Cloud Vision API",
+      "BigQuery ML"
     ],
     "answer": 0,
     "explanation": "AutoML sur Vertex AI automatise la sélection d'architecture, l'entraînement et l'optimisation de modèles sur mesure à partir de données tabulaires, images, textes ou vidéos."
@@ -535,10 +535,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "BigQuery ML",
     "q": "Une équipe marketing souhaite prédire le risque de désabonnement (churn) de ses clients déjà stockés dans BigQuery, sans déplacer les données ni apprendre un nouveau langage que SQL. Quelle solution choisir ?",
     "options": [
-      "BigQuery ML en SQL",
+      "BigQuery ML",
       "Vertex AI Custom Training",
-      "Dataflow avec Apache Beam",
-      "Dataproc avec Spark MLlib"
+      "BigQuery BI Engine",
+      "Cloud Dataflow"
     ],
     "answer": 0,
     "explanation": "BigQuery ML permet de créer et évaluer des modèles ML (et même d'appeler Gemini) directement avec des requêtes SQL standard dans BigQuery."
@@ -621,8 +621,8 @@ window.QUESTION_BANK_FILES.D3 = [
     "options": [
       "Cloud Vision API",
       "Cloud Natural Language API",
-      "Document AI spécialisé",
-      "Vertex AI AutoML Vision"
+      "Document AI",
+      "Vertex AI AutoML"
     ],
     "answer": 2,
     "explanation": "Document AI utilise des processeurs spécialisés (factures, formulaires, pièces d'identité, contrats) pour extraire des données structurées fiables à partir de documents complexes."
@@ -633,10 +633,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Solutions IA métier (Document AI, CCAI, Search)",
     "q": "Un grand centre d'appels téléphoniques souhaite assister ses agents humains en direct pendant les appels (suggestions de réponses, résumé automatique post-appel et détection d'insatisfaction). Quelle suite métier Google Cloud répond à ce besoin ?",
     "options": [
-      "Cloud Speech-to-Text API (transcription)",
-      "Cloud Natural Language API (sentiment)",
-      "Contact Center AI (Customer Engagement)",
-      "Vertex AI Search (recherche interne)"
+      "Cloud Speech-to-Text API",
+      "Cloud Natural Language API",
+      "Contact Center AI",
+      "Vertex AI Search"
     ],
     "answer": 2,
     "explanation": "Contact Center AI combine agents virtuels, Agent Assist en temps réel et CCAI Insights pour moderniser l'expérience client des centres de contact."
@@ -720,7 +720,7 @@ window.QUESTION_BANK_FILES.D3 = [
       "Optimisation des coûts et performance d'inférence (Efficiency)",
       "Confidentialité des données et chiffrement réseau (Privacy)",
       "Automatisation complète sans intervention humaine (Autonomy)",
-      "Équité sans biais injustes et contrôle humain (Fairness)"
+      "Équité, non-discrimination et contrôle humain (Fairness)"
     ],
     "answer": 3,
     "explanation": "Les principes d'IA responsable de Google insistent sur la détection des biais, l'équité, la transparence, la sécurité et la supervision humaine pour les décisions sensibles."
@@ -745,10 +745,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "IA générative & Gemini",
     "q": "Une entreprise veut synthétiser des rapports de réunions et générer des ébauches d'e-mails directement dans Gmail et Google Docs sans développer d'application sur mesure. Quel produit Google choisir ?",
     "options": [
-      "Vertex AI Studio sur Cloud",
+      "Vertex AI Agent Builder",
       "Gemini pour Google Workspace",
-      "Gemini Code Assist pour IDE",
-      "Google Agentspace pour recherche"
+      "Gemini Code Assist",
+      "Vertex AI Model Garden"
     ],
     "answer": 1,
     "explanation": "Gemini intégré à Google Workspace (SaaS) assiste directement les collaborateurs dans Gmail, Docs, Sheets, Slides et Meet."
@@ -787,10 +787,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Solutions IA métier (Document AI, CCAI, Search)",
     "q": "Un site e-commerce spécialisé en bricolage veut améliorer son moteur de recherche interne afin qu'un client tapant « outil pour poser du carrelage sans abîmer le sol » trouve exactement les bons produits. Quelle solution utiliser ?",
     "options": [
-      "Cloud Natural Language API (analyse syntaxe)",
-      "BigQuery ML avec requêtes (prédiction SQL)",
-      "Document AI pour fiches PDF (extraction OCR)",
-      "Vertex AI Search for commerce (Discovery AI)"
+      "Cloud Natural Language API",
+      "Cloud Video Intelligence API",
+      "Vertex AI Feature Store",
+      "Vertex AI Search for Retail"
     ],
     "answer": 3,
     "explanation": "Vertex AI Search (et sa déclinaison Retail / Commerce) apporte une recherche sémantique et des recommandations personnalisées de qualité Google sur les catalogues produits."
@@ -801,10 +801,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "IA générative & Gemini",
     "q": "Un studio créatif veut générer et éditer des images marketing haute qualité à partir de descriptions textuelles (text-to-image, inpainting) sur Vertex AI. Quelle famille de modèles Google utiliser ?",
     "options": [
-      "Gemini 2.5 Pro sur Vertex AI",
-      "Document AI sur Google Cloud",
-      "Imagen sur Vertex AI",
-      "Chirp sur Vertex AI Audio"
+      "Gemini",
+      "Veo",
+      "Imagen",
+      "Chirp"
     ],
     "answer": 2,
     "explanation": "Imagen (modèles texte-image) et Veo (modèles vidéo) sur Vertex AI sont spécialisés dans la génération et l'édition visuelle."
@@ -816,7 +816,7 @@ window.QUESTION_BANK_FILES.D3 = [
     "q": "Pourquoi l'accès à des outils externes via « Function Calling » (appel de fonctions/API) est-il essentiel pour un agent IA d'entreprise ?",
     "options": [
       "Il compresse la fenêtre de contexte pour diviser par dix le nombre de tokens facturés.",
-      "Il permet à l'agent d'accéder aux données temps réel et d'agir via des API métier.",
+      "Il autorise la lecture de données temps réel et l'action via des API métier.",
       "Il réentraîne automatiquement les poids du modèle Gemini après chaque conversation.",
       "Il remplace le chiffrement TLS par une authentification anonyme des utilisateurs."
     ],
@@ -860,7 +860,7 @@ window.QUESTION_BANK_FILES.D3 = [
       "Gemini pour Workspace",
       "Gemini Code Assist",
       "Vertex AI Agent Builder",
-      "Cloud Build Pipelines"
+      "Cloud Code"
     ],
     "answer": 1,
     "explanation": "Gemini Code Assist accompagne les développeurs dans leur IDE et sur Google Cloud pour écrire, expliquer, corriger et tester le code plus vite."
@@ -927,10 +927,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "IA responsable & Confidentialité",
     "q": "Une entreprise diffuse du contenu généré par IA générative (images et textes) et souhaite pouvoir vérifier l'origine synthétique d'une image afin de lutter contre la désinformation. Quelle technologie Google aide à tatouer discrètement les médias générés ?",
     "options": [
-      "Vertex Explainable AI pour audit des modèles",
-      "Sensitive Data Protection pour masquage PII",
-      "SynthID pour tatouage numérique invisible",
-      "Model Armor contre les injections de prompt"
+      "Vertex Explainable AI",
+      "Sensitive Data Protection",
+      "SynthID",
+      "Model Armor"
     ],
     "answer": 2,
     "explanation": "SynthID insère un filigrane numérique imperceptible à l'œil ou à l'oreille humaine dans les images, vidéos, audio ou textes générés par IA pour faciliter leur identification."
@@ -955,9 +955,9 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "BigQuery ML",
     "q": "Comment une entreprise peut-elle combiner BigQuery et Gemini pour analyser en SQL des milliers de commentaires clients non structurés stockés dans une table BigQuery ?",
     "options": [
-      "En exportant les tables vers Cloud Storage pour un script Python.",
-      "En migrant l'entrepôt de données vers Cloud Spanner avant d'appeler Vertex AI.",
-      "En configurant un cluster Dataproc Spark pour exécuter des requêtes en Java.",
+      "En exportant les tables BigQuery vers Cloud Storage pour un script manuel.",
+      "En migrant l'entrepôt BigQuery vers Cloud Spanner avant d'appeler Gemini.",
+      "En configurant un cluster Dataproc Spark pour appeler Gemini en Java.",
       "En créant un modèle distant BigQuery ML relié à Gemini via ML.GENERATE_TEXT."
     ],
     "answer": 3,
@@ -983,10 +983,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "IA générative & Gemini",
     "q": "Une entreprise veut déployer un modèle IA léger et peu coûteux directement sur des ordinateurs portables ou appareils mobiles avec possibilité de l'adapter librement. Quelle famille de modèles ouverts Google est conçue pour cela ?",
     "options": [
-      "Gemini Ultra pour inférence Cloud TPU",
-      "Imagen 3 pour génération visuelle",
-      "Gemma comme modèle ouvert léger",
-      "Vertex AI Search pour l'entreprise"
+      "Gemini Ultra",
+      "Imagen 3",
+      "Gemma",
+      "Chirp"
     ],
     "answer": 2,
     "explanation": "Gemma regroupe des modèles ouverts performants et compacts issus de la recherche Gemini, déployables sur poste local, edge ou Vertex AI."
@@ -1011,10 +1011,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "IA responsable & Confidentialité",
     "q": "Une banque veut bloquer automatiquement toute tentative d'injection de prompt (prompt injection) ou de fuite de données confidentielles dans les échanges avec ses modèles Gemini. Quel type de protection Google Cloud répond à ce besoin ?",
     "options": [
-      "Model Armor et Sensitive Data Protection (DLP)",
-      "Cloud Armor et Identity-Aware Proxy (IAP)",
-      "Vertex Explainable AI et Model Registry (MLOps)",
-      "Security Command Center et Cloud NAT (VPC)"
+      "Model Armor et Cloud DLP",
+      "Cloud Armor et Identity-Aware Proxy",
+      "Vertex Explainable AI et Model Registry",
+      "Security Command Center et Cloud NAT"
     ],
     "answer": 0,
     "explanation": "Model Armor et AI Protection sécurisent les prompts et réponses IA contre injections de prompt, contenus dangereux et fuites de données sensibles."
@@ -1081,10 +1081,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "IA responsable & Confidentialité",
     "q": "Une clinique veut résumer des comptes rendus médicaux avec l'IA tout en anonymisant préalablement noms, numéros de sécurité sociale et adresses des patients. Quel service placer avant l'appel au LLM ?",
     "options": [
-      "Vertex Explainable AI pour audit des poids (XAI)",
-      "Cloud Key Management Service pour clés (CMEK)",
-      "Sensitive Data Protection pour masquage (DLP)",
-      "Identity-Aware Proxy pour filtrage (IAP)"
+      "Vertex Explainable AI",
+      "Cloud Key Management Service",
+      "Sensitive Data Protection",
+      "Identity-Aware Proxy"
     ],
     "answer": 2,
     "explanation": "Sensitive Data Protection (Cloud DLP) identifie, classe et masque/désidentifie automatiquement les données sensibles avant qu'elles ne soient traitées ou stockées."
@@ -1109,7 +1109,7 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Fondamentaux ML & Matériel (TPU)",
     "q": "Quel critère permet à un dirigeant de décider si un problème métier nécessite vraiment du Machine Learning plutôt que de simples règles « si... alors... » ?",
     "options": [
-      "Des signaux complexes et des données non structurées impossibles à coder par règles fixes.",
+      "Des signaux complexes et des données non structurées impossibles à coder par logique statique.",
       "Des calculs comptables déterministes dont les taux légaux tiennent en une formule fixe.",
       "L'absence totale de données historiques couplée à un besoin de réponse exactement figée.",
       "Une règle métier simple portant sur deux champs structurés sans aucune ambiguïté connue."
@@ -1165,10 +1165,10 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "API IA pré-entraînées",
     "q": "Une chaîne hôtelière reçoit des scans de passeports lors du check-in en ligne et souhaite remplir automatiquement nom, prénom et date d'expiration dans son système. Quelle solution Google Cloud est la plus directe ?",
     "options": [
-      "Cloud Natural Language API (analyse entités)",
-      "Cloud Video Intelligence API (flux vidéo)",
-      "Vertex AI Feature Store (variables ML)",
-      "Document AI (processeur pièces d'identité)"
+      "Cloud Natural Language API",
+      "Cloud Video Intelligence API",
+      "Vertex AI Feature Store",
+      "Document AI"
     ],
     "answer": 3,
     "explanation": "Document AI propose des processeurs spécialisés prêts à l'emploi pour pièces d'identité, factures et formulaires sans développer d'OCR maison."
@@ -1181,7 +1181,7 @@ window.QUESTION_BANK_FILES.D3 = [
     "options": [
       "Activer le Context Caching pour figer les prompts (Caching)",
       "Déployer un pare-feu de filtrage des requêtes (Model Armor)",
-      "Publier une fiche modèle documentant usages et limites (Model Card)",
+      "Publier une fiche modèle détaillant performances et risques (Model Card)",
       "Mesurer la dérive statistique en production (Model Monitoring)"
     ],
     "answer": 2,
@@ -1335,7 +1335,7 @@ window.QUESTION_BANK_FILES.D3 = [
     "options": [
       "Remplacement intégral des agents humains et suppression des archives.",
       "Réduction des coûts grâce à la suppression de l'OCR et à la saisie manuelle.",
-      "Délais et erreurs réduits, avec recentrage humain sur les cas complexes.",
+      "Traitement accéléré, précision accrue et recentrage sur les cas complexes.",
       "Augmentation des coûts de saisie pour garantir une double lecture humaine."
     ],
     "answer": 2,
@@ -1361,7 +1361,7 @@ window.QUESTION_BANK_FILES.D3 = [
     "notion": "Vertex AI & MLOps",
     "q": "Une entreprise e-commerce veut créer un chatbot spécialisé dans son catalogue de 40 000 références techniques très pointues. Quelle combinaison offre le meilleur équilibre coût / fraîcheur / fiabilité ?",
     "options": [
-      "Un modèle Gemini ancré en RAG sur le catalogue via Vertex AI Search.",
+      "Un modèle Gemini ancré en RAG sur ses fiches produits via Vertex AI Search.",
       "Un pré-entraînement complet d'un LLM personnalisé chaque nuit sur TPU.",
       "Un réglage fin supervisé relancé à chaque modification de prix ou stock.",
       "Une base Cloud Spanner interrogée sans modèle de langage génératif."
@@ -1391,7 +1391,7 @@ window.QUESTION_BANK_FILES.D3 = [
     "options": [
       "Supprimer toute latence d'inférence lors des appels API à grande échelle.",
       "Empêcher le modèle d'accéder aux outils externes via Function Calling.",
-      "Garantir un format JSON strict directement exploitable par le code aval.",
+      "Garantir une réponse strictement formatée exploitable par le code aval.",
       "Réduire automatiquement la taille de la fenêtre de contexte à 100 tokens."
     ],
     "answer": 2,

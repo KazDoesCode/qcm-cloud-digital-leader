@@ -87,10 +87,10 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "Optimisation Compute (CUD, SUD, Spot VMs)",
     "q": "Une entreprise exécute une charge de travail critique et stable 24h/24 sur Compute Engine et prévoit de la maintenir pendant les trois prochaines années. Quelle option tarifaire offre la plus forte réduction ?",
     "options": [
-      "La tarification à la demande avec facturation à la seconde",
-      "Les remises automatiques SUD sans engagement",
-      "Les serveurs physiques dédiés Sole-Tenant avec facturation horaire",
-      "Les remises d'engagement CUD sur trois ans"
+      "Tarification à la demande",
+      "Sustained Use Discounts",
+      "Sole-Tenant Nodes",
+      "Committed Use Discounts"
     ],
     "answer": 3,
     "explanation": "Les Committed Use Discounts (CUD) offrent d'importantes remises (jusqu'à 57 % ou 70 %) en échange d'un engagement d'utilisation sur 1 ou 3 ans."
@@ -115,10 +115,10 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "Optimisation Compute (CUD, SUD, Spot VMs)",
     "q": "Un studio d'animation 3D doit effectuer des rendus graphiques massifs mais tolérants aux interruptions (le calcul peut reprendre automatiquement s'il est interrompu). Quelle option permet d'économiser jusqu'à 60 à 91 % sur le calcul ?",
     "options": [
-      "Les engagements CUD flexibles de trois ans",
-      "Les machines virtuelles préemptives Spot VMs",
-      "Les serveurs physiques dédiés Sole-Tenant Nodes",
-      "Les instances avec remises automatiques SUD"
+      "Committed Use Discounts",
+      "Spot VMs",
+      "Sole-Tenant Nodes",
+      "Sustained Use Discounts"
     ],
     "answer": 1,
     "explanation": "Les Spot VMs utilisent la capacité excédentaire de Google Cloud à très bas coût en contrepartie d'une possible interruption par Google en cas de besoin."
@@ -129,10 +129,10 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "FinOps, Facturation, Budgets & Quotas",
     "q": "Une direction financière souhaite recevoir une alerte e-mail dès que les dépenses d'un projet atteignent 50 %, 80 % et 100 % de l'enveloppe mensuelle prévue. Quel outil FinOps configurer ?",
     "options": [
-      "Les budgets et alertes Cloud Billing",
-      "Les quotas d'API Compute Engine",
-      "Les rapports d'exportation vers BigQuery",
-      "Les recommandations du hub Active Assist"
+      "Cloud Billing Budgets",
+      "Quotas Compute Engine",
+      "BigQuery Billing Export",
+      "Active Assist"
     ],
     "answer": 0,
     "explanation": "Les budgets Cloud Billing permettent de définir des seuils de dépenses et d'envoyer automatiquement des notifications avant tout dépassement."
@@ -157,9 +157,9 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "FinOps, Facturation, Budgets & Quotas",
     "q": "Avant de migrer une infrastructure sur Google Cloud, un responsable veut estimer le coût mensuel prévisionnel de ses VM, bases de données et stockage. Quel outil gratuit Google met-il à disposition ?",
     "options": [
-      "Cloud Billing Cost Breakdown",
-      "Active Assist Cost Recommender",
-      "Cloud Billing Budgets and Alerts",
+      "Google Cloud Billing Reports",
+      "Active Assist Recommender",
+      "Cloud Billing Budgets",
       "Google Cloud Pricing Calculator"
     ],
     "answer": 3,
@@ -269,10 +269,10 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "Observabilité (Monitoring, Logging, Trace)",
     "q": "Une entreprise veut surveiller la disponibilité de son site web public en simulant toutes les minutes des requêtes HTTP depuis plusieurs régions du monde. Quelle fonctionnalité de Cloud Monitoring utiliser ?",
     "options": [
-      "Les contrôles Uptime Checks",
-      "Les métriques basées sur les logs",
-      "Les profils continus Cloud Profiler",
-      "Les journaux de flux VPC Flow Logs"
+      "Uptime Checks",
+      "Log-based Metrics",
+      "Cloud Profiler",
+      "Alerting Policies"
     ],
     "answer": 0,
     "explanation": "Les Uptime Checks testent régulièrement l'accessibilité et le temps de réponse d'un point de terminaison public ou privé depuis plusieurs emplacements."
@@ -466,7 +466,7 @@ window.QUESTION_BANK_FILES.D6 = [
     "q": "Un directeur financier constate qu'un budget Cloud configuré sur un projet n'a PAS empêché un développeur de dépenser le double après avoir atteint le seuil d'alerte à 100 %. Pourquoi ?",
     "options": [
       "Les alertes budgétaires ne s'appliquent qu'aux engagements CUD souscrits sur trois années.",
-      "Un budget envoie uniquement des alertes sans couper les ressources actives automatiquement.",
+      "Ce dispositif se limite à des notifications sans interrompre les ressources actives.",
       "Le dépassement n'est bloqué que si le compte de facturation est lié à un seul projet.",
       "Les seuils Cloud Billing recalculent la consommation uniquement le dernier jour du mois."
     ],
@@ -662,7 +662,7 @@ window.QUESTION_BANK_FILES.D6 = [
     "q": "Quelle erreur d'exploitation consiste à dire que « la Haute Disponibilité (HA) remplace les sauvegardes (Backups) » ?",
     "options": [
       "La haute disponibilité empêche toute erreur applicative d'altérer les bases en ligne.",
-      "La réplication HA propage aussi les suppressions ; seuls les backups restaurent un état antérieur.",
+      "La réplication répercute aussi les suppressions ; les sauvegardes restaurent un état antérieur.",
       "Les sauvegardes servent uniquement à l'archivage fiscal et ne permettent aucune reprise système.",
       "La haute disponibilité fonctionne hors ligne tandis que les sauvegardes exigent un réseau dédié."
     ],
@@ -704,9 +704,9 @@ window.QUESTION_BANK_FILES.D6 = [
     "q": "Avant de présenter le budget prévisionnel d'un nouveau projet IA et Kubernetes à la direction financière, quel outil gratuit public permet d'estimer le coût mensuel selon régions, VM, stockage et remises ?",
     "options": [
       "Cloud Billing Cost Breakdown",
-      "Active Assist Cost Recommender",
+      "Active Assist Recommender",
       "Google Cloud Pricing Calculator",
-      "Cloud Billing Budgets and Alerts"
+      "Cloud Billing Budgets"
     ],
     "answer": 2,
     "explanation": "Le Google Cloud Pricing Calculator modélise précisément les coûts prévisionnels des services avant même d'ouvrir ou déployer l'architecture."
@@ -815,10 +815,10 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "Observabilité (Monitoring, Logging, Trace)",
     "q": "Une entreprise exploite des microservices sur Cloud Run, GKE et Compute Engine et veut éviter qu'un développeur ne doive se connecter en SSH sur 20 machines pour lire les logs d'un bug. Quelle fonctionnalité native résout ce problème ?",
     "options": [
-      "L'exportation hebdomadaire des journaux vers Cloud Storage Coldline.",
-      "La connexion via Identity-Aware Proxy sur chaque machine virtuelle.",
-      "La consultation des métriques CPU directement dans Cloud Profiler.",
-      "La centralisation indexée des journaux dans Cloud Logging."
+      "Cloud Storage Coldline",
+      "Identity-Aware Proxy",
+      "Cloud Profiler",
+      "Cloud Logging"
     ],
     "answer": 3,
     "explanation": "Cloud Logging agrège de façon centralisée les journaux système, audit et applicatifs pour interroger et corréler les incidents sans accès SSH aux machines."
@@ -846,7 +846,7 @@ window.QUESTION_BANK_FILES.D6 = [
       "Ils convertissent automatiquement les instances Compute Engine en fonctions Cloud Run.",
       "Ils figent la configuration matérielle choisie pendant toute la durée de l'engagement.",
       "Ils s'appliquent uniquement aux disques persistants dans une région définie.",
-      "Ils couvrent automatiquement plusieurs familles de VM, régions et services Compute."
+      "Ils couvrent automatiquement plusieurs gammes d'instances, régions et offres Compute."
     ],
     "answer": 3,
     "explanation": "Les Spend-based / Flexible CUDs combinent fortes remises sur engagement (1 ou 3 ans) et grande souplesse de modernisation technologique."
@@ -885,10 +885,10 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "Culture SRE (SLI/SLO/SLA, Error Budget)",
     "q": "Une équipe suit un KPI technique : « Pourcentage de requêtes API aboutissant en moins de 300 ms avec code HTTP 2xx ». Que représente cet indicateur ?",
     "options": [
-      "Un engagement contractuel SLA",
-      "Un objectif interne SLO",
-      "Un indicateur de service SLI",
-      "Une enveloppe d'Error Budget mensuel"
+      "Un contrat client SLA",
+      "Une cible interne SLO",
+      "Une métrique réelle SLI",
+      "Un budget d'erreur mensuel"
     ],
     "answer": 2,
     "explanation": "Le SLI est la métrique quantitative précise qui mesure la qualité de service vécue par l'utilisateur ; le SLO fixe sa cible (ex. >= 99,5 %)."
@@ -930,7 +930,7 @@ window.QUESTION_BANK_FILES.D6 = [
       "Dupliquer les buckets sur tous les continents afin de rapprocher les données.",
       "Basculer les machines virtuelles associées vers des nœuds Sole-Tenant Nodes.",
       "Déplacer les fichiers fréquemment lus vers la classe Cloud Storage Archive.",
-      "Activer Cloud CDN devant Cloud Storage pour servir depuis le cache Edge."
+      "Activer Cloud CDN avec Cloud Storage pour servir via le cache Edge."
     ],
     "answer": 3,
     "explanation": "La colocalisation compute/stockage dans la même région et l'utilisation de Cloud CDN réduisent fortement les frais de sortie et de transfert inter-régions."
@@ -983,10 +983,10 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "Support Google Cloud",
     "q": "Avant un événement commercial majeur prévu dans deux mois (Black Friday, lancement TV mondial), quel service d'accompagnement Google Cloud (inclus dans les offres Support avancées) aide à vérifier capacité, quotas et résilience ?",
     "options": [
-      "L'activation automatique de Spot VMs sans redondance.",
-      "Le service Event Management pour planifier capacité et astreinte.",
-      "La suppression temporaire des équilibreurs de charge régionaux.",
-      "Le transfert des journaux de production vers BigQuery sans alertes."
+      "Cloud Billing Budgets",
+      "Event Management",
+      "Active Assist Recommender",
+      "Carbon Footprint"
     ],
     "answer": 1,
     "explanation": "Le support avancé Google Cloud propose l'Event Management pour anticiper les pics exceptionnels (vérification de quotas, architecture HA et suivi dédié le jour J)."
@@ -997,7 +997,7 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "FinOps, Facturation, Budgets & Quotas",
     "q": "Une équipe oublie régulièrement des projets « bac à sable » (sandbox) remplis de ressources actives créées pour une démo de 2 jours. Quelle pratique gouvernance évite ce gaspillage durable ?",
     "options": [
-      "Fixer des budgets stricts et automatiser l'expiration des sandbox via IaC.",
+      "Fixer des budgets stricts et automatiser l'expiration des environnements via IaC.",
       "Déployer toutes les démonstrations commerciales dans le projet de production.",
       "Supprimer les labels d'équipe pour alléger la configuration des nouveaux projets.",
       "Désactiver les alertes de facturation sur les projets temporaires."
@@ -1053,9 +1053,9 @@ window.QUESTION_BANK_FILES.D6 = [
     "notion": "Observabilité (Monitoring, Logging, Trace)",
     "q": "Dans Cloud Monitoring, quel outil permet de créer des graphiques personnalisés combinant métriques système (CPU GKE), métriques métier (commandes/minute) et état des SLO pour toute l'équipe sur un écran unique ?",
     "options": [
-      "Cloud Trace Explorer",
-      "Cloud Logging Analytics Engine",
-      "Error Reporting Stack Analyzer",
+      "Cloud Monitoring Uptime Checks",
+      "Cloud Monitoring Alerting Policies",
+      "Cloud Monitoring Log-based Metrics",
       "Cloud Monitoring Dashboards"
     ],
     "answer": 3,
@@ -1196,7 +1196,7 @@ window.QUESTION_BANK_FILES.D6 = [
       "Car l'optimisation des coûts reste impossible une fois l'application en ligne.",
       "Car la comptabilité rédige les scripts Terraform de déploiement des ressources.",
       "Car les équipes financières n'ont pas accès aux rapports de Cloud Billing.",
-      "Car chaque choix technique impacte les coûts dès la conception de l'architecture."
+      "Car chaque choix d'infrastructure conditionne directement le niveau de dépense."
     ],
     "answer": 3,
     "explanation": "En FinOps, le coût devient une métrique d'architecture non fonctionnelle au même titre que la performance et la sécurité."
@@ -1306,7 +1306,7 @@ window.QUESTION_BANK_FILES.D6 = [
     "q": "Comment une équipe SRE évalue-t-elle objectivement la qualité perçue d'un service de stockage objet par opposition à un service de streaming interactif ?",
     "options": [
       "En appliquant exactement le même seuil de latence p99 à tous les services.",
-      "En adaptant les SLI : durabilité pour le stockage, latence et disponibilité pour le flux.",
+      "En adaptant les SLI : durabilité des données, latence et disponibilité pour la diffusion.",
       "En évaluant uniquement le volume de trafic réseau sortant généré par les utilisateurs.",
       "En mesurant exclusivement la charge CPU et mémoire des serveurs durant les heures ouvrées."
     ],
@@ -1335,7 +1335,7 @@ window.QUESTION_BANK_FILES.D6 = [
     "options": [
       "Supprimer automatiquement les ressources orphelines dans les projets sandbox.",
       "Convertir les dépenses opérationnelles OPEX en investissements matériels.",
-      "Visualiser le coût brut, l'impact des remises CUD/SUD et le coût net final.",
+      "Visualiser les montants bruts, les rabais CUD/SUD et la dépense nette finale.",
       "Appliquer des plafonds de consommation automatiques sur les requêtes SQL."
     ],
     "answer": 2,
@@ -1391,7 +1391,7 @@ window.QUESTION_BANK_FILES.D6 = [
     "options": [
       "Active Assist Cost Recommender",
       "Cloud Support Case Escalator",
-      "Gemini Cloud Assist intégré",
+      "Gemini Cloud Assist",
       "Cloud Shell Admin Troubleshooter"
     ],
     "answer": 2,

@@ -34,7 +34,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "Les remises sur engagement d'utilisation de un ou trois ans proposées dans Google Cloud.",
       "Le budget de formation initiale des utilisateurs finaux aux nouveaux outils collaboratifs.",
       "Uniquement la bande passante Internet sortante facturée par les opérateurs télécoms tiers.",
-      "L'énergie, le refroidissement, l'immobilier, les licences et la maintenance opérationnelle."
+      "L'énergie, le refroidissement, l'immobilier, les licences et l'exploitation interne."
     ],
     "answer": 3,
     "explanation": "Le TCO (Coût Total de Possession) englobe l'acquisition initiale ainsi que tous les coûts cachés d'exploitation sur site : énergie, refroidissement, immobilier, licences et personnel."
@@ -102,9 +102,9 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Une équipe de développeurs veut déployer une API web conteneurisée sans gérer ni serveurs virtuels, ni système d'exploitation, ni mise à l'échelle manuelle. Quel modèle et quel service conviennent le mieux ?",
     "options": [
       "SaaS avec Google Workspace",
-      "PaaS / Serverless avec Cloud Run",
-      "IaaS avec instances Compute Engine",
-      "On-premises sur serveurs dédiés"
+      "PaaS avec Cloud Run",
+      "IaaS avec Compute Engine",
+      "DBaaS avec Cloud SQL"
     ],
     "answer": 1,
     "explanation": "Cloud Run est une plateforme sans serveur (PaaS / Serverless) qui exécute des conteneurs directement à partir du code sans administration d'infrastructure."
@@ -158,7 +158,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Comment l'infrastructure réseau mondiale de Google améliore-t-elle les performances pour des utilisateurs situés sur un autre continent ?",
     "options": [
       "En désactivant le chiffrement TLS entre les datacenters afin d'accélérer le routage.",
-      "En captant le trafic au PoP le plus proche pour l'acheminer sur le réseau privé Google.",
+      "En captant le trafic au PoP le plus proche via la dorsale privée Google.",
       "En répliquant l'intégralité des bases de données directement sur le navigateur client.",
       "En acheminant les requêtes via l'Internet public jusqu'à la région d'origine."
     ],
@@ -213,7 +213,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Développement durable & Sobriété",
     "q": "Une entreprise souhaite réduire son empreinte carbone numérique en hébergeant ses traitements informatiques sur une infrastructure alimentée par des énergies décarbonées. Quel avantage de Google Cloud répond à cet enjeu ?",
     "options": [
-      "Google Cloud compense 100 % de son électricité en énergie renouvelable et propose des régions bas carbone.",
+      "Google Cloud compense 100 % de sa consommation électrique par du renouvelable et indique les régions Low CO2.",
       "Google Cloud met automatiquement en veille toutes les instances de production pendant la nuit locale.",
       "Google Cloud limite l'exécution des charges analytiques aux seules plages horaires à tarif réduit.",
       "Google Cloud transfère le refroidissement des serveurs sur des équipements dédiés sur site client."
@@ -283,7 +283,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Une société souhaite éviter de signer des contrats pluriannuels rigides pour tester un nouveau service numérique pendant trois mois. Quel principe économique de Google Cloud facilite cette expérimentation ?",
     "options": [
-      "La facturation à l'usage sans engagement pluriannuel.",
+      "La facturation à l'usage sans engagement de longue durée.",
       "L'achat anticipé de serveurs physiques dédiés en salle.",
       "Le paiement d'une licence perpétuelle par cœur processeur.",
       "L'immobilisation d'un budget CAPEX fixe sur cinq années."
@@ -325,10 +325,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une entreprise veut déployer un site vitrine statique à l'échelle mondiale avec un temps de chargement minimal pour les visiteurs en Europe, en Amérique et en Asie. Quel service compléterait idéalement son hébergement ?",
     "options": [
-      "Cloud VPN (Virtual Private Network)",
-      "Cloud HSM (Hardware Security Module)",
-      "Transfer Appliance (boîtier physique)",
-      "Cloud CDN (Content Delivery Network)"
+      "Cloud VPN",
+      "Cloud HSM",
+      "Transfer Appliance",
+      "Cloud CDN"
     ],
     "answer": 3,
     "explanation": "Cloud CDN met en cache les contenus statiques (images, CSS, vidéos) dans les Points de Présence (PoP) au plus près des utilisateurs finaux."
@@ -468,7 +468,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "La réécriture automatique des applications internes dans un langage propriétaire Google Cloud.",
       "L'obligation d'exécuter un système d'exploitation propriétaire unique sur chaque machine virtuelle.",
       "L'exclusivité contractuelle interdisant de déployer des charges chez un autre fournisseur Cloud.",
-      "L'adoption de l'open source et de standards ouverts tels que Kubernetes, TensorFlow ou Ray."
+      "L'utilisation de l'open source et de standards ouverts tels que Kubernetes, TensorFlow ou Ray."
     ],
     "answer": 3,
     "explanation": "Google Cloud s'appuie fortement sur l'open source et les standards ouverts (Kubernetes, TensorFlow, Apache Beam, etc.) pour favoriser la portabilité et réduire le verrouillage fournisseur (vendor lock-in)."
@@ -565,7 +565,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "Exclusivement Google Cloud de façon automatique.",
       "Le fournisseur d'accès Internet gérant le transit.",
-      "Le client qui administre la machine virtuelle.",
+      "Le client qui administre l'instance déployée.",
       "L'autorité de régulation nationale compétente."
     ],
     "answer": 2,
@@ -591,10 +591,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une plateforme de streaming vidéo veut réduire le temps de chargement des fichiers statiques (images, extraits vidéo) pour des utilisateurs situés sur tous les continents. Quel service Google Cloud utiliser en priorité ?",
     "options": [
-      "Cloud CDN sur les emplacements Edge",
-      "Cloud Storage Archive sans mise en cache",
-      "Une zone unique dans une région centrale",
-      "Un résolveur Cloud DNS privé interne"
+      "Cloud CDN",
+      "Cloud Storage Archive",
+      "Cloud Interconnect",
+      "Cloud DNS"
     ],
     "answer": 0,
     "explanation": "Cloud CDN met en cache les contenus statiques dans les points de présence Edge proches des utilisateurs finaux afin de réduire la latence et la charge d'origine."
@@ -647,10 +647,10 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Quel service internet traduit un nom de domaine lisible comme `app.exemple.fr` en adresse IP compréhensible par les routeurs réseau ?",
     "options": [
-      "Le service DHCP attribuant les adresses locales du réseau",
-      "Le système DNS géré dans Google Cloud via Cloud DNS",
-      "Un équilibreur de charge Cloud Load Balancing interne",
-      "Un pare-feu applicatif Cloud Armor en bordure réseau"
+      "Cloud NAT",
+      "Cloud DNS",
+      "Cloud Load Balancing",
+      "Cloud Armor"
     ],
     "answer": 1,
     "explanation": "Le DNS assure la résolution des noms de domaine vers les adresses IP ; Cloud DNS est le service DNS global à haute disponibilité et faible latence de Google Cloud."
@@ -691,7 +691,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "Edge computing exclusif",
       "Cloud privé sur site",
-      "Stratégie Multicloud",
+      "Approche Multicloud",
       "Serverless mono-Cloud"
     ],
     "answer": 2,
@@ -789,7 +789,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "Exécuter les traitements batch en classe de stockage Archive pour limiter les I/O.",
       "Choisir la région offrant le plus grand bloc d'adresses IPv4 publiques disponibles.",
-      "Sélectionner une région à fort taux d'énergie sans carbone dans le sélecteur.",
+      "Sélectionner une région affichant un fort indicateur CFE % dans le sélecteur.",
       "Déployer les traitements sur des serveurs internes anciens refroidis à l'air libre."
     ],
     "answer": 2,
@@ -818,7 +818,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "L'externalisation complète de la relation client vers des centres d'appels sans outils numériques.",
       "La suppression des contrôles d'authentification IAM pour fluidifier l'accès au portail assuré.",
       "Le passage d'un modèle budgétaire OPEX à un investissement CAPEX fixe sur plusieurs années.",
-      "L'automatisation des tâches répétitives pour améliorer la productivité et l'expérience client."
+      "L'automatisation des opérations courantes pour améliorer la productivité et l'expérience client."
     ],
     "answer": 3,
     "explanation": "La transformation numérique vise à automatiser les tâches répétitives (via Cloud et IA) afin que les collaborateurs se concentrent sur des interactions humaines à forte valeur."
@@ -902,7 +902,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "Parce qu'il garantit contractuellement un retour sur investissement positif dès trois mois.",
       "Parce que les services d'infrastructure et les bases managées restent gratuits en test.",
       "Parce que Google Cloud crédite automatiquement l'ensemble des coûts en cas d'arrêt.",
-      "Parce que l'entreprise paie à l'usage réel et arrête sans matériel immobilisé."
+      "Parce que les frais suivent la consommation réelle et s'arrêtent sans achat matériel."
     ],
     "answer": 3,
     "explanation": "Expérimenter dans le Cloud n'exige aucun achat matériel irréversible : si un prototype échoue, on supprime les ressources et la facturation s'arrête."
@@ -928,7 +928,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Une administration publique soumise à une réglementation stricte doit conserver certaines archives ultra-confidentielles dans son propre datacenter tout en utilisant Google Cloud pour des portails citoyens. Quel choix répond à cette contrainte ?",
     "options": [
       "Une migration intégrale sur site avec déconnexion complète du Cloud public.",
-      "Un déploiement hybride reliant de manière sécurisée le datacenter à Google Cloud.",
+      "Un déploiement hybride reliant de façon sécurisée les locaux internes à Google Cloud.",
       "La suppression des sauvegardes locales au profit d'un unique bucket régional.",
       "La réplication des archives confidentielles dans une multi-région publique."
     ],
@@ -972,7 +972,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "Google Cloud, en tant que responsable des disques physiques et de l'infrastructure.",
       "L'éditeur du navigateur web utilisé par le visiteur pour lire le bucket.",
       "L'opérateur télécom fournissant la liaison réseau jusqu'à la région Cloud.",
-      "Le client, responsable de la configuration des accès IAM et de ses données."
+      "Le client, responsable des permissions IAM et de la protection de ses données."
     ],
     "answer": 3,
     "explanation": "Google sécurise l'infrastructure Cloud, mais la bonne configuration des autorisations d'accès, des politiques IAM et des données relève de la responsabilité du client."
@@ -1028,7 +1028,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "Lorsqu'elle recherche une élasticité mondiale immédiate sans aucun investissement matériel.",
       "Lorsqu'elle souhaite exploiter des services serverless managés comme BigQuery sans serveur.",
       "Lorsqu'elle veut mutualiser des serveurs physiques avec d'autres clients pour baisser les coûts.",
-      "Lorsqu'une exigence réglementaire ou matérielle impose une infrastructure dédiée sur site."
+      "Lorsqu'une exigence réglementaire ou matérielle impose une infrastructure dédiée en interne."
     ],
     "answer": 3,
     "explanation": "Un Cloud privé offre les principes du Cloud sur une infrastructure dédiée à une seule organisation, souvent justifiée par des exigences légales ou matérielles spécifiques, au prix d'un CAPEX plus élevé."
@@ -1040,7 +1040,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Une société média prévoit de traiter 500 To de données pendant seulement 3 semaines pour un événement sportif international. Quel modèle de coût Cloud est le plus adapté ?",
     "options": [
       "Souscrire un engagement matériel sur sept ans dans un datacenter interne.",
-      "Consommer des ressources Cloud en OPEX pendant trois semaines puis les libérer.",
+      "Provisionner des ressources Cloud en OPEX sur une durée limitée puis les libérer.",
       "Planifier sur six mois l'extension électrique et physique de la salle machine.",
       "Acheter quarante baies de serveurs physiques en budget CAPEX fixe."
     ],
@@ -1124,7 +1124,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Une entreprise retail décide de migrer son ERP vieillissant tel quel vers des machines virtuelles Compute Engine pour respecter une date de fermeture de datacenter dans 4 mois. Pourquoi ce choix « Lift and Shift » est-il pertinent ici ?",
     "options": [
       "Il réécrit automatiquement le progiciel monolithique en microservices serverless natifs.",
-      "Il migre rapidement avec peu de changements pour tenir le délai avant modernisation.",
+      "Il transfère rapidement avec peu de changements pour tenir le délai avant modernisation.",
       "Il corrige automatiquement les anomalies de code et optimise les requêtes SQL de l'ERP.",
       "Il convertit immédiatement le progiciel sur site en service SaaS mutualisé sans licence."
     ],
@@ -1151,7 +1151,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Modèle économique (CAPEX/OPEX, TCO, ROI)",
     "q": "Qu'est-ce que le « coût d'opportunité » lors du maintien d'une infrastructure obsolète sur site ?",
     "options": [
-      "La valeur des projets innovants manqués à cause des budgets figés en maintenance.",
+      "La valeur des projets innovants manqués à cause des budgets figés en exploitation.",
       "Le montant mensuel d'électricité et de refroidissement facturé au datacenter.",
       "Le surcoût de bande passante réseau lors d'une migration massive vers le Cloud.",
       "La remise obtenue en souscrivant un engagement anticipé sur trois ans."
@@ -1182,7 +1182,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "En réduisant les budgets de formation pour limiter les coûts initiaux.",
       "En migrant d'abord les systèmes les plus critiques sans phase pilote.",
       "En confiant toutes les décisions Cloud uniquement aux équipes techniques.",
-      "En combinant sponsor exécutif, objectifs métier clairs et cellule CCoE."
+      "En combinant sponsor exécutif, objectifs business clairs et cellule CCoE."
     ],
     "answer": 3,
     "explanation": "Un sponsoring de direction fort, un CCoE transverse et des KPI business alignés garantissent une adoption fluide et partagée."
@@ -1210,7 +1210,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "La mise à jour du noyau Linux des serveurs physiques hôtes.",
       "La maintenance des routeurs et commutateurs de la zone Cloud.",
       "Le contrôle physique d'accès aux salles serveurs du datacenter.",
-      "Le code applicatif, les dépendances du conteneur et les accès IAM."
+      "Le code applicatif, les dépendances d'image et les permissions IAM."
     ],
     "answer": 3,
     "explanation": "Avec Cloud Run, Google gère l'infrastructure et l'exécution serverless, mais le client reste responsable de son code, des librairies de son image conteneur et des accès IAM."
@@ -1221,8 +1221,8 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Développement durable & Sobriété",
     "q": "Un grand groupe doit fournir à ses actionnaires un rapport vérifiable sur les émissions carbone liées à son informatique Cloud. Quel avantage concret offre Google Cloud ?",
     "options": [
-      "L'outil Cloud Carbon Footprint détaillant les émissions par projet et région.",
-      "Un relevé estimatif annuel forfaitaire calculé selon le chiffre d'affaires.",
+      "L'outil Cloud Carbon Footprint détaillant l'impact par projet et région.",
+      "Un relevé carbone estimatif forfaitaire calculé selon le chiffre d'affaires.",
       "Un audit physique obligatoire réalisé sur site par le client chaque trimestre.",
       "L'effacement automatique des données peu consultées pour réduire la facture."
     ],
@@ -1251,7 +1251,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "Une zone unique isolée sur un seul continent éloigné.",
       "Une classe de stockage Archive répliquée hors ligne.",
-      "Plusieurs régions proches avec équilibrage global.",
+      "Plusieurs régions ciblées avec équilibrage global.",
       "Un cluster de calcul privé non routé sur Internet."
     ],
     "answer": 2,
@@ -1266,7 +1266,7 @@ window.QUESTION_BANK_FILES.D1 = [
       "L'achat de vingt serveurs rack dédiés en salle.",
       "Le déploiement d'un cluster Hadoop interne sur site.",
       "Le développement sur mesure d'un serveur applicatif.",
-      "Une plateforme no-code managée telle qu'AppSheet."
+      "Une plateforme visuelle managée telle qu'AppSheet."
     ],
     "answer": 3,
     "explanation": "Des solutions managées no-code comme AppSheet prolongent l'usage SaaS en permettant aux métiers de créer rapidement des applications sans gérer d'infrastructure."
@@ -1306,7 +1306,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "q": "Une banque traditionnelle met 6 mois à lancer une nouvelle fonctionnalité mobile car chaque environnement de test demande 4 semaines de commande serveur. Quel bénéfice Cloud résout directement ce blocage ?",
     "options": [
       "La mutualisation des postes de développement sur site.",
-      "Le provisionnement en libre-service à la demande.",
+      "Le provisionnement automatisé en libre-service.",
       "L'archivage réglementaire immuable sur dix années.",
       "La suppression des revues de qualité avant livraison."
     ],
@@ -1333,7 +1333,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "notion": "Infrastructure mondiale (Régions, Zones, CDN)",
     "q": "Une entreprise doit respecter une loi exigeant que les données médicales restent physiquement stockées sur le territoire allemand. Que doit-elle vérifier lors de la création de ses ressources Google Cloud ?",
     "options": [
-      "Choisir explicitement une région allemande comme europe-west3 plutôt qu'une multi-région.",
+      "Choisir explicitement la région europe-west3 à Francfort plutôt qu'une multi-région.",
       "Activer Cloud CDN sans restriction géographique pour mettre en cache les données.",
       "Laisser l'ordonnanceur répartir aléatoirement chaque ressource par région.",
       "Sélectionner la région affichant le tarif horaire minimal sans contrainte géographique."
@@ -1391,7 +1391,7 @@ window.QUESTION_BANK_FILES.D1 = [
     "options": [
       "L'achat de stations de travail isolées sans réseau pour chaque équipe métier.",
       "La désactivation des journaux d'audit pour simplifier les accès aux modèles IA.",
-      "Une gouvernance Cloud et données unifiée, avec plateforme centrale et garde-fous.",
+      "Un cadre de pilotage unifié, avec plateforme centrale et garde-fous stricts.",
       "La suspension définitive de tous les projets d'automatisation dans l'entreprise."
     ],
     "answer": 2,

@@ -18,7 +18,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "q": "Quel principe fondamental de cybersécurité consiste à n'accorder à chaque utilisateur ou compte de service que les autorisations strictement nécessaires à l'accomplissement de sa tâche ?",
     "options": [
       "L'attribution par défaut du rôle Éditeur au niveau de l'organisation.",
-      "Le principe du moindre privilège appliqué aux rôles IAM.",
+      "Le moindre privilège appliqué aux rôles IAM.",
       "La délégation des permissions administrateur via des comptes partagés.",
       "Le cloisonnement réseau des projets sans restriction des droits d'accès."
     ],
@@ -45,10 +45,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "IAM, Identités & Hiérarchie",
     "q": "Une entreprise européenne veut s'assurer qu'aucun employé ne puisse créer de machines virtuelles ou de buckets en dehors des régions situées dans l'Union européenne. Quel mécanisme Google Cloud utiliser ?",
     "options": [
-      "Une règle de pare-feu VPC bloquant le trafic HTTP hors d'Europe.",
-      "Un rôle IAM personnalisé limitant la création de VM aux équipes locales.",
-      "Une contrainte Organization Policy restreignant les emplacements autorisés.",
-      "Une politique Cloud Armor filtrant les requêtes géolocalisées en périphérie réseau."
+      "VPC Firewall Policies",
+      "IAM Custom Roles",
+      "Organization Policy Service",
+      "Cloud Armor Security Policies"
     ],
     "answer": 2,
     "explanation": "Organization Policy Service permet d'imposer des garde-fous techniques globaux à l'échelle de l'entreprise, comme la restriction géographique des régions autorisées."
@@ -73,10 +73,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "Chiffrement & Secrets (KMS, CMEK, Secret Manager)",
     "q": "Une banque souhaite utiliser ses propres clés de chiffrement sur Google Cloud tout en gardant le contrôle total sur leur création, leur rotation et leur révocation dans un service managé. Quelle option choisir ?",
     "options": [
-      "Les clés gérées par défaut par Google Cloud.",
-      "Les clés CSEK transmises sans Cloud KMS.",
-      "Les clés CMEK gérées par le client dans Cloud KMS.",
-      "Les certificats TLS de Certificate Manager."
+      "Google-managed keys (GMEK)",
+      "Customer-supplied keys (CSEK)",
+      "Customer-managed keys (CMEK)",
+      "Certificate Manager"
     ],
     "answer": 2,
     "explanation": "Avec CMEK dans Cloud KMS (Key Management Service), le client crée et administre ses propres clés cryptographiques utilisées par les services Google Cloud."
@@ -87,10 +87,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "Chiffrement & Secrets (KMS, CMEK, Secret Manager)",
     "q": "Une entreprise de défense exige que ses clés de chiffrement soient générées dans son propre datacenter et fournies à chaque requête API sans jamais être stockées sur les disques de Google. Quelle option correspond à ce besoin ?",
     "options": [
-      "Les clés CMEK gérées dans Cloud KMS dédié",
-      "Les clés gérées par défaut par Google Cloud",
-      "Les clés matérielles hébergées sur Cloud HSM",
-      "Les clés CSEK fournies par le client"
+      "CMEK",
+      "GMEK",
+      "Cloud HSM",
+      "CSEK"
     ],
     "answer": 3,
     "explanation": "Avec CSEK, le client gère ses clés hors de Google Cloud et les transmet à chaque opération ; Google les utilise uniquement en mémoire volatile sans jamais les conserver."
@@ -115,10 +115,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "Sécurité réseau & Zero Trust (Cloud Armor, IAP)",
     "q": "Une entreprise veut permettre à ses télétravailleurs d'accéder en toute sécurité à des applications web internes hébergées sur Google Cloud sans installer de client VPN traditionnel, en vérifiant l'identité et l'état de sécurité de leur appareil. Quelle solution Zero Trust utiliser ?",
     "options": [
-      "Identity-Aware Proxy et BeyondCorp",
-      "Cloud VPN avec passerelle IPsec dédiée",
-      "Cloud NAT et Cloud Router",
-      "Cloud Armor avec filtrage par IP fixe"
+      "Identity-Aware Proxy",
+      "Cloud VPN et Cloud Router",
+      "Cloud Interconnect",
+      "VPC Service Controls"
     ],
     "answer": 0,
     "explanation": "Identity-Aware Proxy (IAP) implémente le modèle Zero Trust (BeyondCorp) en contrôlant l'accès aux applications selon l'identité et le contexte plutôt que l'appartenance au réseau interne."
@@ -172,7 +172,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "q": "Comment Google Cloud protège-t-il les données clients par défaut sans configuration manuelle de la part de l'utilisateur ?",
     "options": [
       "Seules les données stockées dans Cloud Storage sont chiffrées d'office.",
-      "Toutes les données sont chiffrées par défaut au repos et en transit.",
+      "Toutes les données sont chiffrées d'office au repos et en transit.",
       "Le chiffrement est actif au repos mais le transit est manuel.",
       "Les données restent en clair jusqu'à la création d'une clé Cloud KMS."
     ],
@@ -271,7 +271,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "options": [
       "Accorder une confiance implicite dès la connexion au réseau Wi-Fi.",
       "Restreindre l'accès uniquement selon le sous-réseau IP d'origine.",
-      "Vérifier l'identité, le contexte et l'état de l'appareil à chaque requête.",
+      "Vérifier identité, contexte et état de l'appareil à toute requête.",
       "Authentifier l'utilisateur une fois par jour sur le réseau local."
     ],
     "answer": 2,
@@ -397,7 +397,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "options": [
       "Cloud Profiler",
       "Artifact Analysis",
-      "Cloud Logging",
+      "Artifact Cleanup Policies",
       "Cloud Build"
     ],
     "answer": 1,
@@ -621,7 +621,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "options": [
       "Le chiffrement exige l'activation préalable de Cloud KMS.",
       "Seules les données stockées dans Cloud Storage sont chiffrées d'office.",
-      "Elles sont chiffrées par défaut sans aucune configuration client.",
+      "Elles sont chiffrées automatiquement sans action du client.",
       "Les données en transit sont chiffrées, mais le repos reste optionnel."
     ],
     "answer": 2,
@@ -718,7 +718,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "q": "À la suite d'un audit interne, la direction demande : « Qui a supprimé le bucket de production mardi à 14h12 et depuis quelle adresse IP ? ». Quel journal Google Cloud fournit cette preuve infalsifiable ?",
     "options": [
       "Les journaux Access Transparency",
-      "Les métriques de Cloud Monitoring",
+      "Les journaux Google Workspace Audit",
       "Les traces distribuées Cloud Trace",
       "Les journaux Cloud Audit Logs"
     ],
@@ -845,8 +845,8 @@ window.QUESTION_BANK_FILES.D5 = [
     "options": [
       "Par le filtrage réseau via Cloud Armor WAF.",
       "Par l'inspection de contenu via Cloud DLP.",
-      "Par le contrôle d'accès via Identity-Aware Proxy.",
-      "Par le scan automatique des CVE via Artifact Analysis."
+      "Par le chiffrement CMEK dans Artifact Registry.",
+      "Par le scan des vulnérabilités via Artifact Analysis."
     ],
     "answer": 3,
     "explanation": "Artifact Analysis scanne automatiquement les images pour détecter les CVE connues et Binary Authorization bloque leur déploiement sur GKE/Cloud Run si elles ne sont pas signées et conformes."
@@ -860,7 +860,7 @@ window.QUESTION_BANK_FILES.D5 = [
       "Elles chiffrent exclusivement les requêtes vers BigQuery.",
       "Elles filtrent les attaques HTTP DDoS à la périphérie du réseau Edge.",
       "Elles remplacent les clés de chiffrement gérées automatiquement par KMS.",
-      "Elles vérifient l'intégrité du micrologiciel et du démarrage matériel."
+      "Elles vérifient l'intégrité du micrologiciel et de l'amorçage matériel."
     ],
     "answer": 3,
     "explanation": "La sécurité dès la conception (Secure-by-design) de Google inclut des puces Titan personnalisées qui authentifient et vérifient l'intégrité matérielle et logicielle des serveurs."
@@ -871,10 +871,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "IAM, Identités & Hiérarchie",
     "q": "Une PME connecte Google Workspace / Cloud Identity à son annuaire Microsoft Entra ID existant. Quelle fonctionnalité permet aux salariés d'utiliser un identifiant unique sans recréer manuellement des centaines de mots de passe ?",
     "options": [
-      "La création manuelle de comptes locaux",
-      "L'usage de clés statiques",
-      "La fédération d'identités et le SSO",
-      "L'authentification par adresse IP publique"
+      "Service Account Static Keys",
+      "Workload Identity Federation",
+      "Fédération d'identités et SSO",
+      "Context-Aware Access"
     ],
     "answer": 2,
     "explanation": "La fédération d'identités (via Cloud Identity / Workforce Identity Federation) synchronise et authentifie de façon centralisée, simplifiant la révocation immédiate lors d'un départ."
@@ -899,10 +899,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "Menaces & Opérations de sécurité (Google SecOps, Mandiant)",
     "q": "Dans les trois propriétés fondamentales de la cybersécurité (triade CIA : Confidentialité, Intégrité, Disponibilité), quelle propriété est directement attaquée lorsqu'un site est mis hors ligne par une attaque DDoS ?",
     "options": [
-      "La disponibilité",
-      "La confidentialité",
-      "L'intégrité des données",
-      "La traçabilité d'audit"
+      "Availability",
+      "Confidentiality",
+      "Data Integrity",
+      "Non-repudiation"
     ],
     "answer": 0,
     "explanation": "Un déni de service distribué (DDoS) vise à rendre le service inaccessible aux utilisateurs légitimes, atteignant directement la Disponibilité."
@@ -927,10 +927,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "Détection, Audit & Protection (SCC, DLP, Audit Logs)",
     "q": "Quelle option de Security Command Center permet de visualiser graphiquement quels chemins d'attaque combinés (ex. VM exposée + clé trop permissive + accès base sensible) menacent réellement les actifs critiques de l'entreprise ?",
     "options": [
-      "La simulation de chemins d'attaque",
-      "Le chiffrement matériel Cloud HSM",
-      "Le filtrage WAF de Cloud Armor",
-      "La journalisation via Access Transparency"
+      "Attack Path Simulation",
+      "Security Health Analytics",
+      "Web Security Scanner",
+      "Event Threat Detection"
     ],
     "answer": 0,
     "explanation": "SCC identifie non seulement les vulnérabilités isolées, mais priorise celles qui forment des chemins d'attaque exploitables vers les ressources critiques."
@@ -944,7 +944,7 @@ window.QUESTION_BANK_FILES.D5 = [
       "Supprimer le chiffrement au repos pour réduire la latence.",
       "Partager les clés de chiffrement entre régions via Cloud DNS.",
       "Déléguer la rotation complète des clés aux équipes Google.",
-      "Garder les clés hors de Google Cloud et pouvoir révoquer l'accès."
+      "Maintenir ses clés sur un gestionnaire tiers et révoquer l'accès."
     ],
     "answer": 3,
     "explanation": "Cloud External Key Manager (Cloud EKM) permet d'utiliser des clés hébergées dans un gestionnaire tiers externe tout en exploitant Cloud Storage ou BigQuery."
@@ -955,10 +955,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "Sécurité réseau & Zero Trust (Cloud Armor, IAP)",
     "q": "Un site web d'information subit des connexions automatisées par des milliers de bots qui aspirent tout son catalogue et saturent ses API. Quelle protection supplémentaire Google Cloud associer à Cloud Armor ?",
     "options": [
-      "Secret Manager relié à Cloud Audit Logs IAM",
-      "Confidential Computing sur les serveurs GKE",
-      "reCAPTCHA Enterprise intégré à Cloud Armor",
-      "Identity-Aware Proxy pour le trafic public web"
+      "Secret Manager",
+      "Confidential Computing",
+      "reCAPTCHA Enterprise",
+      "Identity-Aware Proxy"
     ],
     "answer": 2,
     "explanation": "L'intégration native de reCAPTCHA Enterprise et Cloud Armor protège formulaires et API contre bots, scraping et bourrage d'identifiants (credential stuffing)."
@@ -984,7 +984,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "q": "Pourquoi l'utilisation d'« AI Protection » et de journaux d'audit reste-t-elle nécessaire lorsqu'une entreprise déploie des agents IA autonomes ?",
     "options": [
       "Accélérer l'entraînement des modèles Gemini sur les TPU Cloud.",
-      "Inventorier les agents, bloquer les prompts risqués et tracer l'activité.",
+      "Découvrir les usages IA, filtrer les prompts risqués et tracer l'activité.",
       "Remplacer les permissions IAM des utilisateurs par des clés API publiques.",
       "Réduire automatiquement les coûts de stockage des journaux Cloud Logging."
     ],
@@ -1139,7 +1139,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "options": [
       "En réinitialisant manuellement les mots de passe locaux sur chaque VM.",
       "En attendant l'expiration automatique mensuelle des jetons de session.",
-      "En suspendant son compte Cloud Identity pour couper tous ses accès.",
+      "En suspendant son compte annuaire pour couper tous ses accès.",
       "En supprimant les projets Cloud créés par cet administrateur sortant."
     ],
     "answer": 2,
@@ -1179,10 +1179,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "Sécurité réseau & Zero Trust (Cloud Armor, IAP)",
     "q": "Une entreprise utilise des tables BigQuery très sensibles accessibles par ses analystes. Elle veut masquer automatiquement les 12 premiers chiffres des numéros de cartes bancaires pour les analystes juniors tout en les montrant au service fraude. Quelle fonctionnalité BigQuery utiliser ?",
     "options": [
-      "La duplication manuelle des tables",
-      "Le masquage dynamique au niveau colonne",
-      "Le chiffrement TLS des requêtes BigQuery",
-      "La restriction réseau par Cloud Armor WAF"
+      "BigQuery Time Travel",
+      "Dynamic Data Masking",
+      "BigQuery BI Engine",
+      "VPC Service Controls"
     ],
     "answer": 1,
     "explanation": "Les Policy Tags et Dynamic Data Masking de BigQuery permettent de filtrer ou masquer automatiquement certaines colonnes selon le rôle IAM de l'utilisateur."
@@ -1221,7 +1221,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "IAM, Identités & Hiérarchie",
     "q": "Dans Google Cloud, que permet une « IAM Deny Policy » (politique de refus) ?",
     "options": [
-      "Poser un refus explicite qui prévaut toujours sur les permissions Allow.",
+      "Poser une interdiction explicite qui prévaut sur toute autorisation.",
       "Accorder un accès temporaire limité aux auditeurs externes.",
       "Restreindre la localisation géographique des ressources créées.",
       "Convertir les rôles primitifs en rôles personnalisés sur le projet."
@@ -1237,7 +1237,7 @@ window.QUESTION_BANK_FILES.D5 = [
     "options": [
       "Le trafic inter-régions circule en clair sans tunnel VPN.",
       "Il faut déployer Cloud Armor sur chaque VM pour le chiffrement.",
-      "Le réseau mondial Google chiffre et authentifie ce trafic par défaut.",
+      "La dorsale mondiale assure chiffrement et authentification par défaut.",
       "Seules les connexions via Cloud Interconnect bénéficient du chiffrement."
     ],
     "answer": 2,
@@ -1305,10 +1305,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "Menaces & Opérations de sécurité (Google SecOps, Mandiant)",
     "q": "Quel service permet à une entreprise d'exercer de façon proactive la recherche de failles avant qu'un attaquant réel ne les exploite, avec l'aide des équipes Mandiant ou du programme Google Cloud ?",
     "options": [
-      "La désactivation des règles de pare-feu VPC en prod.",
-      "Les simulations d'attaque Mandiant et Security Command Center.",
-      "L'archivage passif des journaux dans Cloud Storage sans analyse.",
-      "Le remplacement des comptes de service par des clés API statiques."
+      "Cloud Audit Logs",
+      "Security Command Center",
+      "Access Transparency",
+      "Binary Authorization"
     ],
     "answer": 1,
     "explanation": "Combiner une surveillance continue (SCC) et des évaluations proactives (Mandiant / Threat Intelligence) détecte et corrige les faiblesses avant exploitation."
@@ -1319,10 +1319,10 @@ window.QUESTION_BANK_FILES.D5 = [
     "notion": "IAM, Identités & Hiérarchie",
     "q": "Dans Cloud IAM, quel mécanisme recommande Google Cloud pour éviter les comptes de service partagés entre dix microservices différents ?",
     "options": [
-      "Partager un compte unique muni du rôle Éditeur.",
-      "Associer les adresses personnelles des développeurs aux microservices.",
-      "Générer une clé JSON commune stockée dans un bucket Cloud Storage.",
-      "Créer un compte de service dédié par workload avec droits minimaux."
+      "Compte de service unique partagé",
+      "Comptes personnels des développeurs",
+      "Clé JSON commune sur Cloud Storage",
+      "Compte de service dédié par workload"
     ],
     "answer": 3,
     "explanation": "Un compte de service par workload limite le rayon d'impact si l'un des services est compromis et facilite l'audit."
