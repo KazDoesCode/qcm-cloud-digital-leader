@@ -52,6 +52,7 @@
       });
       if (pinEl) pinEl.value = "";
       window.QuizUI.renderHome();
+      if (window.ProgressUI) window.ProgressUI.render();
       showToast("Connexion réussie.");
     } catch (err) {
       showAuthError(err.message);
@@ -85,6 +86,7 @@
       });
       if (pinEl) pinEl.value = "";
       window.QuizUI.renderHome();
+      if (window.ProgressUI) window.ProgressUI.render();
       showToast("Compte créé. Vous êtes connecté.");
     } catch (err) {
       showAuthError(err.message);
@@ -100,22 +102,31 @@
     }
     await window.Store.logoutStudent();
     window.QuizUI.renderHome();
+    if (window.ProgressUI) window.ProgressUI.render();
     showToast("Déconnecté.");
   }
 
   function setMainView(view) {
     const viewStudent = document.getElementById("view-student");
+    const viewProgress = document.getElementById("view-progress");
     const viewRevisions = document.getElementById("view-revisions");
     const tabQcm = document.getElementById("nav-tab-qcm");
+    const tabProg = document.getElementById("nav-tab-progress");
     const tabRev = document.getElementById("nav-tab-revisions");
-    const isRevisions = view === "revisions";
 
-    if (viewStudent) viewStudent.classList.toggle("hidden", isRevisions);
-    if (viewRevisions) viewRevisions.classList.toggle("hidden", !isRevisions);
-    if (tabQcm) tabQcm.classList.toggle("active", !isRevisions);
-    if (tabRev) tabRev.classList.toggle("active", isRevisions);
+    if (viewStudent) viewStudent.classList.toggle("hidden", view !== "qcm");
+    if (viewProgress) viewProgress.classList.toggle("hidden", view !== "progress");
+    if (viewRevisions) viewRevisions.classList.toggle("hidden", view !== "revisions");
 
-    if (isRevisions && window.RevisionsUI) {
+    if (tabQcm) tabQcm.classList.toggle("active", view === "qcm");
+    if (tabProg) tabProg.classList.toggle("active", view === "progress");
+    if (tabRev) tabRev.classList.toggle("active", view === "revisions");
+
+    if (view === "qcm" && window.QuizUI && !window.QuizUI.hasActiveSession()) {
+      window.QuizUI.renderHome();
+    } else if (view === "progress" && window.ProgressUI) {
+      window.ProgressUI.render();
+    } else if (view === "revisions" && window.RevisionsUI) {
       window.RevisionsUI.init();
     }
   }
@@ -140,7 +151,15 @@
     }
 
     document.getElementById("nav-tab-qcm").addEventListener("click", () => setMainView("qcm"));
+    document.getElementById("nav-tab-progress").addEventListener("click", () => setMainView("progress"));
     document.getElementById("nav-tab-revisions").addEventListener("click", () => setMainView("revisions"));
+    document.getElementById("btn-progress-go-qcm").addEventListener("click", () => setMainView("qcm"));
+    document.getElementById("btn-progress-login").addEventListener("click", () => {
+      setMainView("qcm");
+      setAuthMode("login");
+      const loginInput = document.getElementById("login-username");
+      if (loginInput) loginInput.focus();
+    });
 
     document.getElementById("tab-student-login").addEventListener("click", () => setAuthMode("login"));
     document.getElementById("tab-student-register").addEventListener("click", () => setAuthMode("register"));
@@ -175,6 +194,7 @@
     ]);
 
     window.QuizUI.renderHome();
+    if (window.ProgressUI) window.ProgressUI.render();
   }
 
   window.StudentApp = { showToast };

@@ -138,14 +138,41 @@
 
     if (!listEl || !formatsEl) return;
 
+    const cur = window.Store.getCurrentStudent();
+    const stats = cur ? window.Store.computeStudentStats(cur) : null;
+    const passThreshold = window.APP_CONFIG.passThreshold || 85;
+
     listEl.innerHTML = "";
     domains.forEach(d => {
       const checked = selectedMixDomains.has(d.id);
+      const domStat = stats && stats.domainById ? stats.domainById[d.id] : null;
+      let statsHtml = "";
+      if (domStat) {
+        if (domStat.answered > 0 && domStat.scorePct !== null) {
+          const cls = domStat.scorePct >= passThreshold ? "is-ok" : domStat.scorePct >= 70 ? "is-warn" : "is-ko";
+          statsHtml = `
+            <span class="mix-domain-stats">
+              <span class="mix-score-pill ${cls}">${domStat.scorePct} % réussite</span>
+              <span>${domStat.answered}/${domStat.total} vues (${domStat.progressPct} %)</span>
+            </span>
+          `;
+        } else {
+          statsHtml = `
+            <span class="mix-domain-stats">
+              <span>0/${domStat.total} vues (0 %)</span>
+            </span>
+          `;
+        }
+      }
+
       const label = document.createElement("label");
       label.className = "mix-domain-chip" + (checked ? " selected" : "");
       label.innerHTML = `
         <input type="checkbox" ${checked ? "checked" : ""} value="${d.id}">
-        <span><strong>${window.Store.escapeHtml(d.shortLabel)}</strong> - ${window.Store.escapeHtml(d.title)}</span>
+        <span class="mix-domain-body">
+          <span><strong>${window.Store.escapeHtml(d.shortLabel)}</strong> - ${window.Store.escapeHtml(d.title)}</span>
+          ${statsHtml}
+        </span>
       `;
       label.querySelector("input").addEventListener("change", e => {
         if (e.target.checked) selectedMixDomains.add(d.id);

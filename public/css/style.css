@@ -562,7 +562,7 @@ h3 {
 
 .mix-domain-chip {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   padding: 8px 10px;
   background-color: var(--surface);
@@ -572,6 +572,59 @@ h3 {
   font-size: 13px;
   color: var(--text);
   user-select: none;
+}
+
+.mix-domain-chip input {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mix-domain-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mix-domain-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.mix-score-pill {
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+.mix-score-pill.is-ok {
+  color: var(--ok);
+  background-color: var(--ok-bg);
+  border-color: var(--ok-border);
+}
+
+.mix-score-pill.is-warn {
+  color: var(--warn);
+  background-color: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+.mix-score-pill.is-ko {
+  color: var(--ko);
+  background-color: var(--ko-bg);
+  border-color: var(--ko-border);
 }
 
 .mix-domain-chip:hover {
@@ -1560,4 +1613,37 @@ table.data-table tbody tr:hover {
   font-weight: 600;
   color: var(--text-muted);
   letter-spacing: 0.02em;
+}
+
+.prog-bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.prog-bar-track {
+  width: 110px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--border-light);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.prog-bar-fill {
+  height: 100%;
+  background-color: var(--accent);
+}
+
+.prog-bar-fill.is-ok {
+  background-color: var(--ok);
+}
+
+.prog-bar-fill.is-warn {
+  background-color: var(--warn);
+}
+
+.prog-bar-fill.is-ko {
+  background-color: var(--ko);
 }

@@ -20,6 +20,7 @@
       </div>
       <nav class="top-nav" aria-label="Navigation principale">
         <button type="button" id="nav-tab-qcm" class="nav-tab active">Entraînement QCM</button>
+        <button type="button" id="nav-tab-progress" class="nav-tab">Mon suivi</button>
         <button type="button" id="nav-tab-revisions" class="nav-tab">Fiches &amp; Lexique</button>
         <a id="certif-header-link" class="nav-tab nav-link-external" href="https://www.skills.google/paths/9?locale=fr" target="_blank" rel="noopener noreferrer">Parcours Google Skills &#8599;</a>
       </nav>
@@ -249,6 +250,86 @@
 
     </section>
 
+    <!-- Vue Mon suivi étudiant -->
+    <section id="view-progress" class="main-narrow hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h1>Mon suivi par domaine</h1>
+            <p class="lead" id="progress-subtitle">Consultez votre taux de réussite et votre avancement sur les 6 domaines.</p>
+          </div>
+          <button type="button" id="btn-progress-go-qcm" class="btn btn-primary btn-sm">Lancer un QCM</button>
+        </div>
+
+        <div id="progress-guest-state" class="empty-state hidden">
+          <p>Connectez-vous ou créez un compte pour consulter votre historique et vos statistiques par domaine.</p>
+          <button type="button" id="btn-progress-login" class="btn btn-primary">Se connecter</button>
+        </div>
+
+        <div id="progress-content" class="hidden">
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <div class="kpi-label">Réussite globale</div>
+              <div class="kpi-value" id="prog-kpi-score">-</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Questions vues</div>
+              <div class="kpi-value" id="prog-kpi-coverage">0 %</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Sessions</div>
+              <div class="kpi-value" id="prog-kpi-sessions">0</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Statut</div>
+              <div class="kpi-value" id="prog-kpi-status">-</div>
+            </div>
+          </div>
+
+          <h2>Historique par domaine</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Domaine</th>
+                  <th>Avancement</th>
+                  <th class="num">Taux de réussite</th>
+                  <th class="num">Statut</th>
+                </tr>
+              </thead>
+              <tbody id="prog-domains-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="detail-grid" style="margin-top: 18px;">
+            <div class="rev-card" style="margin-bottom: 0;">
+              <h3>Notions à renforcer</h3>
+              <ul id="prog-notions-list" class="blocker-list"></ul>
+              <p id="prog-notions-empty" class="muted hidden">Aucune notion en difficulté pour le moment.</p>
+            </div>
+
+            <div class="rev-card" style="margin-bottom: 0;">
+              <h3>Dernières sessions</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Série</th>
+                      <th class="num">Score</th>
+                      <th class="num">Durée</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prog-attempts-tbody"></tbody>
+                </table>
+              </div>
+              <p id="prog-attempts-empty" class="muted hidden" style="margin-top: 8px;">Aucune session terminée pour le moment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Vue Révisions & Lexique -->
     <section id="view-revisions" class="main-narrow hidden">
       <div class="panel">
@@ -308,6 +389,7 @@
 
   <script src="/js/store.js"></script>
   <script src="/js/quiz.js"></script>
+  <script src="/js/progress.js"></script>
   <script src="/js/revisions.js"></script>
   <script src="/js/student-app.js"></script>
 </body>
